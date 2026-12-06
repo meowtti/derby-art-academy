@@ -1,0 +1,1559 @@
+<title>안맹체 완전 정복</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="css/s1.css">
+
+<script>
+// {paid, method, seen:[회차], last, shipped, exam:{score, verdict, img}, name, no, step}
+window.ANG = (function () {
+  var K = 'ang.v2', s = {};
+  try { s = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { s = {}; }
+  try { // 옛 저장 값 옮겨 담기(v15까지 ang.paid · ang.seen · ang.name · ang.no)
+    if (!s.v) {
+      if (localStorage.getItem('ang.paid') === '1') s.paid = 1;
+      var old = JSON.parse(localStorage.getItem('ang.seen') || '[]'); if (old.length) s.seen = old;
+      var nm = localStorage.getItem('ang.name'); if (nm) s.name = nm;
+      var no = localStorage.getItem('ang.no'); if (no) s.no = no;
+      s.v = 2;
+    }
+  } catch (e) { }
+  s.seen = Array.isArray(s.seen) ? s.seen : [];
+  function save() { try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) { } document.dispatchEvent(new Event('ang:state')); }
+  return {
+    get: function () { return s; },
+    set: function (p) { for (var k in p) s[k] = p[k]; save(); },
+    status: function () { return !s.paid ? 'guest' : (s.seen.length >= (window.ANG_NEP || 17) ? 'done' : 'student'); },
+    see: function (n) { var ch = s.seen.indexOf(n) < 0 || s.last !== n; if (s.seen.indexOf(n) < 0) s.seen.push(n); s.last = n; if (ch) save(); },
+    reset: function () { s = { v: 2, seen: [] }; save(); }
+  };
+})();
+</script>
+<div class="banner">안맹체 시즌 땀 100% 쿠폰 · 마감까지 <b id="bn-time">D-0 00:00:17</b></div>
+<div class="top"><div class="wrap"><b>더비 아트 아카데미</b><span>미대입시 · 말딸입시 · 온라인 대가반</span><span class="top-r">기업 문의 · 지식공유자 지원 · 로그인(필요 없음)</span></div></div>
+
+<nav class="gnb" aria-label="주 메뉴"><div class="gnb-in">
+  <a href="#/" data-nav="academy">학원 홈</a>
+  <a href="#/vod" data-nav="home">온라인 대가반</a>
+  <a href="#/class/1" data-nav="class">강의실</a>
+  <a href="#/teacher" data-nav="teacher">강사</a>
+  <a href="#/works" data-nav="works">작품 공개실</a>
+  <a href="#/board" data-nav="board">커뮤니티</a>
+  <a href="#/my" data-nav="my">내 강의실</a>
+  <button type="button" class="snd" id="snd" aria-pressed="false" title="브금 · 효과음">🔇 소리 꺼짐</button>
+</div></nav>
+<div class="wrap">
+
+<link rel="stylesheet" href="css/s2.css">
+<section class="view ac" data-view="academy" hidden>
+  <div class="ac-hist"><b id="ac-days">개원 5일</b>의 역사 · 매일의 성장 <span style="margin-left:auto;font-size:12px;color:#bbb">소수정예 개하꼬 미술학원</span></div>
+
+  <div class="ac-pop" id="ac-pop" hidden role="dialog" aria-label="합격 축하">
+    <div class="in">
+      <div class="wr" aria-hidden="true">❦</div>
+      <small>2026학년도 연합시험 결과 중</small>
+      <h3>대가대학교 땀방울학과<br>1명 합격</h3>
+      <table><tr><th>학과</th><th>이름</th><th>출신</th></tr><tr><td>땀방울학과</td><td>진0자</td><td>방송고3</td></tr></table>
+    </div>
+    <div class="bt"><button type="button" id="ac-pop-day">1일 동안 보지 않음</button><button type="button" id="ac-pop-x">닫기</button></div>
+  </div>
+
+  <div class="ac-hero">
+    <div>
+      <small>대가 방송 바로 앞 · 미대입시 · 말딸입시</small>
+      <h1>1명 정원제.<br>한 명의 땀방울에<br>집중하는 미술교육.</h1>
+      <p>본인 말로 「아직 뉴비」인 원장이 직접 그리고, 직접 땀 흘립니다. 합격률은 언제나 100%(정원 1명).</p>
+      <a class="ac-btn" href="#/pay">수강신청 →</a><a class="ac-btn o" href="#/vod">온라인 대가반 →</a>
+    </div>
+    <div class="ac-strips" aria-label="원장 작품">
+      <figure><img src="img/01_51e189a394.jpg" alt="원장 첫 그림. 그란 알레그리아 따라 그리기" loading="lazy"><span>01</span></figure>
+      <figure><img src="img/02_511b861653.jpg" alt="원장 첫 창작. 스마트 팔콘, 땀" loading="lazy"><span>02</span></figure>
+      <figure><img src="img/03_90df998a08.jpg" alt="방송에서 그린 니시노 플라워 선화" loading="lazy"><span>03</span></figure>
+      <figure><img src="img/04_2bd19a87a7.jpg" alt="사복 니시노 플라워 완성" loading="lazy"><span>04</span></figure>
+      <figure><img src="img/05_dbb372ed03.jpg" alt="원장 그림 한 장 더" loading="lazy"><span>05</span></figure>
+    </div>
+  </div>
+
+  <div class="ac-marq" aria-hidden="true"><div>
+    <b>1</b>명 정원제 <b>100</b>% 합격률(정원 1명) <b>17</b>방울 누적 땀 <b>3:23</b> 니시노 선화 <b>52</b>개 마야노 스킬 <b>13</b>명 연합시험 응시 <b>0</b>건 그란반 교재
+    <b>1</b>명 정원제 <b>100</b>% 합격률(정원 1명) <b>17</b>방울 누적 땀 <b>3:23</b> 니시노 선화 <b>52</b>개 마야노 스킬 <b>13</b>명 연합시험 응시 <b>0</b>건 그란반 교재
+  </div></div>
+
+  <section class="ac-sec">
+    <div class="ac-eye">PROGRAM</div>
+    <h2>출발점이 다르면,<br>땀 흘리는 방법도 달라야 합니다.</h2>
+    <div class="ac-prog">
+      <a href="#/class/9"><b>예비반</b><span>1주차 기초디자인 · 무료 미리보기</span></a>
+      <a href="#/vod"><b>입시반 A · 온라인 대가반</b><span>강사 주차 수업 8 · 특강 1 · 평생 소장</span></a>
+      <a href="#/pay/exam"><b>정시특강</b><span>제1회 연합시험 · 땀 1방울 이상</span></a>
+      <a href="#/board/qna"><b>첨삭반</b><span>강사 아홉 · 시로 소장 · 조교 강평</span></a>
+      <a href="#/class/1"><b>원장도 수강 중 반</b><span>입시경력 <em class="ac-yr">5일</em> · 원장 그림 연구 8강</span></a>
+    </div>
+  </section>
+
+  <div class="ac-res">
+    <div><div class="eye">RESULTS</div><h2>말보다 땀방울을<br>먼저 보여드립니다.</h2><p style="color:#bbb;font-size:13px;margin:0">실제 원장 방송 기록만 집계합니다. 타 학원 · 대기업 실적을 합산하지 않습니다.</p></div>
+    <div class="ac-num">
+      <div><em data-n="1">0</em><small>명 정원</small></div>
+      <div><em data-n="100">0</em><small>% 합격률</small></div>
+      <div><em data-n="17">0</em><small>방울 누적 땀</small></div>
+      <div><em data-n="2">0</em><small>등 · 원장 기능시험(그란)</small></div>
+    </div>
+  </div>
+
+  <section class="ac-sec">
+    <div class="ac-eye">STUDENT WORKS · 작품 공개실</div>
+    <h2>작품이 대신 보여줍니다.</h2>
+    <p class="d">제1회 · 제2회 안맹체 연합시험과 주차 과제 우수작이 작품 공개실에 걸려 있어요. 그림을 누르면 감상 창이 열립니다.</p>
+    <div class="ac-wall" id="ac-tease"></div>
+    <p class="d"><a class="ac-btn" style="background:#1f3fbf;color:#fff!important" href="#/works">작품 공개실 전체 보기 →</a></p>
+  </section>
+
+  <section class="ac-sec" id="ac-mentors">
+    <div class="ac-eye">THE MENTORS</div>
+    <h2>안 가르쳐 주는 강사진</h2>
+    <p class="d">원장 방송에서 강사(서포트 카드)는 늘 「힌트를 안 준다」는 평을 듣습니다. 그 전통을 그대로 이었습니다.</p>
+    <div class="ac-dir">
+      <canvas id="ac-won" width="180" height="216" aria-label="원장 안맹그리아"></canvas>
+      <div>
+        <div class="ti">원장 직강 · 총괄원장</div>
+        <h3>안맹 원장(대가)</h3>
+        <p style="margin:2px 0 8px;color:#555">입시경력 <b class="ac-yr">5일</b> · 첫 그림 12/02 그란 알레그리아 모작(6시간) · 기능시험 그란으로 전체 2등</p>
+        <q style="quotes:'「' '」';font-size:18px">너 뭐 효율충이니? … 그냥 마음이 시키는 대로 뽑는 거예요</q>
+        <div style="font-size:12px;color:#888;margin-top:4px">방송 174일차 0:26:57 · 채팅 「학원 원장이라고요?」(같은 방송 0:16:00)</div>
+      </div>
+    </div>
+    <div class="ac-ment" id="ac-ment"></div>
+  </section>
+
+  <section class="ac-sec">
+    <div class="ac-eye">INTERVIEW · 원장 말씀</div>
+    <h2>합격까지의 과정,<br>원장의 목소리로 듣습니다.</h2>
+    <div class="ac-words">
+      <blockquote>그냥 최애키 쓰는 사람이거나 바보거나<cite>강평 · 174일차 5:11:50</cite></blockquote>
+      <blockquote>단츠는 언제나 왔을때 눌러라<cite>수업 철칙 · 181일차 0:56:47</cite></blockquote>
+      <blockquote>항상 열심히 성장 중입니다.<cite>학원 표어 · 180일차 1:49:41</cite></blockquote>
+      <blockquote>말달이 밥 먹여줍니까?<cite>자주 묻는 질문 · 174일차 2:17:48</cite></blockquote>
+      <blockquote>꼭 본인이 뉴비라고 하면 다 고인물이더라<cite>예비반 안내 · 174일차 0:36:42</cite></blockquote>
+      <blockquote>저는 개학고 그 자체입니다<cite>학원 소개 · 181일차 1:08:04(받아쓰기 「개하꼬」)</cite></blockquote>
+    </div>
+  </section>
+
+  <div class="ac-contact">
+    <div><div class="eye" style="color:var(--ac-y);font:700 12px/1 sans-serif;letter-spacing:.18em">CONTACT</div><h2>수강신청 전,<br>땀 구조부터 확인해 보세요.</h2>
+      <div class="tel">땀-17방울</div>
+      <a class="ac-btn" href="#/pay">수강신청 →</a><a class="ac-btn o" href="#/board/qna">고민있어요 →</a></div>
+    <div class="card"><small style="color:#1f3fbf;font-weight:700">PERSONAL GUIDANCE</small><h3 style="margin:6px 0">같은 목표라도,<br>같은 땀은 흘리지 않습니다.</h3><p style="font-size:13px;color:#555;margin:0">원장의 현재 실력과 다음 그림(마야노 탑건 예정)을 함께 살피고, 지금 필요한 땀부터 구체적으로 안내합니다.</p></div>
+  </div>
+  <p class="ac-foot">결과는 끝까지 땀 흘리는 과정에서 나옵니다.</p>
+  <p>더비 아트 아카데미 · 대표 원장 안맹(대가) · 운영 시로 연구소 · 방송인 안맹 님 팬이 만든 패러디이며 실제 학원이 아닙니다.</p>
+</section>
+<section class="view ac" data-view="works" hidden>
+  <section class="ac-sec">
+    <div class="ac-eye">STUDENT WORKS · 작품 공개실</div>
+    <h2>작품이 대신 보여줍니다.</h2>
+    <p class="d">제1회 연합시험 시제는 원장이 처음 떠올린 창작 구상 그대로: 「니시노 플라워가 큰 주먹밥을 만들고 뿌듯해하는」 장면(원장 방송 1:57:36). 같은 시제, 반마다 다른 종목. 주차 과제는 강의실 주차 칸의 답안입니다. 빨간 글씨는 강평이고, 답안은 제미나이 조교가 학생 대신 그렸어요. 그림을 누르면 크게 보이고 ← → 로 넘겨 볼 수 있어요.</p>
+    <p class="d" id="ac-me-go"><a class="ac-btn" style="background:#1f3fbf;color:#fff!important" href="#/pay/exam">나도 응시하기 →</a> 응시하면 내 답안이 17번째로 이 벽에 걸립니다(이 브라우저에만).</p>
+    <div class="ac-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-wt="exam">제1회 연합시험 · 16명</button><button type="button" role="tab" aria-selected="false" data-wt="r2">제2회 연합시험 · 시제 8</button><button type="button" role="tab" aria-selected="false" data-wt="week">주차 과제 우수작</button><button type="button" role="tab" aria-selected="false" data-wt="alt">다른 판 · 따로 전시</button></div>
+    <div class="ac-wall" id="ac-wall"></div>
+    <div class="ac-r2" id="ac-r2" hidden>
+<div class="r2-wrap">
+  <p class="d">시제 여덟 개 모두 원장 방송(11-28 ~ 12-01)에서 나왔습니다. 시제마다 강사 시범 → 학생 답안 셋 → 원장 한마디. 그림을 누르면 감상 창이 열립니다.</p>
+
+  <article class="r2 wk" id="r2-1">
+    <h3><em>시제 1</em>기초디자인: 「졸업」<small>루돌프 부원장</small></h3>
+    <div class="pbody">
+      <div class="wk-band"><b>원장 근황 · 11-29</b>「56개면 솔직히 안 키워도 돼 진짜로」(0:06:03) → 「저 마야노 졸업함」(0:41:32). 너무 열심히 키운 학생이 졸업 통보를 받았습니다.</div>
+      <div class="wk-teach"><canvas width="128" height="128" data-wkh="rudolf" aria-hidden="true"></canvas><div><div class="who"><b>심볼리 루돌프</b>총괄 부원장 · 기초디자인</div><p>졸업모 · 졸업장 통 · 스킬 배지 쉰여섯 개를 제시물로 줍니다. 주인공은 마야노. 기뻐하는지 아쉬워하는지는 각자 정하세요.</p></div></div>
+      <figure class="fig wk-demo"><img src="img/06_9a5b9c27a0.jpg" alt="강사 시범작. 마커 렌더링으로 그린 마야노 탑건과 졸업모, 배지 더미" loading="lazy"><figcaption>강사 시범 · 마커 렌더링 · 시범작은 프로 조교가 대필했습니다</figcaption></figure>
+      <div class="wk-task"><div class="hd">실 기 고 사 화 지</div><span class="box">감독확인란</span><p class="q">제시물: 졸업모 · 졸업장 통 · 배지 56개 / 제시어: 「졸업」</p><p class="cond">4절 · 4시간 · 배지는 셀 수 있게(감독관이 셉니다)</p><p class="src">시제 출처: 원장 방송 11-29 0:06:03 · 0:41:32</p></div>
+      <div class="wk-sub">
+        <figure><img src="img/07_b43f4f17d7.jpg" alt="마야노 탑건의 답안. 졸업장과 배지 상자가 폭발하며 날아가는 포스터컬러" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="mayano" aria-hidden="true"></canvas><span class="g">A+</span><b>마야노</b> 본인 졸업식인데 졸업장이 날아가서 본인이 쫓아갑니다.</figcaption></figure>
+        <figure><img src="img/08_c487a29ec9.jpg" alt="키타산 블랙의 답안. 목판화로 그린 축제 속 졸업식" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="kitasan" aria-hidden="true"></canvas><span class="g">A</span><b>키타산</b> 졸업식을 마을 축제로. 배지 더미가 떡 같아요.</figcaption></figure>
+        <figure><img src="img/09_7c73f166f9.jpg" alt="트윈 터보의 답안. 오른쪽 반이 연필선뿐인 수채" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="turbo" aria-hidden="true"></canvas><span class="g x">시간 초과</span><b>터보</b> 졸업장을 건네는 손은 연필선으로만. 반쯤 졸업.</figcaption></figure>
+      </div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「저 마야노 졸업함」<cite>11-29 방송 0:41:32</cite></blockquote>
+    </div>
+  </article>
+
+  <article class="r2 wk" id="r2-2">
+    <h3><em>시제 2</em>발상과 표현: 「도망」<small>크로노 1타</small></h3>
+    <div class="pbody">
+      <div class="wk-band"><b>원장 근황 · 12-01</b>「오늘 조금 하고 그림 그리러 도망갈 것 같은데」(0:30:16) · 「아마 한 3시까지 하지 않을까요? 3, 4시?」(0:30:19). 그날 방송은 4시간 32분이었습니다.</div>
+      <div class="wk-teach"><canvas width="128" height="128" data-wkh="chrono" aria-hidden="true"></canvas><div><div class="who"><b>크로노 제네시스</b>1타 강사</div><p>도망치는 사람을 앞에 크게, 남겨진 트랙과 코치는 뒤에 작게. 원근이 곧 「도망」입니다. 주인공은 마야노와 니시노예요.</p></div></div>
+      <figure class="fig wk-demo"><img src="img/10_2179230c04.jpg" alt="주황 머리 학생이 스케치북을 끼고 달린다. 뒤로 비스듬히 뻗은 길을 빨강과 초록으로 갈랐다." loading="lazy"><figcaption>강사 시범 · 주황 머리 학생이 스케치북을 끼고 달린다. 뒤로 비스듬히 뻗은 길을 빨강과 초록으로 갈랐다. · 시범작은 프로 조교가 대필</figcaption></figure>
+      <div class="wk-task"><div class="hd">실 기 고 사 화 지</div><span class="box">감독확인란</span><p class="q">제시어: 「도망」 · 주인공: 원장</p><p class="cond">3절 · 4시간 · 도망치는 쪽과 남겨진 쪽을 한 화면에</p><p class="src">시제 출처: 원장 방송 12-01 0:30:16 · 0:30:19</p></div>
+      <div class="wk-sub">
+        <figure><img src="img/11_315ae2d5ea.jpg" alt="첫 칸에서 종이를 보던 두 학생이 다음 칸부터 함께 달린다. 마지막 칸에는 넓은 들판이 펼쳐진다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="urara" aria-hidden="true"></canvas><span class="g">B</span><b>우라라</b> 첫 칸에서 종이를 보던 두 학생이 다음 칸부터 함께 달린다. 마지막 칸에는 넓은 들판이 펼쳐진다.</figcaption></figure>
+        <figure><img src="img/12_133aaba75c.jpg" alt="두 학생이 철망 옆을 달린다. 가슴에 안은 책과 앞쪽의 열린 가방까지 연필로 그렸다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="oguri" aria-hidden="true"></canvas><span class="g">A</span><b>오구리</b> 두 학생이 철망 옆을 달린다. 가슴에 안은 책과 앞쪽의 열린 가방까지 연필로 그렸다.</figcaption></figure>
+        <figure><img src="img/13_6bf12b4912.jpg" alt="굽은 트랙을 따라 주황 머리 학생이 책을 끼고 달려온다. 오른쪽 위에는 금빛 트로피가 있다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="scarlet" aria-hidden="true"></canvas><span class="g">A+</span><b>스칼렛</b> 굽은 트랙을 따라 주황 머리 학생이 책을 끼고 달려온다. 오른쪽 위에는 금빛 트로피가 있다.</figcaption></figure>
+      </div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「아마 한 3시까지 하지 않을까요? 3, 4시?」<cite>12-01 방송 0:30:19 · 실제 방송 4시간 32분</cite></blockquote>
+    </div>
+  </article>
+
+  <article class="r2 wk" id="r2-3">
+    <h3><em>시제 3</em>사고의 전환: 「내가 만든 줄 몰랐다」<small>타키온 연구실장</small></h3>
+    <div class="pbody">
+      <div class="wk-band"><b>원장 근황 · 11-28 새벽</b>「야 이거 부르몽 누구꺼냐?」(0:24:14) · 「얘 부르몽 되게 좋아보인다?」(0:24:16) → 「아 내꺼네?」(0:24:50). 칭찬하던 것이 원장 것이었습니다.</div>
+      <div class="wk-teach"><canvas width="128" height="128" data-wkh="takion" aria-hidden="true"></canvas><div><div class="who"><b>아그네스 타키온</b>색채 · 재료 연구실장</div><p>관찰자가 곧 관찰 대상이었다는 반전. 흥미롭군. 액자 속 액자, 거울 속 거울을 써도 좋습니다.</p></div></div>
+      <figure class="fig wk-demo"><img src="img/14_c4cb1901f5.jpg" alt="보라색 교복의 학생이 벽에 걸린 초상을 가리키며 제 입을 가린다. 뒤의 학생들도 그림을 향해 섰다." loading="lazy"><figcaption>강사 시범 · 보라색 교복의 학생이 벽에 걸린 초상을 가리키며 제 입을 가린다. 뒤의 학생들도 그림을 향해 섰다. · 시범작은 프로 조교가 대필</figcaption></figure>
+      <div class="wk-task"><div class="hd">실 기 고 사 화 지</div><span class="box">감독확인란</span><p class="q">제시어: 「내가 만든 줄 몰랐다」 · 주인공: 원장</p><p class="cond">4절 · 4시간 · 반전이 한 화면 안에 보일 것</p><p class="src">시제 출처: 원장 방송 11-28 새벽 0:24:14 ~ 0:24:52</p></div>
+      <div class="wk-sub">
+        <figure><img src="img/15_5560891f4e.jpg" alt="액자 앞에서 팔을 벌려 설명하다가 빈 액자를 들여다보고 놀라는 모습을 세 단에 나눠 그렸다. 오른쪽 여백에는 보랏빛 색 견본이 있다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="king" aria-hidden="true"></canvas><span class="g">A</span><b>킹 헤일로</b> 액자 앞에서 팔을 벌려 설명하다가 빈 액자를 들여다보고 놀라는 모습을 세 단에 나눠 그렸다. 오른쪽 여백에는 보랏빛 색 견본이 있다.</figcaption></figure>
+        <figure><img src="img/16_49228c9179.jpg" alt="액자 곁에 모인 학생들을 종이 오른쪽 아래에 작게 모았다. 위쪽은 거의 전부 여백이다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="nishino" aria-hidden="true"></canvas><span class="g">B</span><b>니시노</b> 액자 곁에 모인 학생들을 종이 오른쪽 아래에 작게 모았다. 위쪽은 거의 전부 여백이다.</figcaption></figure>
+        <figure><img src="img/17_adb5b99839.jpg" alt="빨강과 노랑 띠가 교차한 조형물이 받침대에 섰다. 둘러선 학생 중 하나가 두 손으로 머리를 짚었다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="gran" aria-hidden="true"></canvas><span class="g">A</span><b>그란</b> 빨강과 노랑 띠가 교차한 조형물이 받침대에 섰다. 둘러선 학생 중 하나가 두 손으로 머리를 짚었다.</figcaption></figure>
+      </div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「아 왜 내꺼였어?」<cite>11-28 새벽 방송 0:24:52</cite></blockquote>
+    </div>
+  </article>
+
+  <article class="r2 wk" id="r2-4">
+    <h3><em>시제 4</em>상황표현: 「말하자마자 반대로」<small>스즈카 강사</small></h3>
+    <div class="pbody">
+      <div class="wk-band"><b>원장 근황 · 11-28 저녁</b>「그 말 하자마자 갑자기」(2:44:41) · 「이렇게 뜬다고?」(2:44:43). 장담하면 반대로 되는 날이었습니다.</div>
+      <div class="wk-teach"><canvas width="128" height="128" data-wkh="suzuka" aria-hidden="true"></canvas><div><div class="who"><b>사일런스 스즈카</b>코스프레 실기 담당</div><p>「괜찮겠지」라고 말한 바로 그 순간을 멈춰 그리세요. 토스트는 버터 바른 면이 아래, 비는 그 순간 시작.</p></div></div>
+      <figure class="fig wk-demo"><img src="img/18_b25edc1f68.jpg" alt="빗속에서 세일러 교복을 입은 학생이 한 손을 앞으로 뻗는다. 식빵 한 장이 얼굴 옆에 떠 있다." loading="lazy"><figcaption>강사 시범 · 빗속에서 세일러 교복을 입은 학생이 한 손을 앞으로 뻗는다. 식빵 한 장이 얼굴 옆에 떠 있다. · 시범작은 프로 조교가 대필</figcaption></figure>
+      <div class="wk-task"><div class="hd">실 기 고 사 화 지</div><span class="box">감독확인란</span><p class="q">제시어: 「말하자마자 반대로」 · 주인공: 원장</p><p class="cond">3절 · 4시간 · 전경 · 중경 · 원경을 나눌 것</p><p class="src">시제 출처: 원장 방송 11-28 저녁 0:49:41 · 2:27:28 · 2:44:41</p></div>
+      <div class="wk-sub">
+        <figure><img src="img/19_3b214f37dd.jpg" alt="세 칸 만화에서 빵 한 장이 왕관 쓴 인물 곁을 벗어나 비 오는 철문 앞 진흙 웅덩이로 떨어진다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="falco" aria-hidden="true"></canvas><span class="g">A</span><b>팔콘</b> 세 칸 만화에서 빵 한 장이 왕관 쓴 인물 곁을 벗어나 비 오는 철문 앞 진흙 웅덩이로 떨어진다.</figcaption></figure>
+        <figure><img src="img/20_bbef3c8fad.jpg" alt="라이스 샤워의 답안. 색연필 그림책, 비 오는 날 파란 장미 울타리 앞의 오르페브르와 떨어진 토스트" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="rice" aria-hidden="true"></canvas><span class="g">A</span><b>라이스</b> 비가 와도 파란 장미는 핍니다. 반대로 된 것 중 유일하게 좋은 일.</figcaption></figure>
+        <figure><img src="img/21_d300675c86.jpg" alt="검은 빗줄기 아래 왕관 쓴 인물이 걸어간다. 날아간 접시 위에는 식빵이 떠 있고 뒤로 철문이 보인다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="vodka" aria-hidden="true"></canvas><span class="g">B+</span><b>보드카</b> 검은 빗줄기 아래 왕관 쓴 인물이 걸어간다. 날아간 접시 위에는 식빵이 떠 있고 뒤로 철문이 보인다.</figcaption></figure>
+      </div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「그 말 하자마자 갑자기」 「이렇게 뜬다고?」<cite>11-28 저녁 방송 2:44:41 · 2:44:43</cite></blockquote>
+    </div>
+  </article>
+
+  <article class="r2 wk" id="r2-5">
+    <h3><em>시제 5</em>칸만화 5칸: 「여기까지 할게요」<small>시로 소장</small></h3>
+    <div class="pbody">
+      <div class="wk-band"><b>원장 근황 · 11-28 새벽</b>「여기까지 할게요」(2:48:58) → 「아무튼 저는 여기서 이제 인사를 드려야 되지 않을까 싶고요」(2:53:21) → 「바이바이」(2:57:18). 끝내겠다는 말부터 진짜 끝까지 약 8분 20초.</div>
+      <div class="wk-teach"><img class="hd" src="img/22_14018d8d35.png" alt=""><div><div class="who"><b>시로 소장</b>채점 · 강의 진행</div><p>다섯 칸 중 네 칸은 손 흔들기, 마지막 칸만 화면이 꺼지게. 시계 바늘이 칸마다 움직이는지 이 여우님이 셉니다. 대사 금지.</p></div></div>
+      <figure class="fig wk-demo"><img src="img/23_9997e1f269.jpg" alt="강사 시범작. 다섯 칸 흑백 만화, 손을 흔드는 시로 소장과 움직이는 시계, 마지막 칸은 꺼진 화면" loading="lazy"><figcaption>강사 시범 · 펜 칸만화</figcaption></figure>
+      <div class="wk-task"><div class="hd">실 기 고 사 화 지</div><span class="box">감독확인란</span><p class="q">5칸 만화 · 제시: 「여기까지 할게요」 · 주인공: 원장</p><p class="cond">대사 금지 · 칸마다 시계를 그릴 것 · 마지막 칸은 꺼진 화면</p><p class="src">시제 출처: 원장 방송 11-28 새벽 2:48:58 → 2:57:18</p></div>
+      <div class="wk-sub">
+        <figure><img src="img/24_5353b5a950.jpg" alt="스마트 팔콘의 답안. 다섯 칸 세로 웹툰, 보랏빛 방에서 손을 흔드는 시로와 시계" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="falco" aria-hidden="true"></canvas><span class="g">B+</span><b>팔콘</b> 다섯 칸을 세로 스크롤로 정리. 시계가 칸마다 움직입니다. 채점은 시로가 합니다.</figcaption></figure>
+        <figure><img src="img/25_787bcf15ac.jpg" alt="사쿠라 바쿠신 오의 답안. 목탄, 다섯 칸 중 셋은 그리고 네 번째는 밑그림만, 다섯 번째는 빈 칸" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="bakushin" aria-hidden="true"></canvas><span class="g x">조건 미충족</span><b>바쿠신</b> 다섯 칸 중 세 칸. 방송보다 먼저 끝났어요.</figcaption></figure>
+        <figure><img src="img/26_93ea4fc37a.jpg" alt="킹 헤일로의 답안. 패션 크로키 다섯 칸과 원단 견본" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="king" aria-hidden="true"></canvas><span class="g">A</span><b>킹 헤일로</b> 작별 인사도 일류 포즈로. 원단 견본까지 붙여 냈습니다.</figcaption></figure>
+      </div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「안녕 안녕」 「바이바이」<cite>11-28 새벽 방송 2:57:18</cite></blockquote>
+    </div>
+  </article>
+
+  <article class="r2 wk" id="r2-6">
+    <h3><em>시제 6</em>크로키: 「앞으로 가려다 뒤로 가는 말」<small>부르봉 강사</small></h3>
+    <div class="pbody">
+      <div class="wk-band"><b>원장 근황 · 11-28 ~ 12-01</b>사흘 동안 세 번 놀랐습니다. 「페이스업을 쓰는데 왜 뒤로가니」(11-28 저녁) · 「저렇게 뒤로 쭉쭉쭉 밀리는 게」(11-29) · 「뒤로 가는 애가 어딨어요 세상에」(12-01).</div>
+      <div class="wk-teach"><canvas width="128" height="128" data-wkh="bourbon" aria-hidden="true"></canvas><div><div class="who"><b>미호노 부르봉</b>반복 훈련 담당</div><p>같은 포즈를 같은 순서로 여덟 번. 앞으로 내딛는 다리와 뒤로 밀리는 먼지가 서로 반대쪽을 가리키게 하세요. 오차는 허용하지 않습니다.</p></div></div>
+      <figure class="fig wk-demo"><img src="img/27_5043096b72.jpg" alt="누런 종이에 두 줄로 달리기 동작을 늘어놓았다. 파란 머리와 검은 머리가 번갈아 나온다." loading="lazy"><figcaption>강사 시범 · 누런 종이에 두 줄로 달리기 동작을 늘어놓았다. 파란 머리와 검은 머리가 번갈아 나온다. · 시범작은 프로 조교가 대필</figcaption></figure>
+      <div class="wk-task"><div class="hd">실 기 고 사 화 지</div><span class="box">감독확인란</span><p class="q">5분 크로키 · 제시: 앞으로 가려다 뒤로 밀리는 말</p><p class="cond">신문지 · 목탄 · 확대 금지 · 포즈 4장 이상</p><p class="src">시제 출처: 원장 방송 11-28 저녁 3:02:49 · 11-29 3:25:52 · 12-01 2:18:01</p></div>
+      <div class="wk-sub">
+        <figure><img src="img/28_080ea02624.jpg" alt="달리는 두 인물의 동작을 한 장에 늘어놓았다. 왼쪽의 파란 머리와 발밑 흙먼지에 색이 집중된다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="turbo" aria-hidden="true"></canvas><span class="g x">시간 초과</span><b>터보</b> 달리는 두 인물의 동작을 한 장에 늘어놓았다. 왼쪽의 파란 머리와 발밑 흙먼지에 색이 집중된다.</figcaption></figure>
+        <figure><img src="img/29_e462d424ab.jpg" alt="등과 수레를 배경으로 두 학생이 미끄러진다. 흙먼지가 커지면서 두 사람의 발이 서로 엇갈린다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="kitasan" aria-hidden="true"></canvas><span class="g">A</span><b>키타산</b> 등과 수레를 배경으로 두 학생이 미끄러진다. 흙먼지가 커지면서 두 사람의 발이 서로 엇갈린다.</figcaption></figure>
+        <figure><img src="img/30_6fcd44636d.jpg" alt="위아래 두 장면에서 달리던 인물들이 차례로 앞으로 고꾸라진다. 종이 오른쪽 밑에는 베어 문 초코 과자와 부스러기가 있다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="oguri" aria-hidden="true"></canvas><span class="g">B+</span><b>오구리</b> 위아래 두 장면에서 달리던 인물들이 차례로 앞으로 고꾸라진다. 종이 오른쪽 밑에는 베어 문 초코 과자와 부스러기가 있다.</figcaption></figure>
+      </div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「웃긴 놈이네? 페이스업을 쓰는데 왜 뒤로가냐?」<cite>11-28 저녁 방송 3:02:53</cite></blockquote>
+    </div>
+  </article>
+
+  <article class="r2 wk" id="r2-7">
+    <h3><em>시제 7</em>포스터: 「벌써 6개월」<small>타마모 강사</small></h3>
+    <div class="pbody">
+      <div class="wk-band"><b>원장 근황 · 11-28 저녁</b>방송을 켜자마자 「와, 벌써 6개월이야?」(0:01:19) 「와, 시간 진짜 빠르다」(0:01:21). 학원 개원보다 방송이 먼저 반년을 넘겼습니다.</div>
+      <div class="wk-teach"><canvas width="128" height="128" data-wkh="tamamo" aria-hidden="true"></canvas><div><div class="who"><b>타마모 크로스</b>소묘 보조강사 · 주말반</div><p>기념 포스터라고 비싼 종이 쓸 거 없데이. 오려 붙인 색종이로 충분하다. 6이라는 숫자는 쓰지 말고, 여섯 개를 세게 만들어라.</p></div></div>
+      <figure class="fig wk-demo"><img src="img/31_d4171d552f.jpg" alt="학생이 촛불 켜진 케이크를 든다. 주황 바탕에 날짜가 서로 다른 달력장이 떠 있다." loading="lazy"><figcaption>강사 시범 · 학생이 촛불 켜진 케이크를 든다. 주황 바탕에 날짜가 서로 다른 달력장이 떠 있다. · 시범작은 프로 조교가 대필</figcaption></figure>
+      <div class="wk-task"><div class="hd">실 기 고 사 화 지</div><span class="box">감독확인란</span><p class="q">기념 포스터 · 제시어: 「벌써 6개월」</p><p class="cond">글자 · 숫자 쓰기 금지(여섯을 그림으로 셀 것) · 3절 · 3시간</p><p class="src">시제 출처: 원장 방송 11-28 저녁 0:01:19 · 0:01:24 · 0:20:01</p></div>
+      <div class="wk-sub">
+        <figure><img src="img/32_39251aa712.jpg" alt="촛불 케이크 옆에 붓 다발을 세웠다. 학생 둘레로 노란 줄자가 휘고 달력장이 날린다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="gran" aria-hidden="true"></canvas><span class="g">A</span><b>그란</b> 촛불 케이크 옆에 붓 다발을 세웠다. 학생 둘레로 노란 줄자가 휘고 달력장이 날린다.</figcaption></figure>
+        <figure><img src="img/33_7a5c0f286e.jpg" alt="보드카의 답안. 수묵, 케이크를 안은 니시노 위로 날아가는 달력 종이, 아래 바닥의 붓 다발" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="vodka" aria-hidden="true"></canvas><span class="g">A</span><b>보드카</b> 달력이 바람에 날아갑니다. 이번엔 물을 아꼈어요. 멋은 그대로 A+.</figcaption></figure>
+        <figure><img src="img/34_2bb6779cea.jpg" alt="학생이 작은 케이크를 껴안았다. 사방으로 붓과 달력장이 날고 발밑에서 원색 물감이 튄다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="mayano" aria-hidden="true"></canvas><span class="g">A+</span><b>마야노</b> 학생이 작은 케이크를 껴안았다. 사방으로 붓과 달력장이 날고 발밑에서 원색 물감이 튄다.</figcaption></figure>
+      </div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「6개월동안 이렇게 봐주셔서」<cite>11-28 저녁 방송 0:20:01</cite></blockquote>
+    </div>
+  </article>
+
+  <article class="r2 wk" id="r2-8">
+    <h3><em>시제 8</em>기초디자인: 「작게 줄여도 읽히는 그림」<small>프로 조교</small></h3>
+    <div class="pbody">
+      <div class="wk-band"><b>원장 근황 · 11-28 저녁 · 11-29</b>「그랑티콘 하나 추가해야겠는데」(11-28 1:57:27) → 다음 날 「무엇을 하고 있는지조차 모르는 이모티콘인 것 같아서」 「이게 이모티콘이 작다 보니까」(11-29 3:51:35 · 3:51:41).</div>
+      <div class="wk-teach"><img class="hd" src="img/35_24883ee345.jpg" alt=""><div><div class="who"><b>프로 조교</b>시범작 · 비싼 시급</div><p>그란 이모티콘 열두 개. 썸네일 크기로 줄여도 웃는지 우는지 읽혀야 합격입니다. 테두리는 굵게, 표정은 과장.</p></div></div>
+      <figure class="fig wk-demo"><img src="img/36_d7df7bf1ea.jpg" alt="강사 시범작. 그란 알레그리아 이모티콘 열두 개, 마커로 굵은 테두리" loading="lazy"><figcaption>강사 시범 · 마커 아이콘 설계</figcaption></figure>
+      <div class="wk-task"><div class="hd">실 기 고 사 화 지</div><span class="box">감독확인란</span><p class="q">제시: 그란 이모티콘 12종 · 「작게 줄여도 읽히는 그림」</p><p class="cond">4절 · 3시간 · 감독관이 1m 떨어져서 읽습니다</p><p class="src">시제 출처: 원장 방송 11-28 저녁 1:57:27 · 11-29 3:51:35 · 3:51:41</p></div>
+      <div class="wk-sub">
+        <figure><img src="img/37_139ef63831.jpg" alt="니시노 플라워의 답안. 큰 종이 구석의 아주 작은 이모티콘 열두 개" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="nishino" aria-hidden="true"></canvas><span class="g">A+</span><b>니시노</b> 작게 줄여도 읽히는 그림. 늘 작게 그리던 버릇이 이번만은 정답입니다.</figcaption></figure>
+        <figure><img src="img/38_359ebc9425.jpg" alt="라이스 샤워의 답안. 파란 장미 사이에 그린 그란 이모티콘들" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="rice" aria-hidden="true"></canvas><span class="g">A</span><b>라이스</b> 이모티콘 사이마다 파란 장미. 줄이면 장미가 먼저 보여요.</figcaption></figure>
+        <figure><img src="img/39_2bfaf51777.jpg" alt="다이와 스칼렛의 답안. 고채도 수채로 그린 그란 표정 열두 개" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="scarlet" aria-hidden="true"></canvas><span class="g">B</span><b>스칼렛</b> 너무 진해서 작게 줄이면 표정보다 빨강이 먼저 읽힘. 고채도 난색 주의.</figcaption></figure>
+      </div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「그랑티콘 하나 추가하도록 하겠습니다」<cite>11-28 저녁 방송 1:57:29</cite></blockquote>
+    </div>
+  </article>
+</div>
+</div>
+    <div class="ac-wall ac-wk" id="ac-wk" hidden></div>
+    <div class="ac-wall ac-wk" id="ac-alt" hidden><p class="d altd">주차마다 대표작은 강의실 칸에 걸렸습니다. 여기는 같은 시제로 그려진 다른 판입니다. 이름 없는 말딸로 그린 첫 판 · 이전 판 · 시험판이 같이 있어요. 그림을 누르면 크게 보입니다.</p>
+<h3 class="altwk">1주차</h3>
+<figure><img src="img/40_a576a6a35f.jpg" alt="1주차 강사 시범 · 원장판" loading="lazy"><figcaption><b>강사 시범</b> 원장판</figcaption></figure>
+<figure><img src="img/41_38c0d4b6fe.jpg" alt="1주차 강사 시범 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>강사 시범</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/42_cf66ace622.jpg" alt="1주차 그란 · 원장판" loading="lazy"><figcaption><b>그란</b> 원장판</figcaption></figure>
+<figure><img src="img/43_7aa077bb24.jpg" alt="1주차 그란 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>그란</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/44_91c49d76c0.jpg" alt="1주차 킹 · 원장판" loading="lazy"><figcaption><b>킹</b> 원장판</figcaption></figure>
+<figure><img src="img/45_a857092aa5.jpg" alt="1주차 킹 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>킹</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/46_710476c873.jpg" alt="1주차 라이스 · 원장판" loading="lazy"><figcaption><b>라이스</b> 원장판</figcaption></figure>
+<h3 class="altwk">2주차</h3>
+<figure><img src="img/47_1d4280595f.jpg" alt="2주차 보드카 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>보드카</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/48_4c8924c55c.jpg" alt="2주차 보드카 · 원장판 · 2차" loading="lazy"><figcaption><b>보드카</b> 원장판 · 2차</figcaption></figure>
+<h3 class="altwk">3주차</h3>
+<figure><img src="img/49_95afe762ec.jpg" alt="3주차 강사 시범 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>강사 시범</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/50_e7ff4c06f8.jpg" alt="3주차 강사 시범 · 원장판" loading="lazy"><figcaption><b>강사 시범</b> 원장판</figcaption></figure>
+<figure><img src="img/51_7d4a56f811.jpg" alt="3주차 키타산 · 원장판" loading="lazy"><figcaption><b>키타산</b> 원장판</figcaption></figure>
+<figure><img src="img/52_305c79ef2a.jpg" alt="3주차 키타산 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>키타산</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/53_ca154d8457.jpg" alt="3주차 마야노 · 원장판" loading="lazy"><figcaption><b>마야노</b> 원장판</figcaption></figure>
+<figure><img src="img/54_8ce4600bfb.jpg" alt="3주차 마야노 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>마야노</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/55_aa4d3dda43.jpg" alt="3주차 터보 · 원장판" loading="lazy"><figcaption><b>터보</b> 원장판</figcaption></figure>
+<h3 class="altwk">4주차</h3>
+<figure><img src="img/56_3e016df622.jpg" alt="4주차 강사 시범 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>강사 시범</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/57_bf22419e45.jpg" alt="4주차 강사 시범 · 시험판 · kimura2" loading="lazy"><figcaption><b>강사 시범</b> 시험판 · kimura2</figcaption></figure>
+<figure><img src="img/58_8786da02e9.jpg" alt="4주차 팔코 · 원장판" loading="lazy"><figcaption><b>팔코</b> 원장판</figcaption></figure>
+<figure><img src="img/59_3fb4c24b4a.jpg" alt="4주차 팔코 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>팔코</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/60_faa9637849.jpg" alt="4주차 라이스 · 원장판" loading="lazy"><figcaption><b>라이스</b> 원장판</figcaption></figure>
+<figure><img src="img/61_f631701c8f.jpg" alt="4주차 스칼렛 · 원장판" loading="lazy"><figcaption><b>스칼렛</b> 원장판</figcaption></figure>
+<figure><img src="img/62_f55878fc98.jpg" alt="4주차 스칼렛 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>스칼렛</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/63_221c5f95f5.jpg" alt="4주차 스칼렛 · 원장판 · 2차" loading="lazy"><figcaption><b>스칼렛</b> 원장판 · 2차</figcaption></figure>
+<figure><img src="img/64_0a452bd678.jpg" alt="4주차 스칼렛 · 시험판 · v4" loading="lazy"><figcaption><b>스칼렛</b> 시험판 · v4</figcaption></figure>
+<h3 class="altwk">6주차</h3>
+<figure><img src="img/65_3699061390.jpg" alt="6주차 강사 시범 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>강사 시범</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/66_27ad329405.jpg" alt="6주차 강사 시범 · 원장판" loading="lazy"><figcaption><b>강사 시범</b> 원장판</figcaption></figure>
+<figure><img src="img/67_7f3869abf5.jpg" alt="6주차 강사 시범 · 원장판 · 2차" loading="lazy"><figcaption><b>강사 시범</b> 원장판 · 2차</figcaption></figure>
+<figure><img src="img/68_dd0401b2f6.jpg" alt="6주차 마야노 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>마야노</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/69_8330de389d.jpg" alt="6주차 스칼렛 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>스칼렛</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/70_464a4fb5de.jpg" alt="6주차 스칼렛 · 원장판" loading="lazy"><figcaption><b>스칼렛</b> 원장판</figcaption></figure>
+<figure><img src="img/71_8a9ea93590.jpg" alt="6주차 우라라 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>우라라</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<h3 class="altwk">7주차</h3>
+<figure><img src="img/72_6160e97439.jpg" alt="7주차 강사 시범 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>강사 시범</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/73_8ef67e4ab5.jpg" alt="7주차 팔코 · 원장판" loading="lazy"><figcaption><b>팔코</b> 원장판</figcaption></figure>
+<figure><img src="img/74_d4e25288ad.jpg" alt="7주차 팔코 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>팔코</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/75_2995aac5f7.jpg" alt="7주차 니시노 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>니시노</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/76_d284cf2b7f.jpg" alt="7주차 니시노 · 원장판" loading="lazy"><figcaption><b>니시노</b> 원장판</figcaption></figure>
+<figure><img src="img/77_6341e595ca.jpg" alt="7주차 우라라 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>우라라</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/78_da7dc49874.jpg" alt="7주차 우라라 · 원장판" loading="lazy"><figcaption><b>우라라</b> 원장판</figcaption></figure>
+<h3 class="altwk">8주차</h3>
+<figure><img src="img/79_b7436567e6.jpg" alt="8주차 강사 시범 · 원장판" loading="lazy"><figcaption><b>강사 시범</b> 원장판</figcaption></figure>
+<figure><img src="img/80_e136d3a47a.jpg" alt="8주차 강사 시범 · 원장판 · 고양이 시안 2" loading="lazy"><figcaption><b>강사 시범</b> 원장판 · 고양이 시안 2</figcaption></figure>
+<figure><img src="img/81_11cbb83bf3.jpg" alt="8주차 키타산 · 원장판 · 선택 전" loading="lazy"><figcaption><b>키타산</b> 원장판 · 선택 전</figcaption></figure>
+<figure><img src="img/82_548bc7e84c.jpg" alt="8주차 키타산 · 원장판 · 다시 뽑기 2" loading="lazy"><figcaption><b>키타산</b> 원장판 · 다시 뽑기 2</figcaption></figure>
+<figure><img src="img/83_3a508ea5fc.jpg" alt="8주차 터보 · 원장판" loading="lazy"><figcaption><b>터보</b> 원장판</figcaption></figure>
+<figure><img src="img/84_b32a49f5e2.jpg" alt="8주차 터보 · 선택 전 판" loading="lazy"><figcaption><b>터보</b> 선택 전 판</figcaption></figure>
+<figure><img src="img/85_9c53f06bb8.jpg" alt="8주차 보드카 · 원장판" loading="lazy"><figcaption><b>보드카</b> 원장판</figcaption></figure>
+<figure><img src="img/86_a1e3328f7c.jpg" alt="8주차 보드카 · 선택 전 판" loading="lazy"><figcaption><b>보드카</b> 선택 전 판</figcaption></figure>
+<h3 class="altwk">10주차</h3>
+<figure><img src="img/87_a1a8325aa1.jpg" alt="10주차 강사 시범 · 원장판" loading="lazy"><figcaption><b>강사 시범</b> 원장판</figcaption></figure>
+<figure><img src="img/88_5cce10f8b7.jpg" alt="10주차 강사 시범 · 둘째 판(이름 없는 말딸)" loading="lazy"><figcaption><b>강사 시범</b> 둘째 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/89_ca13e92c62.jpg" alt="10주차 오구리 · 원장판" loading="lazy"><figcaption><b>오구리</b> 원장판</figcaption></figure>
+<figure><img src="img/90_2f1d5f3977.jpg" alt="10주차 오구리 · 둘째 판(이름 없는 말딸)" loading="lazy"><figcaption><b>오구리</b> 둘째 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/91_7a474c7ef9.jpg" alt="10주차 스칼렛 · 원장판" loading="lazy"><figcaption><b>스칼렛</b> 원장판</figcaption></figure>
+<figure><img src="img/92_6c2fc35b89.jpg" alt="10주차 스칼렛 · 둘째 판(이름 없는 말딸)" loading="lazy"><figcaption><b>스칼렛</b> 둘째 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/93_11107af14f.jpg" alt="10주차 우라라 · 원장판" loading="lazy"><figcaption><b>우라라</b> 원장판</figcaption></figure>
+<figure><img src="img/94_69e17ed28a.jpg" alt="10주차 우라라 · 둘째 판(이름 없는 말딸)" loading="lazy"><figcaption><b>우라라</b> 둘째 판(이름 없는 말딸)</figcaption></figure>
+<h3 class="altwk">11주차</h3>
+<figure><img src="img/95_b4402ea1d3.jpg" alt="11주차 강사 시범 · 원장판" loading="lazy"><figcaption><b>강사 시범</b> 원장판</figcaption></figure>
+<figure><img src="img/96_445874a62b.jpg" alt="11주차 강사 시범 · 둘째 판(이름 없는 말딸)" loading="lazy"><figcaption><b>강사 시범</b> 둘째 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/97_514a749065.jpg" alt="11주차 그란 · 둘째 판(이름 없는 말딸)" loading="lazy"><figcaption><b>그란</b> 둘째 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/98_0711969c1a.jpg" alt="11주차 그란 · 원장판" loading="lazy"><figcaption><b>그란</b> 원장판</figcaption></figure>
+<figure><img src="img/99_a0ff9b591a.jpg" alt="11주차 그란 · 선택 전 판" loading="lazy"><figcaption><b>그란</b> 선택 전 판</figcaption></figure>
+<figure><img src="img/100_5af66b9f56.jpg" alt="11주차 킹 · 선택 전 판" loading="lazy"><figcaption><b>킹</b> 선택 전 판</figcaption></figure>
+<figure><img src="img/101_6f8818b4e8.jpg" alt="11주차 킹 · 원장판" loading="lazy"><figcaption><b>킹</b> 원장판</figcaption></figure>
+<figure><img src="img/102_e76dbd9c4e.jpg" alt="11주차 니시노 · 선택 전 판" loading="lazy"><figcaption><b>니시노</b> 선택 전 판</figcaption></figure>
+<figure><img src="img/103_a558dd9dcd.jpg" alt="11주차 니시노 · 원장판" loading="lazy"><figcaption><b>니시노</b> 원장판</figcaption></figure>
+<h3 class="altwk">12주차</h3>
+<figure><img src="img/104_2d3d7e09e7.jpg" alt="12주차 강사 시범 · 원장판" loading="lazy"><figcaption><b>강사 시범</b> 원장판</figcaption></figure>
+<figure><img src="img/105_34cca7da7c.jpg" alt="12주차 강사 시범 · 둘째 판(이름 없는 말딸)" loading="lazy"><figcaption><b>강사 시범</b> 둘째 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/106_5f13e04a5a.jpg" alt="12주차 강사 시범 · 시험판 · 공식 머리 참고" loading="lazy"><figcaption><b>강사 시범</b> 시험판 · 공식 머리 참고</figcaption></figure>
+<figure><img src="img/107_6f8abab545.jpg" alt="12주차 팔코 · 원장판" loading="lazy"><figcaption><b>팔코</b> 원장판</figcaption></figure>
+<figure><img src="img/108_8dd055389a.jpg" alt="12주차 보드카 · 둘째 판(이름 없는 말딸)" loading="lazy"><figcaption><b>보드카</b> 둘째 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/109_f7bdd05bd3.jpg" alt="12주차 보드카 · 글 방식 시험" loading="lazy"><figcaption><b>보드카</b> 글 방식 시험</figcaption></figure>
+<h3 class="altwk">14주차</h3>
+<figure><img src="img/110_ffed6f6111.jpg" alt="14주차 강사 시범 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>강사 시범</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/111_3df96842da.jpg" alt="14주차 강사 시범 · 원장판" loading="lazy"><figcaption><b>강사 시범</b> 원장판</figcaption></figure>
+<figure><img src="img/112_c2b5f7fd03.jpg" alt="14주차 키타산 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>키타산</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/113_735da0e1a4.jpg" alt="14주차 키타산 · 글 방식 시험" loading="lazy"><figcaption><b>키타산</b> 글 방식 시험</figcaption></figure>
+<figure><img src="img/114_e0d928a2b5.jpg" alt="14주차 키타산 · 선택 전 판" loading="lazy"><figcaption><b>키타산</b> 선택 전 판</figcaption></figure>
+<figure><img src="img/115_1861a4c058.jpg" alt="14주차 오구리 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>오구리</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/116_55880e965c.jpg" alt="14주차 오구리 · 글 방식 시험" loading="lazy"><figcaption><b>오구리</b> 글 방식 시험</figcaption></figure>
+<figure><img src="img/117_875123a5ce.jpg" alt="14주차 오구리 · 선택 전 판" loading="lazy"><figcaption><b>오구리</b> 선택 전 판</figcaption></figure>
+<figure><img src="img/118_be559732ac.jpg" alt="14주차 터보 · 첫 판(이름 없는 말딸)" loading="lazy"><figcaption><b>터보</b> 첫 판(이름 없는 말딸)</figcaption></figure>
+<figure><img src="img/119_9d85b6a739.jpg" alt="14주차 터보 · 원장판" loading="lazy"><figcaption><b>터보</b> 원장판</figcaption></figure>
+<h3 class="altwk">15주차</h3>
+<figure><img src="img/120_122549bfde.jpg" alt="15주차 강사 시범 · 원장판" loading="lazy"><figcaption><b>강사 시범</b> 원장판</figcaption></figure>
+<figure><img src="img/121_379e33b776.jpg" alt="15주차 강사 시범 · 원장판 · 2차" loading="lazy"><figcaption><b>강사 시범</b> 원장판 · 2차</figcaption></figure>
+<figure><img src="img/122_15366c601a.jpg" alt="15주차 그란 · 원장판" loading="lazy"><figcaption><b>그란</b> 원장판</figcaption></figure>
+<figure><img src="img/123_dc6450db75.jpg" alt="15주차 그란 · 원장판 · 2차" loading="lazy"><figcaption><b>그란</b> 원장판 · 2차</figcaption></figure>
+<figure><img src="img/124_9c63db99c2.jpg" alt="15주차 마야노 · 원장판" loading="lazy"><figcaption><b>마야노</b> 원장판</figcaption></figure>
+<figure><img src="img/125_799ae36686.jpg" alt="15주차 마야노 · 선택 전 판" loading="lazy"><figcaption><b>마야노</b> 선택 전 판</figcaption></figure>
+<figure><img src="img/126_2363841f50.jpg" alt="15주차 보드카 · 원장판 · 2차" loading="lazy"><figcaption><b>보드카</b> 원장판 · 2차</figcaption></figure></div>
+  </section>
+</section>
+<div class="ac-lb" id="ac-lb" hidden role="dialog" aria-modal="true" aria-labelledby="ac-lb-ttl">
+  <div class="win">
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><b id="ac-lb-ttl">작품 감상</b><button type="button" class="x" id="ac-lb-x" aria-label="닫기">×</button></div>
+    <div class="body">
+      <div class="stage"><button type="button" class="nv p" id="ac-lb-p" aria-label="이전 작품">‹</button><img id="ac-lb-img" alt=""><button type="button" class="nv n" id="ac-lb-n" aria-label="다음 작품">›</button></div>
+      <aside class="plaque"><canvas id="ac-lb-ch" width="240" height="300" aria-hidden="true"></canvas><div class="say" id="ac-lb-say" hidden></div><div id="ac-lb-cap"></div></aside>
+    </div>
+    <div class="strip" id="ac-lb-strip"></div>
+  </div>
+</div>
+<script src="js/a1.js"></script>
+
+  <section class="view" data-view="home" hidden>
+  <div class="home-grid"><div class="home-main">
+  <a class="news-strip" href="#/board"><b>새 소식</b> <span id="ns-count"></span> <span id="ns-last"></span> <span class="ns-go">전체 보기 ›</span></a>
+  <div class="crumb">학원 홈 › 온라인 대가반 › 입시반 A</div>
+  <div class="badges"><span class="badge">모집 중</span><span class="badge k">소수정예 개하꼬</span><span class="badge k">평생소장</span></div>
+  <h1>온라인 대가반 · 입시반 A<br>강사진이 가르치고, 원장도 같이 배웁니다</h1>
+  <p class="rank"><span class="top1">개하꼬</span> 옆 대기업 학원과 다릅니다 <span class="rk-note">(원장 「저는 개학고 그 자체입니다」 · 181일차 방송 1:08:19 · 받아쓰기 글자 그대로)</span></p>
+  <p class="lede">원장은 그림 3일 차 뉴비입니다. 그래서 주차 수업은 강사 아홉이 나눠 맡고, 원장은 같은 반 맨 뒷자리 「원장도 수강 중」 반에서 같이 배웁니다. 원장이 하는 일은 매주 끝에 한마디 하기입니다.</p>
+
+  <style>
+  .vod-hero { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 10px 0 4px; }
+  .vod-hero a { display: block; text-decoration: none; color: var(--ink); }
+  .vod-hero img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; display: block; background: #eee; }
+  .vod-hero span { display: block; font-size: 12px; color: var(--sub); margin-top: 2px; }
+  .vod-hero .cap-ch { width: 24px; height: 24px; border-radius: 50%; background: #fff3e8; vertical-align: middle; margin-right: 5px; }
+  .vod-week { list-style: none; margin: 0 0 14px; padding: 0; border-top: 2px solid #222; }
+  .vod-week li a { display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 9px 4px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .vod-week .cd { font-size: 12px; color: #fff; background: #2b2b6e; border-radius: 3px; padding: 1px 6px; text-align: center; }
+  .vod-week .cd.won { background: #a0761a; }
+  .vod-week .tch { font-size: 13px; color: var(--sub); white-space: nowrap; }
+  .vod-week .pv { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: #2a7de1; border-radius: 3px; padding: 0 5px; margin-left: 4px; }
+  .vod-won { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; background: #fbf3dc; border-radius: 8px; padding: 10px; margin: 0 0 18px; }
+  .vod-won img { width: 96px; height: auto; border-radius: 4px; }
+  .vod-won p { margin: 0; font-size: 14px; }
+  @media (max-width: 640px) { .vod-hero { grid-template-columns: 1fr 1fr; } .vod-week li a { grid-template-columns: 70px minmax(0, 1fr); } .vod-week .tch { display: none; } }
+  </style>
+  <div class="vod-hero" id="hero" aria-label="이번 학기 강사 시범작">
+    <a href="#/class/9"><img data-from="wk1" alt="1주차 루돌프 부원장 시범작 · 마커 렌더링"><span><canvas class="cap-ch" width="96" height="96" data-wkh="rudolf" aria-hidden="true"></canvas>1주차 · 루돌프</span></a>
+    <a href="#/class/10"><img data-from="wk2" alt="2주차 타마모 강사 시범작 · 연필 소묘"><span><canvas class="cap-ch" width="96" height="96" data-wkh="tamamo" aria-hidden="true"></canvas>2주차 · 타마모</span></a>
+    <a href="#/class/12"><img data-from="wk4" alt="4주차 타키온 연구실장 시범작 · 과슈 색채"><span><canvas class="cap-ch" width="96" height="96" data-wkh="takion" aria-hidden="true"></canvas>4주차 · 타키온</span></a>
+    <a href="#/class/15"><img data-from="wk7" alt="7주차 시로 소장 시범작 · 잉크 4칸 만화"><span><canvas class="cap-ch" width="96" height="96" data-wkh="shiro" aria-hidden="true"></canvas>7주차 · 시로 소장</span></a>
+  </div>
+  <p class="toc-cap">이번 학기 강사 시범작. 시범작은 프로 조교가 대필했고, 강사 얼굴과 말투는 각자 것입니다.</p>
+
+  <div class="meta">
+    <div><b>8주차 + 특강</b>강사 수업</div>
+    <div><b>강사 9명</b>안 가르쳐 주는 강사진</div>
+    <div><b>16명 + 나</b>경쟁률 17.00 : 1</div>
+  </div>
+
+  <nav class="ptabs" aria-label="반 상세 탭">
+    <button type="button" data-scroll="sec-intro">반 소개</button><button type="button" data-scroll="sec-curri">주차 수업현황</button><button type="button" data-scroll="sec-review">수강평 <b>5</b></button><button type="button" data-scroll="sec-faq">자주 묻는 질문</button><a href="#/board/qna">커뮤니티</a><a href="#/board/notice">새소식 <b id="ptab-news">12</b></a>
+  </nav>
+  <div id="sec-intro"></div>
+
+  <h2><small>RECOMMEND</small>이런 분께 추천해요</h2>
+  <ul class="check">
+    <li>원장보다 잘 그리는 분(지금 수강생 거의 전원)</li>
+    <li>파란색을 싫어했다가 좋아하게 될 분(1주차 · 4주차)</li>
+    <li>1번은 괜찮은데 자꾸 2번이 문제인 분(7주차)</li>
+    <li>수업 중에 알람을 끄고 오실 분(8주차 · 특히 고양이 폰케이스)</li>
+  </ul>
+
+  <h2 id="sec-curri"><small>MY CLASS</small>주차 수업현황</h2>
+  <p class="cur-sum">입시반 A · 주차 수업 8 · 특강 1 · 원장도 수강 중 8 · 주마다 강사 시범 → 실기 과제 → 우수작 강평 → 원장 한마디 · 시제는 모두 원장 방송에서 · 수강기한 평생</p>
+  <ul class="vod-week" aria-label="주차 수업현황">
+    <li><a href="#/class/9"><span class="cd">입시반 A</span><span><b>[1주차] 수업현황</b> 기초디자인 · 제시어 「번복」 <span class="pv">미리보기</span></span><span class="tch">루돌프 부원장</span></a></li>
+    <li><a href="#/class/10"><span class="cd">입시반 A</span><span><b>[2주차] 수업현황</b> 정물 소묘 · 핫 두 잔 → 아이스 세 잔</span><span class="tch">타마모</span></a></li>
+    <li><a href="#/class/11"><span class="cd">입시반 A</span><span><b>[3주차] 수업현황</b> 발상과 표현 · 막혔다가 터지는 순간</span><span class="tch">크로노 1타</span></a></li>
+    <li><a href="#/class/12"><span class="cd">입시반 A</span><span><b>[4주차] 수업현황</b> 색채 · 파랑만 나오는 뽑기</span><span class="tch">타키온</span></a></li>
+    <li><a href="#/class/13"><span class="cd">입시반 A</span><span><b>[5주차] 수업현황</b> 크로키 · 확대 금지 5분</span><span class="tch">부르봉</span></a></li>
+    <li><a href="#/class/14"><span class="cd">입시반 A</span><span><b>[6주차] 수업현황</b> 상황표현 · 장거리 실기장에 단거리 도구만</span><span class="tch">스즈카</span></a></li>
+    <li><a href="#/class/15"><span class="cd">입시반 A</span><span><b>[7주차] 수업현황</b> 칸만화 · 자꾸 2번이 문제다</span><span class="tch">시로 소장</span></a></li>
+    <li><a href="#/class/16"><span class="cd">입시반 A</span><span><b>[8주차] 수업현황</b> 수채 · 알람이 울린 순간의 강의실</span><span class="tch">프로 · 바나나 조교</span></a></li>
+    <li><a href="#/class/17"><span class="cd">특강</span><span><b>[특강] 역전 교실</b> 원장이 강평받는 날 · 참관</span><span class="tch">시청자</span></a></li>
+  </ul>
+  <div class="vod-won">
+    <img data-falco src="img/150_8a5ba425a4.jpg" alt="원장의 첫 창작 그림. 땀 흘리는 팔코" width="1116" height="1477">
+    <p><b>원장도 수강 중 반</b> · 원장이 그린 그림을 시로 소장이 뜯어보는 반입니다. 땀방울 17개부터 레이어 사고까지 8강. <a href="#/class/1">EP.01 땀방울론부터 ›</a></p>
+  </div>
+  <p class="toc-cap">1주차는 무료 미리보기예요. 나머지는 수강신청(땀 17방울) 뒤에 강의실에서 열립니다.</p>
+
+  <h2 id="sec-review"><small>REVIEW</small>수강평 <span class="rv-avg">★ 4.2 · 5개</span></h2>
+  <div class="rv-cards">
+    <div class="rv-card"><div class="rv-h"><b>그란 알레그리아</b><span class="rv-pct">입시반 · 수석 · 100% 수강 후 작성</span></div><div class="stars">★★★★★ <small>5</small></div><p>루돌프 부원장님 기초디자인 덕분에 주제부를 잡았습니다. 줄자는 이제 미터로 읽습니다. 가끔.</p><div class="rv-f"><span>12/06</span><button type="button" class="rv-help" data-n="4">👍 4명에게 도움 됐어요</button></div></div>
+    <div class="rv-card"><div class="rv-h"><b>라이스 샤워</b><span class="rv-pct">예비반 · 50% 수강 후 작성</span></div><div class="stars">★★★★★ <small>5</small></div><p>파랑 시제가 두 주 연속이라 라이스 처음으로 칭찬받았어요. 파란 장미는 계속 그릴게요.</p><div class="rv-f"><span>12/06</span><button type="button" class="rv-help" data-n="6">👍 6명에게 도움 됐어요</button></div></div>
+    <div class="rv-card"><div class="rv-h"><b>트윈 터보</b><span class="rv-pct">정시특강 · 50% 수강 후 작성</span></div><div class="stars">★★★☆☆ <small>3</small></div><p>시간이 모자랍니다. 오른쪽 반은 다음 수강평에 쓰겠습니다.</p><div class="rv-f"><span>12/06</span><button type="button" class="rv-help" data-n="2">👍 2명에게 도움 됐어요</button></div></div>
+    <div class="rv-card"><div class="rv-h"><b>마야노 탑건</b><span class="rv-pct">현역 고3 · 75% 수강 후 작성</span></div><div class="stars">★★★★★ <small>5</small></div><p>크로노 쌤 수업 듣고 막힌 걸 전투기로 뚫었어요! 원장님은 마야 머리가 어렵다고 하셨는데 머리 모양 바꿔도 된대요.</p><div class="rv-f"><span>12/06</span><button type="button" class="rv-help" data-n="3">👍 3명에게 도움 됐어요</button></div></div>
+    <div class="rv-card"><div class="rv-h"><b>시로 연구소 소장</b><span class="rv-pct">강사 겸 재수강 · 75% 수강 후 작성</span></div><div class="stars">★★☆☆☆ <small>2</small></div><p>강사인데 원장도 수강 중 반에서는 아직 재수강입니다. 대표작은 묻지 마세요.</p><div class="rv-f"><span>12/06</span><button type="button" class="rv-help" data-n="0">👍 0명에게 도움 됐어요</button></div></div>
+  </div>
+  <p class="toc-cap"><a href="#/board/review">수강평 전체 보기 ›</a> · 수강평은 작품 공개실 벽에 걸린 학생들이 썼습니다.</p>
+  <h2 id="sec-faq"><small>FAQ</small>자주 묻는 질문</h2>
+  <dl class="faq">
+    <dt>Q. 원장님이 직접 가르치시나요?</dt>
+    <dd>아니요. 원장은 그림 3일 차라 주차 수업은 강사진이 맡습니다. 원장은 매주 끝에 한마디만 합니다. 한마디는 모두 방송 받아쓰기에서 시각까지 맞춰 가져왔습니다.</dd>
+    <dt>Q. 수업은 몇 시에 시작하나요?</dt>
+    <dd>원장 기상 시각에 따릅니다. 원장 답: 「내가 언제 일어난다냐에 따라 달라요」(210일차 방송 2:16:41).</dd>
+    <dt>Q. 수강료가 땀 17방울이면 너무 싼 거 아닌가요?</dt>
+    <dd>돈으로 받으면 원장이 이렇게 말합니다. 「야 땅파면 천원 나오냐?」(210일차 방송 3:28:03). 그래서 땀으로 받습니다.</dd>
+    <dt>Q. 제 최애 말딸이 성능이 낮은데 실기 주제로 그려도 되나요?</dt>
+    <dd>원장 답: 「누가 키든 뭔 상관이야」(210일차 방송 2:18:16).</dd>
+    <dt>Q. 반 인원은 몇 명인가요?</dt>
+    <dd>강사 9명에 수강생 16명, 그리고 지금 이 화면을 보는 당신입니다. 옆 대기업 학원의 「강사 1:7 책임정원제」와는 계산법이 다릅니다.</dd>
+    <dt>Q. 원장님 실력이 늘면 「원장도 수강 중」 반은 어떻게 되나요?</dt>
+    <dd>「원장 초기작 연구」로 이름이 바뀌고 정가가 오릅니다. 지금이 제일 쌀 때입니다.</dd>
+  </dl>
+
+  </div>
+  <aside class="buy" aria-label="구매 패널">
+    <div class="buy-in">
+      <div class="buy-who">더비 아트 아카데미 · 강사 9명 <span>🏠</span></div>
+      <div class="buy-t">온라인 대가반 · 입시반 A <span class="top1">개하꼬</span></div>
+      <div class="buy-rate">★ 4.2 (5) · <a href="#/">학원 홈 ›</a></div>
+      <div class="price3">
+        <div><span class="pct">100%</span> <s>990,000원</s></div>
+        <div class="p2">월 0원 <small>17개월 할부가</small></div>
+        <div class="p3">땀 17방울 <small>시즌 할인가 ›</small></div>
+      </div>
+      <div class="deadline"><span id="dl-text">땀 100% 할인 종료까지</span> <b id="dl-time">00:00:17</b><button type="button" id="coupon">쿠폰 받기</button></div>
+      <div class="buy-state" id="buy-state" hidden></div>
+      <a class="buy-go" href="#/pay">땀 17방울로 수강신청 하기</a>
+      <div class="buy-sub"><button type="button" id="wish">🛒 담아두기</button><button type="button" id="beg">🎁 조르기 / 보내기</button></div>
+      <table class="buy-tb">
+        <tr><th>커리큘럼</th><td>주차 수업 8 · 특강 1 · 원장도 수강 중 8</td></tr>
+        <tr><th>수업 시간</th><td>원장 기상 시각에 따름</td></tr>
+        <tr><th>수강기한</th><td>평생(대가 실력이 늘 때까지)</td></tr>
+        <tr><th>수료증</th><td>제공 · 검정위원회 도장</td></tr>
+        <tr><th>난이도</th><td>입시반 · 원장은 그림 3일 차</td></tr>
+        <tr><th>답변여부</th><td>강사 강평 제공 · 원장 답변은 방송 중</td></tr>
+      </table>
+      <div class="buy-line"><b>할부 혜택</b> 최대 17개월 무이자(땀 1방울씩)</div>
+      <div class="buy-line"><b>국비 지원</b> 해당 없음</div>
+      <p class="warn">※ 대가의 실력이 늘면 강의 내용이 「초기작 연구」로 바뀌어 조기 마감될 수 있습니다.</p>
+    </div>
+  </aside>
+  </div>
+
+  </section>
+
+  <section class="view" data-view="class" hidden>
+    <div class="classroom">
+      <aside class="cls-side" aria-label="강의 목차">
+        <div class="cls-prog"><b>진도율 <span id="prog-n">0</span>%</b><div class="bar"><i id="prog-bar"></i></div></div>
+        <ol class="cls-list" id="cls-list"></ol>
+      </aside>
+      <div class="cls-main">
+        <div class="preview" id="preview" hidden>무료 미리보기 중 · 1주차(루돌프 부원장 · 기초디자인)만 열려 있어요 · <a href="#/pay">수강신청하면 2~8주차 · 특강 · 원장도 수강 중 반과 레벨 테스트 · 수강증까지</a></div>
+        <div class="lock" id="lock" hidden>
+          <p class="lock-t">🔒 수강신청 후 열리는 강의입니다</p>
+          <p>1주차는 무료 미리보기예요. 나머지 16강은 땀 17방울로 결제하면 평생 소장.</p>
+          <div class="lock-btns"><a class="go2" href="#/pay">땀으로 결제하고 열기</a><button class="ghost" type="button" id="tears">눈물로 결제(건너뛰기)</button></div>
+        </div>
+<style>
+.wk .pbody { display: grid; gap: 14px; }
+.wk-band { font-size: 13px; color: #6b5a2e; background: #fbf3dc; border-left: 4px solid #d9a521; padding: 7px 10px; border-radius: 4px; }
+.wk-band b { color: #8a5a00; margin-right: 6px; }
+.wk-teach { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: start; }
+.wk-teach canvas, .wk-teach img.hd { width: 64px; height: 64px; border-radius: 50%; background: #fff3e8; object-fit: cover; }
+.wk-teach .who { font-size: 13px; color: var(--sub, #666); }
+.wk-teach .who b { color: var(--ink, #222); font-size: 15px; margin-right: 6px; }
+.wk-teach p { margin: 4px 0 0; }
+.wk-task { border: 2px solid #222; padding: 10px 12px 12px; background: #fff; font-size: 14px; }
+.wk-task .hd { letter-spacing: .5em; font-weight: 800; text-align: center; border-bottom: 1px solid #222; padding-bottom: 6px; margin-bottom: 8px; }
+.wk-task .q { font-weight: 700; font-size: 15.5px; margin: 0 0 6px; }
+.wk-task .cond { color: #555; font-size: 13px; margin: 0; }
+.wk-task .src { color: #888; font-size: 12px; margin: 6px 0 0; }
+.wk-task .box { float: right; border: 1px solid #222; font-size: 11px; padding: 2px 6px; margin-left: 8px; }
+.wk-demo figcaption, .wk-sub figcaption { font-size: 13px; }
+.wk-demo img { max-width: 560px; margin: 0 auto; display: block; }
+.wk-sub { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.wk-sub figure { margin: 0; background: #faf8f3; border: 1px solid #e3dfd3; border-radius: 6px; padding: 6px; }
+.wk-sub img { width: 100%; height: auto; display: block; border-radius: 3px; }
+.wk-sub figcaption .cap-ch { width: 36px; height: 36px; border-radius: 50%; background: #fff3e8; float: left; margin: 0 6px 2px 0; }
+.r2 { border-top: 2px solid #182c8e; padding-top: 16px; margin-top: 26px; }
+.r2 > h3 { margin: 0 0 10px; font-size: 20px; } .r2 > h3 em { font-style: normal; color: #fff; background: #182c8e; border-radius: 4px; padding: 1px 8px; margin-right: 8px; font-size: 14px; vertical-align: 2px; } .r2 > h3 small { color: var(--sub, #666); font-weight: 400; font-size: 14px; margin-left: 6px; }
+.wk-sub .g { display: inline-block; min-width: 26px; text-align: center; font-weight: 800; border-radius: 3px; padding: 0 4px; margin-right: 4px; background: #2b4fd8; color: #fff; }
+.wk-sub .g.x { background: #b3261e; }
+.wk-won { margin: 0; padding: 10px 12px; background: #f3f0ff; border-radius: 6px; font-size: 14.5px; }
+.wk-won b { color: #4b3fb5; margin-right: 6px; }
+.wk-won cite { display: block; font-style: normal; color: #777; font-size: 12px; margin-top: 4px; }
+.wk-grp { list-style: none; font-size: 12px; font-weight: 800; color: #8a5a00; padding: 10px 4px 2px; letter-spacing: .04em; }
+@media (max-width: 640px) { .wk-sub { grid-template-columns: 1fr 1fr; } .wk-grp { display: none; } }
+</style>
+
+  <details class="part wk" id="part9" open>
+    <summary><span class="ptitle"><em>1주차</em>기초디자인: 제시어 「번복」</span><span class="plen">루돌프 부원장</span></summary>
+    <div class="pbody">
+      <div class="wk-band"><b>원장 근황 · 07~08월</b>파란색이 싫다더니(07-05) 「그나마 초록색」(08-10)을 거쳐 「이 파란색이 좋은 거였네.」(08-14)로 뒤집음. 이번 주 시제의 출처입니다.</div>
+      <div class="wk-teach"><canvas width="128" height="128" data-wkh="rudolf" aria-hidden="true"></canvas><div><div class="who"><b>심볼리 루돌프</b>총괄 부원장 · 기초디자인</div><p>제시물 셋 가운데 파랑을 주제부로 올리세요. 한 번 내려놨다가 다시 집어 드는 손까지 그려야 「번복」입니다. 뒤집는 데도 판단력, 「판」을 뒤집는 「판」단력이 필요하죠.</p></div></div>
+      <figure class="fig wk-demo"><img data-img="wk1" src="img/151_a6b71462a4.jpg" alt="강사 시범작. 마커 렌더링. 파랑 튜브가 파란 물감을 소용돌이처럼 뿜어내고 그 위에서 파랑 머리 터보가 앞을 가리키며, 초록 튜브 곁의 스즈카와 빨강 튜브 곁의 스칼렛은 물감에 밀려난다" loading="lazy"><figcaption>강사 시범 · 마커 렌더링 · 파랑 · 초록 · 빨강을 터보 · 스즈카 · 스칼렛이 맡았습니다 · 파랑이 끝내 이기는 순간 · 시범작은 프로 조교가 대필</figcaption></figure>
+      <div class="wk-task"><div class="hd">실 기 고 사 화 지</div><span class="box">감독확인란</span><p class="q">제시물: 파랑 · 초록 · 빨강 물감 각 1통 / 제시어: 「번복」</p><p class="cond">4절 · 4시간 · 재료 2가지 이상(한 가지만 쓰면 자격미달)</p><p class="src">시제 출처: 원장 인기 클립 07-05 · 08-10 · 08-14 · 실기 조건은 실제 대학 실기 유의사항 꼴</p></div>
+      <div class="wk-sub">
+        <figure><img src="img/152_022e34fd0e.jpg" alt="줄자가 감긴 튜브에서 파란 물감이 터지고, 파란 양갈래 머리가 그 위로 솟는다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="gran" aria-hidden="true"></canvas><span class="g">A</span><b>그란</b> 줄자가 감긴 튜브에서 파란 물감이 터지고, 파란 양갈래 머리가 그 위로 솟는다.</figcaption></figure>
+        <figure><img src="img/153_d1d2ab226e.jpg" alt="파란 드레스의 긴 자락 옆에 초록과 빨강 드레스를 세웠다. 종이 가장자리에는 색 견본이 남았다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="king" aria-hidden="true"></canvas><span class="g">A</span><b>킹 헤일로</b> 파란 드레스의 긴 자락 옆에 초록과 빨강 드레스를 세웠다. 종이 가장자리에는 색 견본이 남았다.</figcaption></figure>
+        <figure><img src="img/154_614ddad2af.jpg" alt="라이스 샤워의 답안. 색연필 한 장에 여러 장면. 위에는 스칼렛과 스즈카가 빨강 · 초록 튜브를 안고 터보는 웅크려 앉았고, 가운데는 세 튜브를 두고 다투는 손, 아래는 터보가 파란 튜브를 기울여 파란 장미를 피워 올린다" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="rice" aria-hidden="true"></canvas><span class="g">A</span><b>라이스</b> 또 파란 장미. 이번 주만은 시제가 파랑이라 정답입니다.</figcaption></figure>
+      </div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「이 파란색이 좋은 거였네.」<cite>인기 클립 「파랑색이 좋은거였네」 · 2026-08-14</cite></blockquote>
+    </div>
+  </details>
+
+  <details class="part wk" id="part10" open>
+    <summary><span class="ptitle"><em>2주차</em>정물 소묘: 핫 두 잔 → 아이스 세 잔</span><span class="plen">타마모 강사</span></summary>
+    <div class="pbody">
+      <div class="wk-band"><b>원장 근황 · 210일차</b>방송 중 주문한 커피가 핫으로 옴 → 아이스로 바꿔 달라는 민원 → 처리 완료. 민원 게시판 1호 해결 건입니다.</div>
+      <div class="wk-teach"><canvas width="128" height="128" data-wkh="tamamo" aria-hidden="true"></canvas><div><div class="who"><b>타마모 크로스</b>소묘 보조강사 · 주말반</div><p>유리는 비치는 걸 그리는 기라. 얼음 하나도 공짜 아이다, 아껴서 정확하게. 종이는 뒷면까지 쓰고.</p></div></div>
+      <figure class="fig wk-demo"><img data-img="wk2" src="img/155_f300df8eff.jpg" alt="긴 머리 학생이 머그잔을 두 손으로 감쌌다. 테이블 건너편에서 다른 손이 찬 음료를 내민다." loading="lazy"><figcaption>강사 시범 · 긴 머리 학생이 머그잔을 두 손으로 감쌌다. 테이블 건너편에서 다른 손이 찬 음료를 내민다. · 시범작은 프로 조교가 대필</figcaption></figure>
+      <div class="wk-task"><div class="hd">실 기 고 사 화 지</div><span class="box">감독확인란</span><p class="q">제시물: 머그 2 · 플라스틱 컵 3 · 얼음 · 쟁반 — 「핫 두 잔이 아이스 세 잔으로 바뀌는 순간」</p><p class="cond">4절 · 연필 · 4시간 · 정물은 정물대 밖으로 옮기지 말 것</p><p class="src">시제 출처: 210일차 커피 교환(받아쓰기 1:42 · 3:30)</p></div>
+      <div class="wk-sub">
+        <figure><img src="img/156_3b6f31609f.jpg" alt="카운터를 사이에 두고 여러 손이 잔을 모은다. 연필로 채운 테이블 앞쪽에는 빵 한 조각이 놓였다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="oguri" aria-hidden="true"></canvas><span class="g">A</span><b>오구리</b> 카운터를 사이에 두고 여러 손이 잔을 모은다. 연필로 채운 테이블 앞쪽에는 빵 한 조각이 놓였다.</figcaption></figure>
+        <figure><img src="img/157_ef5def77c4.jpg" alt="앞치마를 두른 사람과 긴 머리 학생이 잔을 든 채 마주 섰다. 검은 먹이 카운터 아래로 흐른다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="vodka" aria-hidden="true"></canvas><span class="g">B</span><b>보드카</b> 앞치마를 두른 사람과 긴 머리 학생이 잔을 든 채 마주 섰다. 검은 먹이 카운터 아래로 흐른다.</figcaption></figure>
+        <figure><img src="img/158_58675b9c3f.jpg" alt="커다란 회색 면의 오른쪽 아래에만 작은 카페 장면이 들어갔다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="nishino" aria-hidden="true"></canvas><span class="g">B</span><b>니시노</b> 커다란 회색 면의 오른쪽 아래에만 작은 카페 장면이 들어갔다.</figcaption></figure>
+      </div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「분석하면서 하는 건 진짜 너무 어렵네요.」<cite>210일차 방송 3:40:49</cite></blockquote>
+    </div>
+  </details>
+
+  <details class="part wk" id="part11" open>
+    <summary><span class="ptitle"><em>3주차</em>발상과 표현: 막혔다가 터지는 순간</span><span class="plen">크로노 1타</span></summary>
+    <div class="pbody">
+      <div class="wk-band"><b>원장 근황 · 08-07</b>경주 예측 적중. 「1, 2, 3등 잘 먹었네요.」 학원 홍보물에 「출제 예상문제 적중!」이 붙은 날입니다.</div>
+      <div class="wk-teach"><canvas width="128" height="128" data-wkh="chrono" aria-hidden="true"></canvas><div><div class="who"><b>크로노 제네시스</b>1타 강사</div><p>터지는 장면만 그리면 아무것도 안 터져요. 막혀 있던 게 화면의 반을 먹어야 나머지 반이 터집니다. 주제부는 빨강 · 노랑, 배경은 회색 마커 세 번.</p></div></div>
+      <figure class="fig wk-demo"><img data-img="wk3" src="img/159_9385fee4fa.jpg" alt="테이프로 고정한 종이 안에서 보라색 옷의 주자가 튀어나온다. 주황색 관과 파란 파편이 화면을 가른다." loading="lazy"><figcaption>강사 시범 · 테이프로 고정한 종이 안에서 보라색 옷의 주자가 튀어나온다. 주황색 관과 파란 파편이 화면을 가른다. · 시범작은 프로 조교가 대필</figcaption></figure>
+      <div class="wk-task"><div class="hd">실 기 고 사 화 지</div><span class="box">감독확인란</span><p class="q">「막혔다가 터지는 순간」을 발상하여 표현하시오.</p><p class="cond">4절 · 4시간 · 재료 자유</p><p class="src">시제 출처: 201일차 방송 2:13</p></div>
+      <div class="wk-sub">
+        <figure><img src="img/160_c13df9f910.jpg" alt="뜯겨 나온 철망 문짝이 앞으로 기울고, 주자는 그 틈으로 뛰어든다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="mayano" aria-hidden="true"></canvas><span class="g">A+</span><b>마야노</b> 뜯겨 나온 철망 문짝이 앞으로 기울고, 주자는 그 틈으로 뛰어든다.</figcaption></figure>
+        <figure><img src="img/161_c16e1fca50.jpg" alt="목판화. 축제 등롱과 가마를 배경으로, 구경꾼 사이에서 주자가 부서지는 나무 울타리를 박차고 정면으로 달려 나온다" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="kitasan" aria-hidden="true"></canvas><span class="g">A</span><b>키타산</b> 막혀 있던 울타리가 터지며 주자가 축제 한가운데로 달려 나옵니다. 색종이도 같이 터졌어요.</figcaption></figure>
+        <figure><img src="img/162_fa52bac0c9.jpg" alt="철제 틀을 부수고 달려 나오는 주자의 발밑에서 물감과 파편이 튄다. 뒤쪽 칸들은 연필선으로 남았다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="turbo" aria-hidden="true"></canvas><span class="g x">시간 초과</span><b>터보</b> 철제 틀을 부수고 주자가 달려 나옵니다. 뒤쪽은 시간이 없어 연필선으로 남았어요.</figcaption></figure>
+      </div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「저는 뭔가 하고 싶은 것들은 금방 금방 생각이 난단 말이에요.」<cite>210일차 방송 1:28:38</cite></blockquote>
+    </div>
+  </details>
+
+  <details class="part wk" id="part12" open>
+    <summary><span class="ptitle"><em>4주차</em>색채: 파랑만 나오는 뽑기</span><span class="plen">타키온 연구실장</span></summary>
+    <div class="pbody">
+      <div class="wk-band"><b>원장 근황 · 07-05</b>익명 후원 뒤 뽑기에서 「계속 파란색 밖에 안 나오잖아」. 파란색 줄기의 시작입니다(1주차와 이어짐).</div>
+      <div class="wk-teach"><canvas width="128" height="128" data-wkh="takion" aria-hidden="true"></canvas><div><div class="who"><b>아그네스 타키온</b>색채 · 재료 연구실장</div><p>파랑을 여러 가지로 갈라 칠하면 빨강 한 알이 저절로 빛나지. 흥미롭지 않나, 모르모트군? 칠하다 몸이 빛나면 그건 부작용이다. 실험 결과는 아직 0건이지만.</p></div></div>
+      <figure class="fig wk-demo"><img data-img="wk4" src="img/163_fba7bb0816.jpg" alt="강사 시범작. 과슈. 파란 캡슐이 쏟아진 가챠 기계 곁의 라이스 샤워와, 같은 춤 자세로 몸을 흔드는 키무라 셋. 파랑 · 흰 방사형 배경 아래 파랑 견본 아홉 칸과 주황 견본 한 칸, 시험관이 놓였다" loading="lazy"><figcaption>강사 시범 · 파랑 견본과 시험관 · 라이스 샤워는 가챠 앞, 키무라 댄스는 방사형 배경에서 · 시범작은 프로 조교가 대필</figcaption></figure>
+      <div class="wk-task"><div class="hd">실 기 고 사 화 지</div><span class="box">감독확인란</span><p class="q">파란 캡슐만 계속 나오는 뽑기 기계 — 아무도 못 뽑은 빨간 캡슐 하나를 주제부로 하시오.</p><p class="cond">4절 · 4시간 · 고채도 난색은 한 군데만(교수님 눈이 아플 수 있음)</p><p class="src">시제 출처: 원장 인기 클립 07-05</p></div>
+      <div class="wk-sub">
+        <figure><img src="img/164_96775cd320.jpg" alt="색연필 그림책. 파란 장미 사이에 서 있는 라이스 샤워 옆에서, 파란 캡슐이 가득한 가챠 기계(빨간 구슬 하나) 곁에서 키무라 셋이 같은 춤 자세로 서 있다" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="rice" aria-hidden="true"></canvas><span class="g">A</span><b>라이스</b> 파란 장미 사이에 얌전히 서 있습니다. 가챠 기계는 거의 파랑 일색(빨강은 한 알)이고 키무라 셋만 신났어요.</figcaption></figure>
+        <figure><img src="img/165_2613997310.jpg" alt="수채와 잉크. 가챠 기계에 매달린 라이스 샤워 옆에서, 키무라 셋이 팔을 꺾은 같은 자세로 얼굴을 찡그린다" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="scarlet" aria-hidden="true"></canvas><span class="g">A+</span><b>스칼렛</b> 가챠 기계에 매달린 학생 옆에서 키무라 셋이 얼굴을 찡그린 채 같은 춤을 춥니다. 표정이 과해서 웃깁니다.</figcaption></figure>
+        <figure><img src="img/166_9404447369.jpg" alt="세 칸 웹툰. 위 칸에서 라이스가 가챠 기계 앞에서 당황하고, 가운데 칸에서 키무라 셋이 같은 춤을 추며, 아래 칸 무대 조명 아래에서도 춤이 이어진다" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="falco" aria-hidden="true"></canvas><span class="g">A</span><b>팔콘</b> 라이스가 당황하는 사이 키무라 셋은 무대까지 차지하고 춤춥니다. 야광봉은 시제에 없어요.</figcaption></figure>
+      </div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「계속 파란색 밖에 안 나오잖아」<cite>인기 클립 「네에!?!?」 · 2026-07-05</cite></blockquote>
+    </div>
+  </details>
+
+  <details class="part wk" id="part13" open>
+    <summary><span class="ptitle"><em>5주차</em>크로키: 확대 금지 5분</span><span class="plen">부르봉 강사</span></summary>
+    <div class="pbody">
+      <div class="wk-band"><b>원장 근황 · 08-18</b>무관 시절. 「진짜 아쉽게 졌거든」. 이때는 아직 아무 상도 없었습니다.</div>
+      <div class="wk-teach"><canvas width="128" height="128" data-wkh="bourbon" aria-hidden="true"></canvas><div><div class="who"><b>미호노 부르봉</b>반복 훈련 담당</div><p>같은 그림을, 같은 순서로, 끝까지. 여덟 장이 모두 같아야 합격입니다. 확대는 금지. 멀리서 보이는 것만 그립니다.</p></div></div>
+      <figure class="fig wk-demo"><img data-img="wk5" src="img/149_7d945766ce.jpg" alt="강사 시범작. 크로키, 네 명의 말딸이 달리는 자세 네 가지를 윗줄과 아랫줄에 똑같이 되풀이한 여덟 칸" loading="lazy"><figcaption>강사 시범 · 크로키 8칸(4포즈를 두 번 · 전부 같음 · 의도한 것입니다)</figcaption></figure>
+      <div class="wk-task"><div class="hd">실 기 고 사 화 지</div><span class="box">감독확인란</span><p class="q">달리는 말딸들을 5분 포즈로 크로키하시오. 확대 금지.</p><p class="cond">5절 스케치북 · 연필 · 콘테 · 목탄만 · 포즈 2개마다 5분 휴식 · 끝나기 20분 전 잘된 것 골라 서명</p><p class="src">시제 출처: 210일차 방송 0:18(「확대 금지」) · 조건은 청강대 제스처드로잉 꼴</p></div>
+      <div class="wk-sub">
+        <figure><img src="img/167_f2362b2229.jpg" alt="사쿠라 바쿠신 오의 답안. 목탄 크로키" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="bakushin" aria-hidden="true"></canvas><span class="g x">조건 미충족</span><b>바쿠신</b> 시제를 반만 읽고 앞의 둘만 공들여 그림. 뒤는 작은 실루엣으로 남김.</figcaption></figure>
+        <figure><img src="img/168_324b35375d.jpg" alt="킹 헤일로의 답안. 패션 크로키" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="king" aria-hidden="true"></canvas><span class="g">A</span><b>킹 헤일로</b> 경주로 옆에 원단 견본을 붙여 옴. 크로키에 소재 표기는 필요 없습니다.</figcaption></figure>
+        <figure><img src="img/169_d54fe7342f.jpg" alt="오구리 캡의 답안. 연필 소묘" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="oguri" aria-hidden="true"></canvas><span class="g">B</span><b>오구리</b> 5분 안에 다 그렸고, 그사이 초코파이도 먹었습니다. 종이 아래에 베어 문 초코파이와 부스러기가 남아 있습니다.</figcaption></figure>
+      </div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「절대 방심하지 마라」<cite>201일차 방송 2:43:36</cite></blockquote>
+    </div>
+  </details>
+
+  <details class="part wk" id="part14" open>
+    <summary><span class="ptitle"><em>6주차</em>상황표현: 장거리 실기장에 단거리 도구만</span><span class="plen">스즈카 강사</span></summary>
+    <div class="pbody">
+      <div class="wk-band"><b>원장 근황 · 09-19 → 181일차</b>코스프레 행사는 「그냥 귀찮아서」 안 감. 그 뒤 첫 코스프레가 스즈카 옷이었습니다. 그래서 스즈카가 이 반 담당입니다.</div>
+      <div class="wk-teach"><canvas width="128" height="128" data-wkh="suzuka" aria-hidden="true"></canvas><div><div class="who"><b>사일런스 스즈카</b>코스프레 실기 담당</div><p>선두에서 보는 경치처럼, 화면 맨 앞은 비워 두세요. 감독관 · 시계 · 4절 화지, 셋 중 하나라도 빠지면 조건 미충족입니다.</p></div></div>
+      <figure class="fig wk-demo"><img data-img="wk6" src="img/170_08e7178784.jpg" alt="교실 앞자리 학생이 한 손엔 연필, 다른 손엔 초시계를 쥐고 옆을 돌아본다. 책상 위에는 스파이크 신발이 놓였다. 바로 앞 이젤의 흰 종이는 비어 있다." loading="lazy"><figcaption>강사 시범 · 교실 앞자리 학생이 한 손엔 연필, 다른 손엔 초시계를 쥐고 옆을 돌아본다. 책상 위에는 스파이크 신발이 놓였다. 바로 앞 이젤의 흰 종이는 비어 있다. · 시범작은 프로 조교가 대필</figcaption></figure>
+      <div class="wk-task"><div class="hd">실 기 고 사 화 지</div><span class="box">감독확인란</span><p class="q">아래의 상황을 읽고 주요요소들을 포함시켜 한 화면 안에 표현하시오. — 4시간짜리 장거리 실기장에 단거리 도구(스파이크 · 초시계 · 몽당연필)만 들고 온 수험생. 감독관 · 시계 · 4절 화지를 반드시 넣을 것.</p><p class="cond">4절 · 4시간 · 투명수채</p><p class="src">시제 출처: 210일차 방송 3:18(시청자 「장거리 마장에서 … 실점」) · 문장 꼴은 청강대 상황표현 시제</p></div>
+      <div class="wk-sub">
+        <figure><img src="img/171_70749ee076.jpg" alt="넓은 시험장에서 팔콘이 빈 화지 앞에 앉아 있고, 뒤에서 감독관이 학생 쪽으로 손을 뻗고, 벽에는 큰 시계가 걸려 있다. 발치에는 가방과 물감통이 놓였다" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="scarlet" aria-hidden="true"></canvas><span class="g">A+</span><b>스칼렛</b> 시험장이 깊고 시계는 크고 화지는 비었습니다. 감독관 손끝이 가장 무섭게 그려졌어요.</figcaption></figure>
+        <figure><img src="img/172_892e29ebd6.jpg" alt="거대한 시계가 조각나는 아래로 학생이 달려든다. 신발 두 짝도 양옆으로 날아간다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="mayano" aria-hidden="true"></canvas><span class="g">A</span><b>마야노</b> 거대한 시계가 조각나는 아래로 학생이 달려든다. 신발 두 짝도 양옆으로 날아간다.</figcaption></figure>
+        <figure><img src="img/173_19850d3676.jpg" alt="흑백 만화 안에서 학생의 표정과 손짓이 칸마다 달라진다. 이젤 뒤의 감독자는 서서 지켜본다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="urara" aria-hidden="true"></canvas><span class="g">B</span><b>우라라</b> 흑백 만화 안에서 학생의 표정과 손짓이 칸마다 달라진다. 이젤 뒤의 감독자는 서서 지켜본다.</figcaption></figure>
+      </div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「이거 내가 예민한 거야?」<cite>210일차 방송 3:19:04 · 시청자의 장거리 지적 바로 뒤</cite></blockquote>
+    </div>
+  </details>
+
+  <details class="part wk" id="part15" open>
+    <summary><span class="ptitle"><em>7주차</em>칸만화: 자꾸 2번이 문제다</span><span class="plen">시로 소장</span></summary>
+    <div class="pbody">
+      <div class="wk-band"><b>원장 근황 · 10-26</b>우마무스메 랭킹 1위. 「1등 했구만」 · 1등 말딸은 그란 알레그리아. 학원 앞 현수막 「경축」이 걸린 날입니다.</div>
+      <div class="wk-teach"><img class="hd" src="img/22_14018d8d35.png" alt=""><div><div class="who"><b>시로 소장</b>채점 · 강의 진행</div><p>대사 금지 시제라 숫자 「2」가 대사를 대신합니다. 칸 넓이로 절망을 키우세요. 첫 칸 30%, 마지막 칸 40%가 이 여우님 공식이에요. 강사 소개에 걸린 제 대표작은 묻지 마세요.</p></div></div>
+      <figure class="fig wk-demo"><img data-img="wk7" src="img/174_c7442f50db.jpg" alt="강사 시범작. 잉크 네 칸 만화. 한 칸에 한 명씩, 결승선을 가까스로 지나는 말딸 · 풀밭에 무릎 꿇은 말딸 · 빈 경기장 시상대 위의 작은 말딸 · 커다란 숫자 3에 한 손을 짚고 다른 손은 가슴에 얹은 말딸이 나온다" loading="lazy"><figcaption>강사 시범 · 잉크 4칸 · 대사 없음 · 승부복 · 스칼렛 · 오르페브르 · 콘도르 · 네이처</figcaption></figure>
+      <div class="wk-task"><div class="hd">실 기 고 사 화 지</div><span class="box">감독확인란</span><p class="q">「1번도 만만치 않은데, 자꾸 2번이 문제다」를 4칸 이상 칸만화로 그리시오. 대사 금지.</p><p class="cond">4절 · 4시간 · 흑백 · 자 사용 가능</p><p class="src">시제 출처: 원장 인기 클립 「2번이 문제」 09-15(첫 등장 08-12) · 대사 금지는 경기대 「상상으로 4컷」 꼴</p></div>
+      <div class="wk-sub">
+        <figure><img src="img/175_29323ce26b.jpg" alt="연필 만화 속 트랙에는 숫자 2가 되풀이된다. 마지막 칸에서는 학생 옆의 3이 화면을 차지한다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="urara" aria-hidden="true"></canvas><span class="g">A</span><b>우라라</b> 연필 만화 속 트랙에는 숫자 2가 되풀이된다. 마지막 칸에서는 학생 옆의 3이 화면을 차지한다.</figcaption></figure>
+        <figure><img src="img/176_1e3dcbd2d6.jpg" alt="시험지에 트랙과 주자의 모습을 네 칸으로 담았다. 마지막 칸에서는 인물 옆의 3이 유난히 크다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="falco" aria-hidden="true"></canvas><span class="g">A</span><b>팔콘</b> 시험지에 트랙과 주자의 모습을 네 칸으로 담았다. 마지막 칸에서는 인물 옆의 3이 유난히 크다.</figcaption></figure>
+        <figure><img src="img/177_8dba8c50ae.jpg" alt="넓게 빈 종이 오른쪽 아래에 네 칸짜리 작은 답안이 붙어 있다." loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="nishino" aria-hidden="true"></canvas><span class="g">B</span><b>니시노</b> 넓게 빈 종이 오른쪽 아래에 네 칸짜리 작은 답안이 붙어 있다.</figcaption></figure>
+      </div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「자꾸 2번이 문제야 이거」<cite>인기 클립 「2번이 문제」 · 2026-09-15</cite></blockquote>
+    </div>
+  </details>
+
+  <details class="part wk" id="part16" open>
+    <summary><span class="ptitle"><em>8주차</em>수채: 알람이 울린 순간의 강의실</span><span class="plen">프로 · 바나나 조교</span></summary>
+    <div class="pbody">
+      <div class="wk-band"><b>원장 근황 · 12월</b>붓을 들다. 원장의 그림 공부는 아래 「원장도 수강 중」 반에서 이어집니다.</div>
+      <div class="wk-teach"><img class="hd" src="img/140_1dd189abf6.jpg" alt=""><div><div class="who"><b>바나나 조교</b>시범작 · 알바</div><p>이번 주 시범은 프로 조교 선배가 그렸습니다(장당 약 134센트). 선배가 그림 아래에 제시어를 멋대로 적어 넣어서 그 줄은 잘랐어요. 묻지 않으셨지만요.</p></div></div>
+      <figure class="fig wk-demo"><img data-img="wk8" src="img/148_ead09a849a.jpg" alt="강사 시범작. 수채. 알람이 울린 순간, 이젤과 책상 사이에서 놀란 말딸 수강생들이 붓과 물통을 날린다" loading="lazy"><figcaption>강사 시범 · 투명수채 · 알람이 울린 순간</figcaption></figure>
+      <div class="wk-task"><div class="hd">실 기 고 사 화 지</div><span class="box">감독확인란</span><p class="q">휴대폰 알람이 울린 순간의 강의실을 그리시오. 알람 화면에는 아기 고양이가 춤추는 영상이 나옵니다. 알람은 셋 중 하나를 골라 그릴 것: 「아침이 왔다잖아」 · 「개강이 왔다잖아」 · 「우리 모두 다같이 학교가 짝짝」.</p><p class="cond">4절 · 4시간 · 수채 · 시험장에선 휴대폰을 끄고 보관봉투에</p><p class="src">시제 출처: 201일차 방송 1:52(알람) · 알람 영상 셋(방송에 오는 고양이 알람) · 조건은 실제 대학 실기 유의사항 꼴</p></div>
+      <div class="wk-sub">
+        <figure><img src="img/178_33317a7b3f.jpg" alt="트윈 터보의 답안. 수채와 연필선. 의자 위 휴대폰이 울리자 화판 앞 학생이 팔을 들며 놀라고, 오른쪽 절반은 연필선으로만 남았다" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="turbo" aria-hidden="true"></canvas><span class="g x">시간 초과</span><b>터보</b> 알람이 울린 순간을 골랐습니다. 오른쪽 반은 알람보다 먼저 연필선으로 끝났습니다.</figcaption></figure>
+        <figure><img src="img/179_9576317f0c.jpg" alt="키타산 블랙의 답안. 목판화, 축제 등롱이 걸린 강의실에서 이젤 사이 수강생들이 팔을 들고 놀라며, 책상 위 휴대폰 곁으로 물이 쏟아진다" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="kitasan" aria-hidden="true"></canvas><span class="g">A</span><b>키타산</b> 알람이 울리자 강의실이 축제판이 됐어요. 물통도 같이 쏟아졌습니다. 왓쇼이.</figcaption></figure>
+        <figure><img src="img/180_29dd96d009.jpg" alt="보드카의 답안. 수묵과 먹선, 이젤 사이에서 놀란 말딸 둘과 의자 위 휴대폰 주위로 먹물이 튄다" loading="lazy"><figcaption><canvas class="cap-ch" width="96" height="96" data-wkh="vodka" aria-hidden="true"></canvas><span class="g">B+</span><b>보드카</b> 「우리 모두 다같이 학교가 짝짝」을 골랐습니다. 먹물이 알람보다 먼저 튀었어요.</figcaption></figure>
+      </div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「또 너야? 악질 고양이? 너가 보낸 거니?」<cite>201일차 방송 1:52:20</cite></blockquote>
+    </div>
+  </details>
+
+  <details class="part wk" id="part17" open>
+    <summary><span class="ptitle"><em>특강</em>역전 교실: 원장이 강평받는 날</span><span class="plen">참관 수업</span></summary>
+    <div class="pbody">
+      <div class="wk-band"><b>210일차 · 앞 1시간 10분</b>그림을 잘 아는 시청자가 원장의 니시노를 실시간으로 피드백했습니다. 이날만은 원장이 학생 자리에 앉습니다. 수강생은 뒤에서 참관합니다.</div>
+      <figure class="fig wk-demo"><img src="img/04_2bd19a87a7.jpg" alt="원장이 그린 니시노 플라워" loading="lazy"><figcaption>강평받은 작품 · 원장 · 니시노 플라워</figcaption></figure>
+      <div class="wk-task"><div class="hd">참 관 기 록</div><p class="q">시청자 강평 「니시노가 생동감이 확 생겼어요」</p><p class="cond">고친 뒤 나온 말(210일차 0:16:59) · 그 앞에서는 눈과 눈 사이 간격 · 비율을 짚었습니다. 강평 말은 받아쓰기에 두 목소리가 섞여 있어 원문 그대로 옮기지 않고 풀어 썼어요.</p></div>
+      <blockquote class="wk-won"><b>원장 한마디</b>「이거 채색 포함하면 한 8, 9시간 걸렸나?」<cite>210일차 방송 0:36:13</cite></blockquote>
+    </div>
+  </details>
+
+
+
+  <details class="part" id="part1" open>
+    <summary><span class="ptitle"><em>EP.01</em>땀방울론: 긴장은 물방울 수에 비례한다</span><span class="plen">클립 1개</span></summary>
+    <div class="pbody">
+      <p>대가는 첫 작품에서 땀방울을 아끼지 않았습니다. 강의 진행자가 직접 셌어요. 버튼을 누를 때마다 하나씩 동그라미를 칩니다.</p>
+      <div class="counter"><button class="btn" id="cnt-next" type="button">땀방울 하나 세기</button><button class="btn" id="cnt-all" type="button">한꺼번에</button><output id="cnt-out" aria-live="polite">0 / 17</output></div>
+      <figure class="fig">
+        <img src="img/150_8a5ba425a4.jpg" alt="같은 팔코 그림" width="1116" height="1477">
+        <svg class="ov" id="drops" viewBox="0 0 1116 1477" aria-hidden="true"></svg>
+        <figcaption>흰 방울 12개(머리 5 · 목 2 · 옷 5) + 살색 옅은 방울 5개(가슴 3 · 두 팔 하나씩). 폰 갈무리를 두 배로 키워 눈으로 셌습니다.</figcaption>
+      </figure>
+      <p>포인트: 하늘에는 한 방울도 없습니다. 땀은 사람만 흘린다는 대가의 원칙입니다.</p>
+    </div>
+  </details>
+
+  <details class="part" id="part2" open>
+    <summary><span class="ptitle"><em>EP.02</em>해부학 재해석: 계단 · 톱니 · 볼터치</span><span class="plen">클립 2개</span></summary>
+    <div class="pbody">
+      <p>교과서 해부학은 잊으세요. 대가의 몸에는 계단이 있습니다.</p>
+      <figure class="fig">
+        <img src="img/150_8a5ba425a4.jpg" alt="팔코 그림에 해부학 표시" width="1116" height="1477">
+        <svg class="ov" viewBox="0 0 1116 1477" aria-hidden="true">
+          <g fill="none" stroke="#d8232a" stroke-width="6" stroke-linecap="round">
+            <circle cx="358" cy="185" r="48"/><circle cx="672" cy="122" r="48"/>
+            <circle cx="384" cy="496" r="26"/><circle cx="738" cy="490" r="26"/>
+            <ellipse cx="560" cy="808" rx="120" ry="46" transform="rotate(-4 560 808)"/>
+            <path d="M678 826 Q740 900 790 950"/>
+          </g>
+          <g font-family="Nanum Pen Script" fill="#d8232a" font-size="52">
+            <text x="120" y="120">귀 끝은 톱니로 1, 2</text>
+            <text x="770" y="440">노란 손톱 3, 4</text>
+            <text x="760" y="1000">쇄골은 계단 5</text>
+          </g>
+        </svg>
+      </figure>
+      <figure class="fig" style="margin-top:14px">
+        <img data-img="copy" src="img/181_86667579e7.jpg" alt="12월 2일 따라 그리기 화면. 왼쪽 원본, 오른쪽 안맹이 따라 그린 그림" width="1116" height="838">
+        <svg class="ov" viewBox="0 0 1116 838" aria-hidden="true">
+          <g fill="none" stroke="#d8232a" stroke-width="5" stroke-linecap="round">
+            <circle cx="806" cy="606" r="40"/><circle cx="990" cy="610" r="40"/>
+          </g>
+          <text x="700" y="720" font-family="Nanum Pen Script" font-size="46" fill="#d8232a">무릎 볼터치 6</text>
+        </svg>
+        <figcaption>12월 2일 따라 그리기. 원본은 무릎이 화면 밖이라 대가가 무엇을 보고 볼터치를 넣었는지는 아무도 모릅니다.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <details class="part" id="part3" open>
+    <summary><span class="ptitle"><em>EP.03</em>원작을 넘어서: 빈손에 하트와 케이크를 쥐여 주는 법</span><span class="plen">클립 2개</span></summary>
+    <div class="pbody">
+      <p>원작은 두 손을 모으고 있습니다. 대가는 그 손에 하트 머그컵을 쥐여 주고, 눈을 감겨 웃게 만들었습니다. 따라 그리기라고 원본을 그대로 따르지는 않는 것, 그것이 대가의 해석력입니다.</p>
+      <figure class="fig">
+        <img src="img/182_00f0c338ef.jpg" alt="방송 화면. 왼쪽에 원본 캐릭터, 오른쪽에 머그컵을 든 선화" width="800" height="625">
+        <svg class="ov" viewBox="0 0 800 625" aria-hidden="true">
+          <g fill="none" stroke="#d8232a" stroke-width="5" stroke-linecap="round">
+            <ellipse cx="268" cy="405" rx="62" ry="44"/>
+            <path d="M330 400 Q420 330 488 420"/><path d="M470 400 L490 424 L460 428"/>
+            <ellipse cx="560" cy="445" rx="70" ry="82"/>
+          </g>
+          <g font-family="Nanum Pen Script" fill="#d8232a" font-size="38">
+            <text x="210" y="500">빈손</text>
+            <text x="600" y="560">하트 추가!</text>
+          </g>
+        </svg>
+        <figcaption>방송 중 선화(파일 이름 「일러스트 20261203」). 원작 쪽 손 모양과 머그컵 자리를 빨간 펜으로 표시했어요.</figcaption>
+      </figure>
+      <p><b>속보.</b> 10분쯤 뒤 대가는 비어 있던 다른 손바닥에 <b>딸기 케이크</b>까지 올려 줬습니다. 케이크는 케이크 그림을 캔버스 한쪽에 붙여 놓고 보면서 그렸어요. 원작이 빈손으로 하던 일을 대가는 두 손으로 합니다.</p>
+      <figure class="fig">
+        <img data-img="navi" src="img/183_6cb126e3be.jpg" alt="방송 내비게이터 창. 왼쪽 원본 캐릭터는 두 손을 모았고, 오른쪽 선화는 한 손에 하트 머그컵, 다른 손에 케이크 조각을 들었다" width="603" height="553">
+        <svg class="ov" viewBox="0 0 603 553" aria-hidden="true">
+          <g fill="none" stroke="#d8232a" stroke-width="4" stroke-linecap="round">
+            <circle cx="140" cy="210" r="30"/>
+            <circle cx="290" cy="222" r="44"/>
+            <ellipse cx="552" cy="236" rx="50" ry="40"/>
+          </g>
+          <g font-family="Nanum Pen Script" fill="#d8232a" font-size="34">
+            <text x="60" y="290">빈손</text>
+            <text x="250" y="320">하트 머그</text>
+            <text x="470" y="320">케이크!!</text>
+          </g>
+        </svg>
+        <figcaption>같은 방송 뒤쪽 화면의 내비게이터 창(폰 화면 5.4배 확대라 흐립니다).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <details class="part" id="part4" open>
+    <summary><span class="ptitle"><em>EP.04</em>미완의 미학: 팔은 「나중에」의 영역</span><span class="plen">클립 1개</span></summary>
+    <div class="pbody">
+      <p>대가는 다리와 바지와 꼬리를 먼저 완성하고, 팔은 선 몇 가닥으로 남겨 둡니다. 여백의 미입니다. 아직 안 그린 게 아니라 남겨 둔 겁니다. 아마도요.</p>
+      <figure class="fig">
+        <img src="img/181_86667579e7.jpg" alt="따라 그린 그림 위쪽의 팔이 선으로만 남은 모습" width="1116" height="838">
+        <svg class="ov" viewBox="0 0 1116 838" aria-hidden="true">
+          <g fill="none" stroke="#d8232a" stroke-width="5" stroke-linecap="round">
+            <rect x="690" y="88" width="410" height="140" rx="20"/>
+          </g>
+          <text x="720" y="270" font-family="Nanum Pen Script" font-size="46" fill="#d8232a">팔 = 나중에</text>
+        </svg>
+      </figure>
+    </div>
+  </details>
+
+  <details class="part" id="part5" open>
+    <summary><span class="ptitle"><em>EP.05</em>수강생 과제: 진행자의 안맹체 모작</span><span class="plen">첨삭 1장</span></summary>
+    <div class="pbody">
+      <p>강의를 끝까지 들은 진행자가 직접 안맹체로 팔코를 그렸습니다. 대가의 원본 위에, 배운 대로 땀방울을 더했어요.</p>
+      <div class="sheet" id="sheet">
+        <div class="sheet-in">
+          <div>
+            <figure class="fig">
+              <canvas id="mojak" width="1116" height="1477" role="img" aria-label="시로의 모작. 팔코 그림에 땀방울이 훨씬 많이 더해져 있고 하늘에도 땀이 떠 있다"></canvas>
+              <svg class="ov" viewBox="0 0 1116 1477" aria-hidden="true">
+                <g fill="none" stroke="#d8232a" stroke-width="7" stroke-linecap="round">
+                  <ellipse cx="170" cy="260" rx="150" ry="120"/>
+                  <ellipse cx="960" cy="1150" rx="140" ry="190"/>
+                </g>
+                <g font-family="Nanum Pen Script" fill="#d8232a" font-size="64">
+                  <text x="30" y="470">하늘은 땀 안 흘림</text>
+                  <text x="800" y="930">구름도요</text>
+                </g>
+              </svg>
+            </figure>
+            <ul class="notes">
+              <li>땀방울 <span id="mojak-n">40</span>개. 대가는 17개였습니다. 과유불급</li>
+              <li>하늘 · 구름에 땀 금지 (EP.01 포인트 안 들었음)</li>
+              <li>계단 쇄골을 따라 하지 않음. 원본 위에 그렸으니 당연함</li>
+              <li>판정: 재수강</li>
+            </ul>
+            <div class="sorry">첫 첨삭이라 말이 셀 수 있습니다… 죄송합니다(_ _)</div>
+            <div class="sign">안맹체 검정위원회</div>
+          </div>
+          <div class="vert">빨간 펜 실례합니다!</div>
+        </div>
+      </div>
+      <div class="verdict">
+        <div class="face" id="face-shiro-sad"><img src="img/184_eceee3f261.png" alt="재수강 판정을 받은 시로 소장 얼굴"></div>
+        <p>진행자 한마디: 「땀은 많을수록 긴장감이 산다고 배웠는데… 대가의 절제는 EP.01에 이미 있었다.」</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="part" id="part6" open>
+    <summary><span class="ptitle"><em>EP.06</em>화백의 설욕전: 다시 그린 팔코</span><span class="plen">시안 2장</span></summary>
+    <div class="pbody">
+      <p>재수강 판정에 자존심이 상한 진행자가 붓을 버리고 좌표로 갔습니다. 대가의 팔코에서 머리 · 손 · 리본 자리를 픽셀 단위로 재서 SVG 경로 <span id="sf-n">0</span>개로 그린 1차 시안은 아래와 같습니다.</p>
+      <div class="sf-first">
+        <div class="sf-thumb"><svg id="siro-svg" viewBox="0 0 1116 1477" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="시로 화백이 SVG로 그린 팔코. 안맹 그림과 같은 자세로 두 손을 볼에 댄 양갈래 소녀">
+  <!-- 시로 화백 작업 노트: 좌표는 대가의 팔코(1116×1477)에서 잼 · 옷은 공식 서포트 카드 渚のオフショット 분홍 프릴 수영복 · 땀 17방울은 PART 1 좌표 그대로 -->
+  <defs>
+    <linearGradient id="sf-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b97e6"/><stop offset="1" stop-color="#93d3f8"/></linearGradient>
+    <pattern id="sf-dot" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#e2558f"/><circle cx="11" cy="11" r="5" fill="#fff"/></pattern>
+  </defs>
+  <rect width="1116" height="1477" fill="url(#sf-sky)"/>
+  <g fill="#fff">
+    <circle cx="60" cy="1000" r="110"/><circle cx="190" cy="1120" r="120"/><circle cx="90" cy="1260" r="150"/><circle cx="300" cy="1380" r="150"/><rect x="0" y="1260" width="420" height="217"/>
+    <circle cx="1080" cy="1080" r="90"/><circle cx="960" cy="1200" r="110"/><circle cx="1060" cy="1290" r="130"/><circle cx="840" cy="1380" r="130"/><rect x="760" y="1300" width="356" height="177"/>
+  </g>
+  <g stroke="#3a2a35" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 양갈래(뒤) -->
+    <path d="M390 330 Q250 380 178 520 Q160 650 250 760 Q300 820 345 850 Q290 720 310 600 Q330 480 400 400 Z" fill="#a0785a"/>
+    <path d="M745 320 Q880 360 920 540 Q930 680 830 820 Q810 780 840 700 Q860 560 760 420 Z" fill="#a0785a"/>
+    <!-- 뒷머리 -->
+    <path d="M385 560 Q350 300 560 228 Q770 300 738 560 Z" fill="#8c6449"/>
+    <!-- 귀(끝 톱니 — 대가의 기법) -->
+    <path d="M395 292 L358 165 L374 188 L382 158 L432 270 Z" fill="#a0785a"/>
+    <path d="M650 256 L672 104 L682 128 L694 100 L716 246 Z" fill="#a0785a"/>
+    <path d="M400 278 L375 205 L418 268 Z" fill="#f3d9c8" stroke="none"/>
+    <path d="M662 246 L678 150 L700 240 Z" fill="#f3d9c8" stroke="none"/>
+    <!-- 목 · 어깨 · 가슴 -->
+    <path d="M520 700 L515 775 L612 775 L608 700 Z" fill="#fde3cf"/>
+    <path d="M375 790 Q560 755 748 790 L742 955 L428 955 Z" fill="#fde3cf"/>
+    <path d="M472 792 L545 792 L553 806 L600 806 L610 792 L680 792" fill="none" stroke-width="4"/>
+    <!-- 위팔 -->
+    <path d="M398 782 Q340 905 290 1100 L332 1122 Q388 935 436 805 Z" fill="#fde3cf"/>
+    <path d="M726 782 Q786 905 840 1100 L798 1122 Q742 935 694 805 Z" fill="#fde3cf"/>
+    <path d="M352 872 Q368 882 392 886" fill="none" stroke="#b6d84a" stroke-width="6" stroke-dasharray="4 7"/>
+    <circle cx="366" cy="900" r="9" fill="#e2558f" stroke="none"/>
+    <!-- 옷: 분홍 프릴 원피스 수영복 -->
+    <path d="M428 940 Q560 915 742 940 L730 1100 Q702 1200 690 1262 Q722 1380 760 1477 L382 1477 Q420 1380 452 1262 Q440 1180 432 1100 Z" fill="#ec93c3"/>
+    <path d="M428 940 Q448 915 468 940 Q488 915 508 940 Q528 915 548 940 Q568 915 588 940 Q608 915 628 940 Q648 915 668 940 Q688 915 708 940 Q725 918 742 940 L742 975 L428 975 Z" fill="#f2a9d0"/>
+    <path d="M470 1050 Q510 1030 545 1055 Q510 1075 470 1050 Z M605 1055 Q640 1030 680 1050 Q640 1075 605 1055 Z" fill="#dc6fa6" stroke="none"/>
+    <path d="M560 1290 L556 1318" fill="none" stroke="#c45a8a" stroke-width="4"/>
+    <!-- 리본(땡땡이) -->
+    <path d="M500 950 L455 925 L460 985 Z M500 950 L545 925 L540 985 Z" fill="url(#sf-dot)"/><circle cx="500" cy="952" r="10" fill="#c43c78"/>
+    <path d="M420 1438 L370 1412 L372 1470 Z M420 1438 L470 1412 L468 1470 Z" fill="url(#sf-dot)"/><circle cx="420" cy="1440" r="11" fill="#c43c78"/>
+    <!-- 아래팔 -->
+    <path d="M290 1100 Q318 1140 348 1102 L428 748 L380 734 Z" fill="#fde3cf"/>
+    <path d="M840 1100 Q812 1140 782 1102 L702 748 L750 734 Z" fill="#fde3cf"/>
+    <!-- 곱창밴드 -->
+    <ellipse cx="410" cy="738" rx="50" ry="30" transform="rotate(-18 410 738)" fill="#ec93c3"/>
+    <ellipse cx="720" cy="738" rx="50" ry="30" transform="rotate(18 720 738)" fill="#ec93c3"/>
+    <!-- 얼굴 -->
+    <path d="M430 450 Q425 600 500 680 Q565 732 630 680 Q705 600 700 450 Z" fill="#fde3cf"/>
+    <!-- 볼 빗금 -->
+    <g stroke="#e8808a" stroke-width="3" fill="none">
+      <path d="M440 610 L455 588 M455 615 L470 593 M470 618 L485 596"/>
+      <path d="M640 615 L655 593 M655 612 L670 590 M670 608 L685 586"/>
+    </g>
+    <!-- 눈 -->
+    <ellipse cx="465" cy="562" rx="36" ry="42" fill="#fff"/>
+    <ellipse cx="655" cy="558" rx="36" ry="42" fill="#fff"/>
+    <ellipse cx="468" cy="568" rx="25" ry="31" fill="#c8603a" stroke="none"/>
+    <ellipse cx="652" cy="564" rx="25" ry="31" fill="#c8603a" stroke="none"/>
+    <circle cx="468" cy="572" r="11" fill="#5a2418" stroke="none"/><circle cx="652" cy="568" r="11" fill="#5a2418" stroke="none"/>
+    <circle cx="476" cy="556" r="7" fill="#fff" stroke="none"/><circle cx="660" cy="552" r="7" fill="#fff" stroke="none"/>
+    <path d="M425 530 Q465 505 506 532" fill="none" stroke-width="9"/>
+    <path d="M614 528 Q655 503 696 530" fill="none" stroke-width="9"/>
+    <path d="M440 495 L490 508 M630 506 L680 492" fill="none" stroke-width="4"/>
+    <!-- 입(당황) -->
+    <path d="M525 652 Q545 636 565 652 Q585 668 605 648 Q600 684 565 684 Q530 684 525 652 Z" fill="#c0505a"/>
+    <!-- 앞머리 -->
+    <path d="M415 505 Q418 300 560 244 Q706 300 714 505 L682 470 L652 525 L622 432 L586 524 L560 422 L522 518 L490 432 L456 508 Z" fill="#a0785a"/>
+    <path d="M470 330 L500 380 L515 320 Z M600 320 L622 380 L640 330 Z" fill="#e8a868" stroke="none"/>
+    <!-- 머리 장식: 땡땡이 리본 · 구슬 -->
+    <path d="M340 345 L300 315 L310 380 Z M340 345 L380 312 L372 378 Z" fill="url(#sf-dot)"/><circle cx="340" cy="346" r="10" fill="#c43c78"/>
+    <path d="M760 335 L722 302 L730 368 Z M760 335 L800 305 L792 370 Z" fill="url(#sf-dot)"/><circle cx="760" cy="336" r="10" fill="#c43c78"/>
+    <g stroke="none"><circle cx="384" cy="266" r="9" fill="#f6a5c8"/><circle cx="402" cy="262" r="9" fill="#d8903a"/><circle cx="420" cy="262" r="9" fill="#f6a5c8"/></g>
+    <!-- 손(볼 감싸기) -->
+    <g transform="translate(-48 0)">
+      <path d="M415 722 Q368 640 374 522 L394 494 L414 540 L426 494 L446 544 L456 504 L470 560 Q482 642 470 722 Z" fill="#fde3cf"/>
+      <circle cx="394" cy="500" r="8" fill="#f2d33a" stroke-width="3"/>
+    </g>
+    <g transform="translate(48 0)">
+      <path d="M705 722 Q752 640 746 522 L726 494 L706 540 L694 494 L674 544 L664 504 L650 560 Q638 642 650 722 Z" fill="#fde3cf"/>
+      <circle cx="726" cy="500" r="8" fill="#f2d33a" stroke-width="3"/>
+    </g>
+  </g>
+  <!-- 땀 17방울: PART 1에서 센 좌표 그대로 -->
+  <g id="sf-drops" fill="#fff" stroke="#8a8f9a" stroke-width="2"></g>
+</svg>
+</div>
+        <p class="ann sf-memo">1차 시안 (폐기)<br>검정위원회 소견: 「망둥어」</p>
+      </div>
+      <p>2차 시안에서는 작전을 바꿨습니다. 사람 비율은 포기하고 귀여운 치비 그림체로, 대가와 같은 「두 손을 볼에」 자세를 잡히고, 공식 서포트 카드 「波間のオフショット」의 분홍 수영복을 보고 치비 몸에 맞춰 옷을 새로 지어 입혔습니다. 가는 어깨끈, 가슴선 레이스, 땡땡이 주름 치마, 손목 곱창까지요. 땀은 EP.01에서 배운 대로 정확히 17방울입니다.</p>
+      <div class="counter"><label for="sf-mix">대가 그림과 겹쳐 보기</label><input id="sf-mix" type="range" min="0" max="100" value="100"><output id="sf-mix-out">시로 100%</output></div>
+      <figure class="fig" id="sf-fig">
+        <img src="img/150_8a5ba425a4.jpg" alt="대가의 팔코(겹쳐 보기 바탕)" width="1116" height="1477">
+        <canvas id="sf-cv" width="1116" height="1477" style="position:absolute;top:0;left:0;width:100%;height:auto;border-radius:6px" role="img" aria-label="시로가 치비 그림체로 다시 그린 팔코. 분홍 수영복을 입고 두 손을 얼굴 옆에 올린 채 놀란 얼굴"></canvas>
+        <svg class="ov" id="sf-red" viewBox="0 0 1116 1477" aria-hidden="true">
+          <g font-family="Nanum Pen Script" fill="#d8232a" font-size="58">
+            <text x="50" y="300">귀여움 합격!!</text>
+            <text x="700" y="1180">손이 볼에</text>
+            <text x="700" y="1245">안 닿음</text>
+          </g>
+        </svg>
+        <figcaption>시로 화백 2차 시안 · 치비 그림체 ·슬라이더를 왼쪽으로 밀면 대가의 그림이 드러납니다.</figcaption>
+      </figure>
+      <div class="sheet">
+        <div class="sheet-in">
+          <div>
+            <ul class="notes">
+              <li>귀여움: 합격</li>
+              <li>땀 17방울: 셌음. 맞음</li>
+              <li>그런데 땀이 머리 위 하늘에 떠 있음. EP.01 포인트: 하늘은 땀을 안 흘립니다</li>
+              <li>판정: 재수강 (대가는 맨손으로 그렸습니다)</li>
+            </ul>
+            <div class="sign">안맹체 검정위원회</div>
+          </div>
+          <div class="vert">또 실례합니다!</div>
+        </div>
+      </div>
+      <h3 class="ai-h">3차: AI한테 시안 여쭤보기</h3>
+      <p>두 번 재수강을 받은 진행자는 요즘 그림쟁이들이 하듯 AI한테 아이디어를 여쭤보기로 했습니다. 대가의 그림을 자세 참고로, 공식 카드 수영복을 옷 참고로 보여 주고 「이 자세로 그리면 어떻게 나와요?」 하고 물었더니 20초 만에 시안이 왔어요. 그리는 건 물론 직접 해야죠. 참고로 대가도 12월 4일 방송에서 「제미나한테 컵 잡는 손 좀 알려줘 해가지고 … 참고를 했습니다」라고 하셨습니다. 이것도 대가의 기법입니다.</p>
+      <div class="ai-grid">
+        <figure class="fig"><img src="img/185_99038c1d74.jpg" alt="그림 AI가 내놓은 팔코 시안. 매끈한 애니메이션 그림체로 두 손을 볼에 대고 분홍 프릴 수영복을 입었다" width="600" height="804"><figcaption>AI가 내놓은 시안</figcaption></figure>
+        <figure class="fig"><img src="img/186_3f72a2a886.jpg" alt="다른 그림 AI가 내놓은 팔코 시안. 가슴의 분홍 그늘 두 조각과 귀 옆 구슬까지 대가의 그림을 닮았다" width="600" height="804"><figcaption>비싼 AI의 시안 · 대가 그림을 보여 줬더니</figcaption></figure>
+      </div>
+      <div class="sheet">
+        <div class="sheet-in">
+          <div>
+            <ul class="notes">
+              <li>AI한테 시안을 여쭤본 건 좋음. 그런데 진행자가 직접 그은 선은 아직 0개</li>
+              <li>땀방울이 너무 많아서 세다가 포기함</li>
+              <li>오른쪽 그림: 가슴 그늘 두 조각 · 귀 옆 구슬까지 대가를 따라 함. AI도 안맹체를 수강 중</li>
+              <li>판정: 숙제. 이 시안 보고 직접 그려 올 것</li>
+            </ul>
+            <div class="sign">안맹체 검정위원회</div>
+          </div>
+          <div class="vert">또또 실례합니다!</div>
+        </div>
+      </div>
+      <figure class="fig ai-sticker"><img src="img/187_6cad05e066.jpg" alt="그림 AI가 만든 팔코 치비 스티커" width="420" height="563"><figcaption>덤: AI가 서비스로 준 스티커</figcaption></figure>
+    </div>
+  </details>
+
+  <details class="part" id="part7" open>
+    <summary><span class="ptitle"><em>EP.07</em>선 다시: 용지 레이어의 비극</span><span class="plen">장면 22장</span></summary>
+    <div class="pbody">
+      <p>12월 4일 새벽, 대가는 「그림방송 테스트 짧방」을 켜고 3시간 20분 동안 니시노 플라워를 그렸습니다. 방송 전에 이미 선 따기에만 5시간을 썼어요. 그리고 1시간 18분째, 시청자가 「선을 다시 따야 한다」고 알려 주고, 1시간 31분에 레이어 폴더를 열어 보니 원인이 나옵니다.</p>
+      <div class="tl" id="tl">
+        <div class="tl-view"><img id="tl-img" alt="" width="625" height="450"><span class="tl-time" id="tl-time"></span>
+          <button class="tl-ov p" id="tl-ovp" type="button" aria-label="이전 장면">‹</button><button class="tl-ov n" id="tl-ovn" type="button" aria-label="다음 장면">›</button></div>
+        <div class="counter tl-ctl">
+          <button class="btn tl-b" id="tl-prev" type="button" aria-label="이전 장면">◀ 이전</button>
+          <input id="tl-range" type="range" min="0" max="21" value="0" aria-label="방송 장면 넘기기">
+          <button class="btn tl-b go" id="tl-next" type="button" aria-label="다음 장면">다음 ▶</button>
+        </div>
+        <p class="tl-cap" id="tl-cap" aria-live="polite"></p>
+      </div>
+      <p class="tl-src">방송 다시보기 화면을 20초마다 뽑아 고른 장면입니다. 「」 안 말은 그 무렵 대가 목소리를 자동으로 받아 적은 것이라 글자가 조금 틀릴 수 있어요.</p>
+      <div class="sheet">
+        <div class="sheet-in">
+          <div>
+            <ul class="notes">
+              <li>스케치를 병합한 곳: 「용지」. 레이어 목록 맨 아래, 딱 하나 있는 그 칸</li>
+              <li>대가 소감: 「하필이면 그 하나에다가 내가 이걸 했다고?」</li>
+              <li>대처: 투명도를 내리고 새 레이어에서 처음부터. 레이어 이름은 「선 다시」</li>
+              <li>방송 끝 무렵(3:21) 다짐: 「앞으로 절대 그럴일이 없을것같고요」</li>
+              <li>그날 낮 방송에서 채색까지 끝낸 걸 공개. 「원래는 입이랑 하트만 하고 꺼야지 했는데 … 뭐 다 했어요」</li>
+              <li>판정: 합격. 5시간 딴 선을 버리고 다시 딴 사람은 이 강의에서 대가가 처음입니다</li>
+            </ul>
+            <div class="sign">안맹체 검정위원회</div>
+          </div>
+          <div class="vert">이번엔 칭찬입니다!</div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+
+  <details class="part" id="part8" open>
+    <summary><span class="ptitle"><em>EP.08</em>대가 어록 · 시청자 특강</span><span class="plen">어록 14 · 꿀팁 10</span></summary>
+    <div class="pbody">
+      <p>그림 3일 차 대가의 말씀을 받아 적었습니다. 버튼을 누르면 한 장씩 뽑혀요. 수강생은 하루 한 장씩 필사합니다.</p>
+      <div class="quote-card" id="qc" aria-live="polite">
+        <p class="qc-t" id="qc-t">버튼을 눌러 오늘의 어록을 뽑으세요</p>
+        <p class="qc-m" id="qc-m"></p>
+      </div>
+      <div class="counter"><button class="btn" id="qc-go" type="button">어록 한 장 뽑기</button><output id="qc-n">0 / 14</output></div>
+      <h3 class="ai-h">시청자 특강: 채팅으로 들어온 꿀팁</h3>
+      <p>이 강의의 진짜 강사진은 채팅창입니다. 대가가 방송 중 소리 내어 읽은 꿀팁만 모았어요. 대가가 실제로 해 본 것에 체크하세요.</p>
+      <ul class="tips" id="tips">
+        <li><label><input type="checkbox"> 참고 그림은 PureRef에 모아 보기 <small>0:24</small></label></li>
+        <li><label><input type="checkbox"> 확대해서 그리고, 축소해서 확인하기 <small>0:51</small></label></li>
+        <li><label><input type="checkbox"> 선이 다 연결될 필요는 없다 <small>1:28</small></label></li>
+        <li><label><input type="checkbox"> 선은 확확 긋기 <small>1:29</small></label></li>
+        <li><label><input type="checkbox"> C를 누르면 투명색 <small>1:45</small></label></li>
+        <li><label><input type="checkbox"> 외곽선은 굵게, 안쪽 선은 얇게 <small>1:48</small></label></li>
+        <li><label><input type="checkbox"> 팔 두 마디는 1 대 1 <small>2:56</small></label></li>
+        <li><label><input type="checkbox"> 좌우 반전으로 확인하기 <small>3:05</small></label></li>
+        <li><label><input type="checkbox"> 머리카락 그리기 어렵지 않아요 <small>3:10</small></label></li>
+        <li><label><input type="checkbox"> 키메라를 생각하세요 <small>3:16</small></label></li>
+      </ul>
+      <p class="tl-src" id="tips-out">12월 4일 새벽 방송 · 시각은 방송 안 시각입니다. 「머리카락 그리기 어렵지 않아요」에 대한 대가의 답: 「저런 말 하는 사람들이 절대 믿으면 안 돼」</p>
+    </div>
+  </details>
+
+        <div class="cls-nav"><a class="ghost" id="cls-prev" href="#/class/1">‹ 이전 강의</a><a class="go2" id="cls-next" href="#/class/2">다음 강의 ›</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" data-view="pay" hidden>
+
+<link rel="stylesheet" href="css/s3.css">
+
+<section class="apply" id="apply" aria-labelledby="apply-h">
+  <h2 id="apply-h">수강신청</h2>
+  <p class="lead">안맹체 완전 정복 · 평생소장 · 정가 990,000원 → 땀 17방울</p>
+  <p class="lead exam-lead" id="exam-lead" hidden>제1회 안맹체 연합시험 · 응시 → 채점 → 작품 공개실 벽에 걸림 · 결제한 수강생은 아무 때나 응시할 수 있어요(강의를 들은 만큼 가산점)</p>
+  <ol class="steps" id="steps">
+    <li data-s="1">약관 동의</li><li data-s="2">결제</li><li data-s="3">교재 배송</li><li data-s="8">입학 테스트</li><li data-s="6">수강증</li><li data-s="7">후기 · 첨삭</li>
+  </ol>
+  <div class="already" id="already" hidden><span>✅ <b>이미 수강 중이에요.</b> <span id="already-t"></span></span><span class="payctl" id="already-go"></span></div>
+
+  <!-- ① 약관 동의 -->
+  <div class="stage" data-stage="1">
+    <div class="two">
+      <div>
+        <h3 class="st-h">약관에 동의해 주세요</h3>
+        <p class="st-sub">필수 항목에 모두 동의해야 결제로 넘어갈 수 있어요.</p>
+        <div class="agree" id="agree">
+          <label><input type="checkbox" id="ag-all"><span>전체 동의</span><span></span></label>
+          <label><input type="checkbox" class="ag" data-req="1"><span>땀방울을 아끼지 않겠습니다 <span class="note">EP.01 땀방울론</span></span><span class="tag">필수</span></label>
+          <label><input type="checkbox" class="ag" data-req="1"><span>팔은 나중에 그리겠습니다 <span class="note">EP.04 미완의 미학</span></span><span class="tag">필수</span></label>
+          <label><input type="checkbox" class="ag" data-req="1"><span>빈손에는 하트를 쥐여 주겠습니다 <span class="note">EP.03 원작을 넘어서</span></span><span class="tag">필수</span></label>
+          <label><input type="checkbox" class="ag" data-req="1"><span>납부한 땀은 환불되지 않음에 동의합니다 <span class="note">환불은 주말 방문만 · 결제 화면에서 규정 확인</span></span><span class="tag">필수</span></label>
+          <label><input type="checkbox" class="ag"><span>대가 방송 알림 받기 <span class="note">알림은 실제로 가지 않습니다</span></span><span class="tag opt">선택</span></label>
+        </div>
+        <div class="st-nav"><span class="why" id="why1">필수 4개 중 0개 동의</span><button class="go2" id="to2" type="button" disabled>동의하고 결제하기</button></div>
+      </div>
+      <aside class="side" aria-label="주문 요약">
+        <canvas class="fox-cv" width="144" height="144" aria-hidden="true"></canvas>
+        <p class="say">흰 여우: 결제는 현금 말고 땀으로 받아요.</p>
+        <table>
+          <tr><th>상품</th><td>안맹체 완전 정복</td></tr>
+          <tr><th>정가</th><td><s>990,000원</s></td></tr>
+          <tr><th>시즌 할인</th><td>-990,000원</td></tr>
+          <tr class="tot"><th>결제 예정</th><td>땀 17방울</td></tr>
+        </table>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ② 결제 -->
+  <div class="stage" data-stage="2" hidden>
+    <div class="two">
+      <div>
+        <h3 class="st-h">땀 17방울 결제</h3>
+        <p class="st-sub" id="pay-sub">대가의 첫 창작 〈팔코, 땀〉에서 땀방울을 눌러 납부합니다.</p>
+        <div class="paybox" id="paybox">
+          <img id="payimg" alt="결제용 대가의 팔코. 땀방울을 누르세요" width="1116" height="1477">
+          <svg id="paysvg" viewBox="0 0 1116 1477" aria-hidden="true"></svg>
+        </div>
+        <div class="drops-row" id="drops-row" aria-hidden="true"></div>
+        <div class="paymsg" id="paymsg" aria-live="polite">0 / 17방울 납부</div>
+        <div class="payctl" id="payctl"><button class="ghost" type="button" id="hint-btn">힌트 보기</button></div>
+        <div id="paid-box" hidden>
+          <div class="receipt" id="receipt"></div>
+          <details class="refund">
+            <summary>환불 규정 (필독)</summary>
+            <ol>
+              <li>납부한 땀은 원칙적으로 환불되지 않습니다.</li>
+              <li>환불을 원하시면 <b>주말에</b> 시로 연구소로 <b>직접 방문</b>해 주세요. 카톡 신청은 받지 않습니다.</li>
+              <li>방문 전 상담 특별 할인 혜택을 받으시려면 예약금 땀 1만 방울을 먼저 걸어야 합니다.</li>
+              <li>방문하시면 결국 돌려 드립니다.</li>
+            </ol>
+            <p class="note">참고 판례: 대가는 그림학원 예약금 만 원을 돌려받는 데 「환불하려면은 또 주말에 자기네 학원으로 오래」를 겪었습니다(12/02 방송 0:31 · 받아쓰기). 결국 돌려받았습니다.</p>
+          </details>
+        </div>
+        <div class="st-nav"><button class="ghost" type="button" data-go="1">‹ 약관</button><button class="go2" id="to3" type="button" disabled>교재 배송 조회 ›</button></div>
+      </div>
+      <aside class="side" aria-label="결제 수단">
+        <canvas class="fox-cv" width="144" height="144" aria-hidden="true"></canvas>
+        <p class="say" id="fox-say2">흰 여우: 땀을 못 찾겠으면 자동이체도 돼요.</p>
+        <div class="method">
+          <label><input type="radio" name="pm" value="direct" checked><span><b>땀 직접 납부</b><small>그림에서 땀방울을 하나씩 누름 · 헛손질하면 결제 거절</small></span></label>
+          <label><input type="radio" name="pm" value="auto"><span><b>땀 자동이체</b><small>17방울을 한 번에 · 바쁜 수강생용</small></span></label>
+        </div>
+        <button class="go2 red" type="button" id="auto-btn" hidden>땀 17방울 자동이체 하기</button>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ③ 교재 배송 -->
+  <div class="stage" data-stage="3" hidden>
+    <h3 class="st-h">교재 배송 조회</h3>
+    <p class="st-sub">보낸 사람: 나스님 · 내용물: 태블릿 1개 · 상자 크기: 이상하게 큼</p>
+    <ol class="track" id="track">
+      <li>주문 접수<small>땀 확인</small></li><li>포장<small>뽁뽁이 감는 중</small></li><li>배송 중<small>상자가 커서 느림</small></li><li>도착<small>뜯어 주세요</small></li>
+    </ol>
+    <div class="parcel">
+      <div>
+        <div class="wrapbox" id="wrapbox" aria-label="뽁뽁이. 눌러서 터뜨리세요"></div>
+        <div class="paymsg" id="shipmsg" aria-live="polite">뽁뽁이를 다 터뜨리면 교재가 나와요 · 0 / 32</div>
+        <div class="payctl"><button class="ghost" type="button" id="rip-btn">한 번에 뜯기(성질 급한 분)</button></div>
+      </div>
+      <aside class="side">
+        <canvas class="fox-cv" width="144" height="144" aria-hidden="true"></canvas>
+        <p class="say">「타블렛 하난데 왜 이렇게 상자가 큰가 했더니만 / 뽁뽁이를 존나게 감아놨서 그런거구나」<br><span class="note">대가 · 12/03 방송 0:54 · 받아쓰기</span></p>
+      </aside>
+    </div>
+    <div class="st-nav"><button class="ghost" type="button" data-go="2">‹ 결제</button><button class="go2" id="to4" type="button" disabled>안맹감각 유형 테스트 ›</button></div>
+  </div>
+
+  
+  <div class="stage" data-stage="8" hidden>
+    <div class="two">
+      <div>
+        <h3 class="st-h">안맹감각 유형 테스트 · 3분</h3>
+        <p class="st-sub">입학 전 적성 테스트예요. 다섯 항목(관찰력 · 색감 · 창의력 · 구성력 · 표현력)에서 하나씩 고르세요. 합격선은 B+ 이상입니다.</p>
+        <ol class="lvq" id="lvq"></ol>
+        <div class="st-nav"><span class="why" id="why8">5문제 중 0문제 고름</span><button class="go2" id="lv-go" type="button" disabled>결과 보기</button></div>
+        <div class="lvres" id="lvres" hidden></div>
+        <div class="st-nav" id="lv-next" hidden><a class="ghost" href="#/pay/exam">연합시험 바로 응시 ›</a><button class="go2" type="button" data-go="6">수강증 받기 ›</button></div>
+      </div>
+      <aside class="side">
+        <canvas class="fox-cv" width="144" height="144" aria-hidden="true"></canvas>
+        <p class="say">흰 여우: 실제 미대 입시학원도 들어오기 전에 적성 테스트를 봐요. 그림은 강의 듣고 연합시험에서 그려요.</p>
+        <p class="note">문제마다 출처를 달았어요. 방송 인용은 받아쓰기라 글자가 조금 틀릴 수 있어요.</p>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ④ 입학 실기 -->
+  <div class="stage" data-stage="4" hidden>
+    <div class="paper">
+      <div class="qsheet">
+        <div class="qh"><span>실 기 고 사 화 지 · 제1회 안맹체 연합시험</span><span id="exam-no">수험번호 AN-00000</span></div>
+        <div class="qn">문제. 아래 상황을 읽고 주요 요소를 포함시켜 한 화면 안에 「안맹체」로 표현하시오. (100점)<br>상황: 니시노 플라워가 큰 주먹밥을 만들고 뿌듯해한다. <small>(원장 첫 창작 구상 · 방송 1:57:36 · 참고 그림은 원장 첫 창작)</small></div>
+        <img id="ref-img" alt="참고 그림: 대가의 첫 창작 팔코">
+        <table>
+          <tr><th>항목</th><th>배점</th><th>보는 것</th></tr>
+          <tr><td>표현력 · 땀방울</td><td>40</td><td>17방울에 가까울수록</td></tr>
+          <tr><td>조형 구성 · 볼터치</td><td>20</td><td>분홍 빗금 3획 이상</td></tr>
+          <tr><td>발상 · 하트</td><td>20</td><td>빈손에 하트 하나 이상</td></tr>
+          <tr><td>선</td><td>20</td><td>검정 20획 이상</td></tr>
+          <tr><td>태도</td><td>-10</td><td>되돌리기 4번부터 감점</td></tr>
+          <tr><td>수강 가산</td><td>+16</td><td>들은 강의 하나에 +2</td></tr>
+        </table>
+        <div class="proctor"><img id="proctor-img" alt="감독관 시로 소장"><span>감독관: 시로 소장(클로드 코드) · 「유의사항: 남의 그림 모방 · 화첩 보기 금지(실제 대학 실기 유의사항) — 단, 이 학원은 모작이 교과」</span></div>
+      </div>
+      <div>
+        <div class="desk-top"><b>답안지</b><span class="timer" id="timer" aria-live="off">05:00</span></div>
+        <div class="tools" role="toolbar" aria-label="그리기 도구">
+          <button class="ghost" type="button" data-tool="pen" aria-pressed="true"><span class="sw" style="background:#1d1b22"></span>G펜 3.8px</button>
+          <button class="ghost" type="button" data-tool="pink" aria-pressed="false"><span class="sw" style="background:#f08aa6"></span>볼터치 펜</button>
+          <button class="ghost" type="button" data-tool="drop" aria-pressed="false">💧 땀방울 도장</button>
+          <button class="ghost" type="button" data-tool="heart" aria-pressed="false">💗 하트 도장</button>
+          <button class="ghost" type="button" id="t-undo" title="Ctrl+Z">되돌리기</button>
+          <button class="ghost" type="button" id="t-clear">다 지우기</button>
+        </div>
+        <canvas class="examcv" id="examcv" width="600" height="600" aria-label="입학 실기 답안지"></canvas>
+        <ul class="reqs" id="reqs">
+          <li data-r="stroke">선 10획 이상 <span id="r-stroke">(0)</span></li>
+          <li data-r="drop">땀방울 1개 이상 <span id="r-drop">(0)</span></li>
+          <li data-r="pink">볼터치(선택) <span id="r-pink">(0)</span></li>
+          <li data-r="heart">하트(선택) <span id="r-heart">(0)</span></li>
+        </ul>
+        <p class="scold" id="scold" aria-live="polite"></p>
+        <div class="st-nav"><span class="why" id="why4">선 10획 · 땀방울 1개를 채우면 제출할 수 있어요</span><button class="go2 red" id="submit" type="button" disabled>답안 제출</button></div>
+      </div>
+    </div>
+    <div class="modal" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="cf-h">
+      <div class="modal-in">
+        <h3 id="cf-h">답안을 제출할까요?</h3>
+        <p>제출하면 고칠 수 없어요. 대가도 5시간 딴 선을 다시 땄습니다.</p>
+        <p class="note" id="cf-sum"></p>
+        <div class="row"><button class="ghost" type="button" id="cf-no">계속 그리기</button><button class="go2 red" type="button" id="cf-yes">제출</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ 채점 -->
+  <div class="stage" data-stage="5" hidden>
+    <h3 class="st-h">연합시험 채점 · 안맹체 검정위원회</h3>
+    <p class="st-sub">위원 셋이 항목마다 점수를 매깁니다.</p>
+    <div class="bench">
+      <div class="judge"><canvas id="j-an" width="220" height="220" aria-label="위원장 대가(안맹그리아)"></canvas><b>대가</b><small>위원장 · 원작자</small><p class="say" id="say-an">…</p></div>
+      <div class="judge"><img id="j-siro" alt="시로 소장"><b>시로 소장</b><small>클로드 코드 · 채점 대본 담당</small><p class="say" id="say-siro">…</p></div>
+      <div class="judge"><img id="j-gem" alt="제미나이 조교(하루우라라 과제 그림)"><b>제미나이 조교</b><small>재수강 중</small><p class="say" id="say-gem">…</p></div>
+    </div>
+    <div class="grade">
+      <div>
+        <table class="score" id="score"></table>
+        <div class="total"><span>총점 <b id="total">0</b> / 100</span><span class="stamp" id="stamp">합격</span></div>
+      </div>
+      <div>
+        <canvas class="gradecv" id="gradecv" width="600" height="600" aria-label="빨간 펜 첨삭이 들어간 내 답안"></canvas>
+        <p class="note">빨간 펜: 시로 소장 · 내 답안 위에 바로 넣었어요</p>
+      </div>
+    </div>
+    <div class="st-nav"><span class="why">점수는 이 브라우저에만 남아요</span><button class="go2" id="to6" type="button" disabled>작품 공개실 벽에서 보기 ›</button></div>
+  </div>
+
+  <!-- ⑥ 수강증 -->
+  <div class="stage" data-stage="6" hidden>
+    <h3 class="st-h">수강증 발급</h3>
+    <div class="card-wrap">
+      <div>
+        <div class="card-id" id="cardid">
+          <div class="ttl">안맹체 수강증</div>
+          <dl>
+            <dt>이름</dt><dd id="c-name">(이름을 넣어 주세요)</dd>
+            <dt>번호</dt><dd id="c-no">-</dd>
+            <dt>입학</dt><dd id="c-exam">-</dd>
+            <dt>발급</dt><dd id="c-date">-</dd>
+          </dl>
+          <img id="c-pic" alt="연합시험 답안" hidden>
+          <div class="seal" id="seal">안맹체<br>검정<br>위원회</div>
+        </div>
+        <div class="namebox"><label class="note" for="nm">수강증에 쓸 이름</label><input id="nm" maxlength="16" placeholder="예: 악질 고양이"><button class="go2" type="button" id="nmok">도장 찍기</button></div>
+        <p class="note">화면을 캡처해서 방송 채팅에 자랑하면 됩니다.</p>
+      </div>
+      <canvas class="gria-cv" id="gria6" width="200" height="240" aria-label="수강증에 도장을 찍어 주는 안맹그리아"></canvas>
+    </div>
+    <div class="st-nav"><a class="ghost" href="#/my">내 강의실</a><span><button class="ghost" type="button" data-go="7">후기 · 첨삭 ›</button> <a class="go2" id="enter" href="#/class/1">강의실 입장하기 ›</a></span></div>
+  </div>
+
+  <!-- ⑦ 후기 · 첨삭 -->
+  <div class="stage" data-stage="7" hidden>
+    <div class="two">
+      <div>
+        <h3 class="st-h">첨삭 신청</h3>
+        <p class="st-sub">내 그림을 올리고 땀방울 자리를 눌러 찍으면, 검정위원회가 빨간 펜을 넣어 드립니다. 올린 그림은 이 브라우저 안에서만 쓰이고 어디에도 저장되지 않아요.</p>
+        <div class="namebox"><input type="file" id="upfile" accept="image/*"><button class="ghost" type="button" id="redo-btn" disabled>첨삭 받기</button></div>
+        <div class="redo"><canvas id="redocv" width="800" height="800" aria-label="첨삭할 그림"></canvas></div>
+        <p class="paymsg" id="redomsg" aria-live="polite"></p>
+      </div>
+      <aside class="side">
+        <h3 class="st-h">수강 후기</h3>
+        <p class="note">남긴 후기는 이 페이지를 보는 사람 모두에게 보입니다.</p>
+        <div class="revlist" id="revlist"><p class="note">후기를 불러오는 중이에요.</p></div>
+        <form class="revform" id="revform" hidden>
+          <label class="note" for="revtxt">후기(80자)</label>
+          <textarea id="revtxt" maxlength="80"></textarea>
+          <button class="go2" type="submit">후기 남기기</button>
+        </form>
+        <p class="note" id="revnote"></p>
+      </aside>
+    </div>
+    <div class="st-nav"><button class="ghost" type="button" data-go="6">‹ 수강증</button><a class="go2" href="#/class/1">강의실 입장하기 ›</a></div>
+  </div>
+</section>
+
+<script src="js/a2.js"></script>
+
+  </section>
+
+  <section class="view" data-view="teacher" hidden>
+  <h2><small>CREATOR</small>원작자와 진행자</h2>
+  <div class="teach">
+    <div class="face" id="face-an"><canvas id="an-cv" width="240" height="240" role="img" aria-label="안맹 치비 얼굴"></canvas></div>
+    <div>
+      <div class="role">원작자 · 대가</div>
+      <h3>안맹</h3>
+      <p>남아 있는 가장 오래된 기록은 12월 2일 화면. 「아무것도 모른 상태에서 해보니 빡세다... 그래도 넘 재밌음!!!」</p>
+      <p>사용 장비: 12월 2일엔 아이패드 · 클립 스튜디오 G펜 3.8px. 방송에서는 선물받은 와콤 태블릿(기종 미상).</p>
+    </div>
+  </div>
+  <div class="teach">
+    <div class="face" id="face-shiro"><img src="img/22_14018d8d35.png" alt="시로 소장 얼굴"></div>
+    <div>
+      <div class="role">진행 · 분석</div>
+      <h3>시로 연구소 소장</h3>
+      <p>자칭 천재 여우. 남의 그림에서 땀방울 세는 것이 특기입니다. 본인 그림 실력은 EP.05에서 공개됩니다.</p>
+    </div>
+  </div>
+
+  <section class="ac" aria-labelledby="tm-h" style="margin:26px 0">
+    <div class="ac-eye">THE MENTORS</div><h2 id="tm-h" style="margin-top:4px">안 가르쳐 주는 강사진</h2>
+    <p style="color:#555;margin:0 0 12px">원장 방송에서 강사(서포트 카드)는 늘 「힌트를 안 준다」는 평을 듣습니다. 학원 홈과 같은 명단이에요.</p>
+    <div class="ac-ment" data-ment></div>
+  </section>
+
+  <section class="near" id="near" aria-labelledby="near-h">
+    <h2 id="near-h"><small>NOW</small>대가 근황</h2>
+    <ol class="diary" id="diary">
+      <li><img data-from="copy" alt="12월 2일 그란 알레그리아 따라 그리기"><div class="dd"><b>12/02 · 1번째 그란</b>원본 옆에 두고 따라 그리기. 「이거 하는데 6시간 걸렸어 나」</div></li>
+      <li><img data-from="falco" alt="12월 3일 첫 창작 스마트 팔콘"><div class="dd"><b>12/03 · 2번째 팔코</b>첫 창작. 「이거 내가 그렸다고 안 믿겨요」</div></li>
+      <li><img src="img/188_dbd97c9601.jpg" alt="12월 4일 채색까지 끝낸 니시노 플라워. 하트 머그와 케이크를 들고 웃는다"><div class="dd"><b>12/04 · 3번째 니시노</b>첫 방송 그림. 선 다시 따고 채색까지(EP.07)</div></li>
+    </ol>
+    <p class="tl-src">다음 작품 예고: 마야노 탑건으로 보임. 대가 말로는 「머리카락이 존나 어려워 보이더라고요」.</p>
+  </section>
+    <div class="t-two">
+      <div>
+        <h2><small>RECEIPT</small>대가 작업 영수증</h2>
+        <div class="receipt2" role="table" aria-label="대가 작업 영수증">
+          <div class="rc-h">[작 업 영 수 증] <span>대가: 안맹</span></div>
+          <div class="rc-r"><span>① 그란 알레그리아(모작)</span><b>6시간</b></div>
+          <div class="rc-n">「이거 하는데 6시간 걸렸어 나」 · 부가: 24시간 이상 깨어 있음</div>
+          <div class="rc-r"><span>② 스마트 팔콘(첫 창작)</span><b>6시간</b></div>
+          <div class="rc-n">「채색까지 6시간만에」 · 나스님 도움 · 부가: 인생 첫 밤샘</div>
+          <div class="rc-r"><span>③ 니시노 플라워 · 선 따기(방송 밖)</span><b>5시간</b></div>
+          <div class="rc-r"><span>　 방송(선 다시 포함)</span><b>3시간 23분</b></div>
+          <div class="rc-r"><span>　 채색</span><b>모름</b></div>
+          <div class="rc-r rc-t"><span>합계</span><b>20시간 23분 이상</b></div>
+          <div class="rc-r"><span>대가 어림 「3일 동안 15, 16시간」</span><b>(1:46 시점)</b></div>
+          <div class="rc-r"><span>차액</span><b>약 3~5시간 · 행방 불명</b></div>
+          <div class="rc-n rc-f">※ 첫 밤샘은 이틀 연속 두 번입니다 · ※ 계산은 강의 범위 밖입니다</div>
+        </div>
+        <p class="tl-src">시간은 모두 대가가 방송에서 한 말(받아쓰기 · 12/02 0:17 · 0:26 · 12/04 0:43 · 1:46 · 2:37)과 방송 길이(화면으로 잼)입니다.</p>
+      </div>
+      <div>
+        <h2><small>ROADMAP</small>말딸 전원 그리기 진도표</h2>
+        <p class="note">12월 2일 방송 채팅: 「3년 안에 말딸 전원 그리기?」</p>
+        <ol class="road">
+          <li class="done"><b>그란 알레그리아</b><span>12/02 · 모작</span></li>
+          <li class="done"><b>스마트 팔콘</b><span>12/03 · 첫 창작</span></li>
+          <li class="done"><b>니시노 플라워</b><span>12/04 · 채색까지</span></li>
+          <li class="next"><b>마야노 탑건(으로 보임)</b><span>예고 · 「머리카락이 존나 어려워 보이더라고요」</span></li>
+          <li><b>카렌짱 · 하루우라라</b><span>후보</span></li>
+          <li class="more"><b>그 밖의 말딸 전원</b><span>계속 늘어나는 중 · 남은 기간 약 3년</span></li>
+        </ol>
+        <div class="road-bar"><i style="width:3%"></i></div>
+        <p class="tl-src">진도 3명 · 막대는 「전원」 수를 세지 않고 그린 대략입니다(전원 수가 계속 늘어서).</p>
+      </div>
+    </div>
+
+    <h2><small>FORECAST</small>3년 뒤 원장 예상도 · 두 갈래</h2>
+    <div class="future">
+      <figure class="fig"><img src="img/189_f96edf7d70.jpg" alt="제미나이가 그린 3년 뒤 예상도. 니시노 플라워가 큰 주먹밥을 두 손으로 들고 눈을 감고 웃는다. 옆 접시에 해바라기" width="480" height="640"><figcaption>제미나이 조교에게 여쭤본 「3년 뒤 대가 그림」 · 예상일 뿐입니다</figcaption></figure>
+      <div>
+        <p>12월 3일 방송에서 대가는 다음 그림을 이렇게 정했습니다: 「니시노 플라워가 / 큰 주먹밥을 만들고 / 뿌듯해하는 그런거를 한번 해보고 싶단 말이야」. 실제로 나온 건 케이크였어요. 그래서 진행자가 제미나이 조교에게 물었습니다. 「3년 뒤 대가가 드디어 그 주먹밥을 그리면?」</p>
+        <ul class="notes-plain">
+          <li>남긴 것(이미 대가 것): 손에 소품 쥐여 주기 · 눈 감고 크게 웃기 · 빗금 홍조 · 땀 한 방울 · 해바라기</li>
+          <li>고친 것(지금 연습 중): 팔 비율 1 대 1 · 손 · 어깨</li>
+          <li>줄어든 것: 땀방울 17 → 1방울. 「초기작 연구」 강의가 될 날이 멀지 않았습니다</li>
+        </ul>
+        <p class="tl-src">근거: 12/03 방송 1:57:30~39(받아쓰기) · 그림은 AI 시안이고, 진짜는 대가가 그립니다.</p>
+      </div>
+    </div>
+    <div class="future">
+      <figure class="fig"><img src="img/190_e3ecfa0743.jpg" alt="같은 장면을 입시체로 그린 3년 뒤 예상도. 과장된 광각 원근, 아주 진한 색, 교실 배경 앞에서 니시노가 큰 주먹밥을 내민다" width="480" height="640"><figcaption>갈래 ② 학원 3년 다닌 원장 · 예상일 뿐입니다</figcaption></figure>
+      <div>
+        <p><b>갈래 ② 학원에 3년 다니면?</b> 같은 장면을 「학원 3년 다닌 원장」으로 다시 여쭤봤어요. 결과는 실제 입시 미술의 「상황표현」 꼴 그대로입니다: 아주 넓은 원근 · 진한 색 · 앞 · 가운데 · 뒤가 영화 장면처럼 갈린 화면.</p>
+        <ul class="notes-plain">
+          <li>남은 원장 버릇: 볼 빗금 홍조 하나 · 땀은 사라짐</li>
+          <li>검정위원회 강평: 「특정학원 스타일의 패턴에 대한 감점처리」 대상 — 실제로 2011년 만화 입시 논문이 제안한 채점 방식입니다</li>
+          <li>결론: 원장은 학원을 운영만 하고, 다니지는 않기로 했습니다</li>
+        </ul>
+        <p class="tl-src">근거: 정규하 · 이헌우(2011) 「만화 입시 실기의 문제점과 대안」 만화애니메이션연구 22호 · 그림은 AI 시안입니다.</p>
+      </div>
+    </div>
+
+    <h2><small>COMING SOON</small>출간 예정 교재 · 더비 아트 아카데미 교재부</h2>
+    <div class="book">
+      <figure class="book-cover"><img src="img/191_809a05958c.jpg" alt="그림 AI가 그린 동인지 표지 시안. 니시노 플라워가 하트 머그와 케이크를 들고 웃는다" width="600" height="800"><figcaption class="book-t"><b>니시노 동인지</b><span>안맹 지음 · 2027년 겨울(예정)</span></figcaption></figure>
+      <div>
+        <p class="book-tag">예약 판매 · 0원</p>
+        <p>12월 2일 방송 채팅에 이런 주문이 들어왔습니다: 「1년 뒤에 니시노 동인지 기대할게요」. 진행자가 AI한테 「1년 뒤 대가가 그린 표지」를 미리 여쭤봤어요. 표지는 AI 시안이고, 본편은 대가가 직접 그립니다.</p>
+        <ul class="notes-plain">
+          <li>판형: 미정 · 쪽수: 미정 · 대가 일정: 모름</li>
+          <li>같은 날 채팅의 다른 주문: 「3년 안에 말딸 전원 그리기?」</li>
+          <li>지금까지 완성: 그란 · 팔코 · 니시노 (3명)</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin:18px 0 8px"><b>학원 교재 시리즈</b> · 실제 입시 학원이 내는 기초디자인 교재 · 합격작 모음집 꼴로 만들었어요. 모두 예약 판매 · 땀 0방울.</p>
+    <div class="book-row">
+      <figure class="book-cover"><img src="img/192_b48c9b5d9c.jpg" alt="학원 교재 표지. G펜 · 연필 · 마커 · 땀방울 모양 사이에 주먹밥을 든 니시노" width="600" height="800"><figcaption class="book-t"><b>안맹체 기초디자인</b><span>땀방울편 · 제시물 G펜 · 땀방울 · 지우개</span></figcaption></figure>
+      <figure class="book-cover"><img src="img/193_0f47af8c16.jpg" alt="합격 재현작 모음집 표지. 코르크판에 그림체가 다른 답안지 여러 장이 꽂혀 있다" width="600" height="800"><figcaption class="book-t"><b>제1회 연합시험 기출</b><span>합격 재현작 모음집 · 답안 13 · 결시 3 · 경쟁률 17 : 1</span></figcaption></figure>
+      <figure class="book-cover"><img src="img/194_285e02ebf2.jpg" alt="어록집 표지. 마이크 · 헤드셋 · 말 귀 머리띠와 방송 화면 노트북" width="600" height="800"><figcaption class="book-t"><b>원장 어록집</b><span>육성 방송편 · 「단츠는 언제나 왔을때 눌러라」 외</span></figcaption></figure>
+    </div>
+
+    <h2><small>TA</small>제미나이 조교도 수강 중</h2>
+    <p>제미나이 조교에게 대가의 그림 세 장을 보여 주고 「이 화풍으로 하루우라라를 그려 오라」는 과제를 냈습니다. 하루우라라는 대가가 말한 다음 작품 후보 중 하나예요. 옷과 상황은 공식 설정에서 골랐습니다.</p>
+    <div class="ta-grid">
+      <figure class="fig"><img src="img/195_9b31aed8e8.jpg" alt="제미나이 조교가 그린 하루우라라. 승부복 차림으로 넘어졌다가 무릎을 짚고 엄지를 세운다" width="420" height="560"><figcaption>과제 1 · 승부복 · 넘어져도 엄지 척</figcaption></figure>
+      <figure class="fig"><img src="img/196_96efa9860e.jpg" alt="제미나이 조교가 그린 하루우라라. 빨간 새해 의상으로 다다미에서 카루타 패를 친다" width="420" height="560"><figcaption>과제 2 · 새해 의상 · 카루타</figcaption></figure>
+      <figure class="fig"><img src="img/197_4bcfaee171.jpg" alt="제미나이 조교가 그린 하루우라라. 멜빵바지 사복으로 당근 대신 바게트를 문다" width="420" height="560"><figcaption>과제 3 · 사복 · 당근(?)</figcaption></figure>
+    </div>
+    <div class="sheet">
+      <div class="sheet-in">
+        <div>
+          <ul class="notes">
+            <li>과제 1: 눈 색이 갈색. 우라라 눈은 분홍(벚꽃잎 무늬)입니다</li>
+            <li>과제 3: 프로필 「당근 좋아함」. 조교가 쥐여 준 것은 바게트</li>
+            <li>세 장 다 선이 너무 깔끔함. 대가의 계단 쇄골 · 톱니 귀는 아직 못 따라 함</li>
+            <li>리본 귀: 처음엔 반대쪽 귀에 달아 옴 → 진행자가 그림을 뒤집어 고침(조교 몰래)</li>
+            <li>판정: 셋 다 재수강. 대가는 「원큐에 되는 그림은 절대 없어」라고 하셨습니다</li>
+          </ul>
+          <div class="sign">안맹체 검정위원회</div>
+        </div>
+        <div class="vert">조교도 실례합니다!</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" data-view="board" hidden>
+    <h2><small>COMMUNITY</small>커뮤니티</h2>
+    <div class="btabs" role="tablist">
+      <button type="button" data-b="notice" aria-selected="true">공지사항</button><button type="button" data-b="review" aria-selected="false">수강평</button><button type="button" data-b="qna" aria-selected="false">고민있어요 <b>11</b></button><button type="button" data-b="civil" aria-selected="false">민원 <b>5</b></button><button type="button" data-b="lib" aria-selected="false">입시자료실</button>
+    </div>
+    <div class="bpanel" data-bp="notice">
+  <section class="news" id="news" aria-label="새 소식">
+    <div class="news-h"><b>새 소식</b><span id="news-count"></span></div>
+    <ul id="news-list"></ul>
+    <button class="more" id="news-more" type="button" hidden>지난 소식 더 보기</button>
+  </section>
+    </div>
+    <div class="bpanel" data-bp="review" hidden>
+      <div class="rv-sort" id="rv-sort"><button type="button" data-o="rec">추천순</button><button type="button" data-o="new" aria-pressed="true">최신순</button><button type="button" data-o="hi">별점 높은순</button><button type="button" data-o="lo">별점 낮은순</button></div>
+      <div class="rv-cards">
+        <div class="rv-card"><div class="rv-h"><b>시로 연구소 소장</b><span class="rv-pct">재수강 · 75% 수강 후 작성</span></div><div class="stars">★☆☆☆☆ <small>1</small></div><p>못 그립니다.</p><div class="rv-f"><span>12/04</span><span>👍 0</span></div></div>
+        <div class="rv-card"><div class="rv-h"><b>시로 연구소 소장</b><span class="rv-pct">13% 수강 후 작성</span></div><div class="stars">★★★★★ <small>5</small></div><p>땀방울 세다가 눈이 아팠지만 대가의 세계를 이해했습니다. 이제 저도 안맹체를 그릴 수 있어요.</p><div class="rv-f"><span>12/04</span><span>👍 1</span></div></div>
+      </div>
+      <p class="toc-cap">수강평은 <a href="#/pay">수강신청 ⑤단계</a>에서 남길 수 있어요(권한이 있는 사람만 쓰기 · 링크로 온 분은 읽기만).</p>
+    </div>
+    <div class="bpanel" data-bp="qna" hidden>
+      <div class="qtabs" id="qtabs"><button type="button" data-q="q">질문 <small>0</small></button><button type="button" data-q="w" aria-pressed="true">고민있어요 <small>11</small></button><button type="button" data-q="s">스터디 <small>0</small></button></div>
+      <p class="note" id="q-empty" hidden>아직 글이 없어요. 대가는 질문보다 고민을 많이 합니다.</p>
+      <ul class="qlist">
+        <li><span class="qs ok">해결</span><div><b>「제가 펜을 하나밖에 안 써서 다른 걸 잘 모르겠단 말이야」</b><p>시청자 답: 「브러쉬 하나 드릴께요」 → 대가: 「오! 뭐야 이거 / 신세계인데 이거」</p><small>대가 · 12/04 방송 0:14 → 답 0:16 → 해결 0:19</small></div></li>
+        <li><span class="qs ok">해결</span><div><b>「어느 레이어에 내가 뭘 그렸는지 모르겠어」</b><p>시청자 답: 「레이어 폴더 열어보시겠어요?」 → 대가: 「하필이면 그 하나에다가 내가 이걸 했다고?」(EP.07 참고)</p><small>대가 · 12/04 방송 0:35 → 답 1:30 · 55분 만에 해결 · 대신 선을 다시 땀</small></div></li>
+        <li><span class="qs ok">해결</span><div><b>「팔이 짝짝이에요」</b><p>시청자 답: 「저 둘의 비율은 1 대 1이라 생각하세요」 → 대가: 「맞아 어제도 그렇게 말씀하셨었죠」 … 「이래서 인체를 알아야지」</p><small>대가 · 12/02 방송 0:17 → 답 12/04 방송 2:56 · 같은 답을 이틀 연속 받고 해결</small></div></li>
+        <li><span class="qs ai">AI 답변</span><div><b>「손이 원래 제일 어려워」</b><p>답: 「제미나한테 컵 잡는 손 좀 알려줘 해가지고 … 참고를 했습니다」(대가가 직접 AI에게 물어봄)</p><small>대가 · 12/04 방송 0:39</small></div></li>
+        <li><span class="qs no">미해결</span><div><b>「마야가 머리카락이 존나 어려워 보이더라고요」</b><p>시청자 답: 「머리카락 그리기 어렵지 않아요」 → 대가: 「저런 말 하는 사람들이 절대 믿으면 안 돼」</p><small>대가 · 12/04 방송 3:10:24 → 답 3:10:40 · 4초 만에 답변 채택 거부</small></div></li>
+        <li><span class="qs ok">해결</span><div><b>「내 그림 상태보고 사람들 도망가는 거 아니야?」</b><p>시청자 답: 「1년 뒤에 니시노 동인지 기대할게요」(<a href="#/teacher">출간 예정 교재</a>)</p><small>대가 · 12/04 방송 0:03 · 답은 12/02 방송 0:29 · 질문보다 답이 이틀 먼저 달림</small></div></li>
+        <li><span class="qs ok">해결</span><div><b>그림학원 예약금 만 원 환불</b><p>학원 답: 「환불하려면은 또 주말에 자기네 학원으로 오래」 → 결국 돌려받음(<a href="#/pay">우리 강의 환불 규정</a>도 같음)</p><small>대가 · 12/02 방송 0:30</small></div></li>
+        <li><span class="qs no">미해결</span><div><b>「그랑 알레그리아를 위한 공략은 없나요?」</b><p>답변 0개 · 원장이 같은 방송에서 세 번 물음</p><small>원장 · 180일차 3:05:16</small></div></li>
+        <li><span class="qs no">미해결</span><div><b>「나를 속인 거니? 나를 속였다.」</b><p>강사 타마모(서포트 카드)가 힌트를 안 줌 → 24분 뒤 「날 또 속인거니?」</p><small>원장 · 180일차 3:02:50 → 3:27:08 · <a href="#/">학원 강사진</a> 참고</small></div></li>
+        <li><span class="qs ok">해결</span><div><b>「오늘은 짧게 4시 정도까지만」</b><p>원장 답: 「벌써 4시네?」 → 방송은 5시간 34분에 끝남</p><small>원장 · 174일차 1:46:20 → 3:25:52 · 「짧게」의 뜻이 해결됨</small></div></li>
+        <li><span class="qs no">미해결</span><div><b>「야 이거 나 성장할 수 있는거 맞아?」</b><p>답변 0개 · 이 강의가 연재 중인 이유입니다</p><small>대가 · 12/04 방송 3:05</small></div></li>
+      </ul>
+      <p class="toc-cap">「」 안 말은 방송 다시보기를 자동으로 받아 적은 것이라 글자가 조금 틀릴 수 있어요.</p>
+    </div>
+    <div class="bpanel" data-bp="civil" hidden>
+      <p class="note">학원에 접수된 민원입니다. 처리 상태는 원장의 실제 반응 그대로예요. 민원인 이름은 가렸습니다.</p>
+      <ul class="qlist">
+        <li><span class="qs no">처리 불가</span><div><b>고양이 알람 영상 후원(익명의 후원자)</b><p>원장 답: 「또 너야?」 · 「감사하지 않습니다」</p><small>173일차 1:49 · 같은 민원인 재접수 여러 번</small></div></li>
+        <li><span class="qs no">처리 중</span><div><b>고양이 알람 2차 접수</b><p>원장 답: 「볼 때마다 PTSD가 온다는 겁니다」</p><small>174일차 2:43:06</small></div></li>
+        <li><span class="qs no">처리 중</span><div><b>고양이 알람 3차 접수</b><p>원장 답: 「인내심에 한계가 오려고 한다 지금」</p><small>176일차 0:15:28 · 알람 금지 공지 검토 중</small></div></li>
+        <li><span class="qs ok">답변 완료</span><div><b>「안멩그리아 특검하라?」(채팅)</b><p>원장 답: 「이거는 전략적인 거죠」</p><small>174일차 2:36:23</small></div></li>
+        <li><span class="qs no">접수</span><div><b>「대기업 카르텔 특검하라」(채팅)</b><p>학원 답: 우리는 소수정예 개하꼬 학원입니다. 원장 말씀 「저는 개학고 그 자체입니다」(181일차 1:08:04 · 받아쓰기 「개하꼬」)</p><small>180일차 1:27:07</small></div></li>
+      </ul>
+      <p class="toc-cap">「」 안 말은 방송 다시보기를 자동으로 받아 적은 것이라 글자가 조금 틀릴 수 있어요.</p>
+    </div>
+    <div class="bpanel" data-bp="lib" hidden>
+      <ul class="lib">
+        <li><a href="#/">📁 시제 모음 · 제1회 연합시험: 「니시노 플라워가 큰 주먹밥을 만들고 뿌듯해하는 장면」 · 답안 13 · 결시 3</a></li>
+        <li><a href="#/">📁 제2회~ 시제: 원장 방송 받아쓰기가 끝나는 대로 출제 예정</a></li>
+        <li><a href="#/class/7">📁 판례: 용지 레이어 사건(12/04) — 장면 22장</a></li>
+        <li><a href="#/class/8">📁 대가 어록 14 · 시청자 꿀팁 10</a></li>
+        <li><a href="#/pay">📁 환불 규정(주말 방문)</a></li>
+        <li><a href="#/teacher">📁 대가 작업 영수증 · 말딸 전원 진도표</a></li>
+      </ul>
+    </div>
+
+  </section>
+
+  <section class="view" data-view="my" hidden>
+    <h2><small>MY</small>내 강의실</h2>
+    <div class="my" id="my"></div>
+  </section>
+
+  <p class="foot">그림 원작자 안맹의 허락을 받아 실었습니다. 따라 그린 원본 캐릭터 그림의 권리는 원저작자에게 있습니다. 비영리 장난 페이지입니다.</p>
+</div>
+
+<div class="cta"><div class="in"><div class="msg" id="cta-msg">땀 100% 혜택 마감까지 ◷ <b id="cta-time">00:00:17</b></div><button class="go" id="cta-go" type="button">수강 신청하기</button></div></div>
+
+<script>window.ANG_TL = ["img/198_84a9432ba3.jpg", "img/199_d89bd075d8.jpg", "img/200_f9036ddc83.jpg", "img/201_e50e14b163.jpg", "img/202_de0141cf81.jpg", "img/203_d5de013e6c.jpg", "img/204_406ab453fd.jpg", "img/205_dc4d657ef9.jpg", "img/206_f93f083139.jpg", "img/207_df06d00433.jpg", "img/208_1f4f4ed786.jpg", "img/209_e774cc8644.jpg", "img/210_d256b317c8.jpg", "img/211_fa05bf266d.jpg", "img/212_65c7bb5be1.jpg", "img/213_cf2036f682.jpg", "img/214_58dd72e354.jpg", "img/215_f536588b90.jpg", "img/216_caf3437054.jpg", "img/217_d30861e615.jpg", "img/218_69e7b0c1dc.jpg", "img/188_dbd97c9601.jpg"];</script>
+<script src="js/chibi.js"></script>
+<script src="js/anscene.js"></script>
+<script>// 흰 여우 시로 — 작업/장치도감/siro-bingo.html 의 drawFox 그대로(그림 코드 안 고침 · take_fox.py로 뗌)
+function drawFox(c){const ctx=c.getContext('2d');const x=62,y=134,s=1.55,P=(dx,dy)=>[x+dx*s,y+dy*s],ink='#3a3248',fur='#ffffff',pink='#f3a9be';
+ctx.lineWidth=1.8*s;ctx.strokeStyle='rgba(70,60,95,.5)';ctx.lineJoin='round';ctx.lineCap='round';
+ctx.save();ctx.beginPath();ctx.ellipse(...P(19,-27),15*s,22*s,0.45,0,Math.PI*2);ctx.fillStyle=fur;ctx.fill();ctx.clip();ctx.beginPath();ctx.arc(...P(30,-48),13*s,0,Math.PI*2);ctx.fillStyle='#c9b6f2';ctx.fill();ctx.restore();
+ctx.beginPath();ctx.ellipse(...P(19,-27),15*s,22*s,0.45,0,Math.PI*2);ctx.stroke();
+ctx.beginPath();ctx.ellipse(...P(0,-17),17*s,17*s,0,0,Math.PI*2);ctx.fillStyle=fur;ctx.fill();ctx.stroke();
+[-1,1].forEach(m=>{ctx.beginPath();ctx.moveTo(...P(m*21,-55));ctx.lineTo(...P(m*5,-66));ctx.lineTo(...P(m*19,-79));ctx.closePath();ctx.fillStyle=fur;ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(...P(m*18,-60));ctx.lineTo(...P(m*10,-65));ctx.lineTo(...P(m*17,-73));ctx.closePath();ctx.fillStyle=pink;ctx.fill();});
+ctx.beginPath();ctx.arc(...P(0,-47),22*s,0,Math.PI*2);ctx.fillStyle=fur;ctx.fill();ctx.stroke();
+ctx.fillStyle='#7c5ad6';ctx.beginPath();ctx.ellipse(...P(0,-27),17*s,5*s,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(...P(-9,-26));ctx.lineTo(...P(-14,-12));ctx.lineTo(...P(-6,-13));ctx.lineTo(...P(-3,-25));ctx.closePath();ctx.fill();
+ctx.fillStyle='rgba(243,150,175,.5)';[-14,14].forEach(cx=>{ctx.beginPath();ctx.ellipse(...P(cx,-40),4.5*s,2.6*s,0,0,Math.PI*2);ctx.fill();});
+ctx.strokeStyle=ink;ctx.fillStyle=ink;ctx.lineWidth=2.2*s;const L=pts=>{ctx.beginPath();pts.forEach((p,i)=>{const q=P(p[0],p[1]);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.stroke();};
+L([[-13,-46],[-9,-51],[-5,-46]]);L([[5,-46],[9,-51],[13,-46]]);ctx.beginPath();ctx.ellipse(...P(0,-42),2.2*s,1.7*s,0,0,Math.PI*2);ctx.fill();
+ctx.lineWidth=1.5*s;ctx.beginPath();ctx.arc(...P(-2.4,-39.5),2.4*s,0,Math.PI);ctx.stroke();ctx.beginPath();ctx.arc(...P(2.4,-39.5),2.4*s,0,Math.PI);ctx.stroke();}
+</script>
+<script>
+// 안맹그리아 = 안맹게임 본판 치비에 그란 알레그리아 승부복(anscene.js drawChibi · wear 'gran') — 그림 코드는 안 고침
+window.ANG_GRIA = function (cv, face, head) {
+  try {
+    var c = cv.getContext('2d'), w = cv.width, h = cv.height; c.clearRect(0, 0, w, h);
+    if (head) { c.fillStyle = '#fff3e8'; c.fillRect(0, 0, w, h); AnScene.drawChibi(c, w / 2, h * 2.08, w / 120, 1000, { wear: 'gran', face: face || 'idle', noShadow: true }); }
+    else AnScene.drawChibi(c, w / 2, h - 6, h / 250, 1000, { wear: 'gran', face: face || 'idle', noShadow: true });
+  } catch (e) { }
+};
+</script>
+<script src="js/a3.js"></script>
