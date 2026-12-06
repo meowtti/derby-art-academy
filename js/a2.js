@@ -17,7 +17,8 @@
     var pv = document.querySelector('.view[data-view="pay"]'); if (pv) pv.classList.toggle('exam-wide', n === 4);   // 12-07 응시 화면은 넓고 한 화면에 들어오게
     document.querySelectorAll('#steps li').forEach(function (li) {
       var k = +li.getAttribute('data-s');
-      li.className = k === n ? 'on' : (ORD.indexOf(k) < ORD.indexOf(n) || allowed(k)) ? 'done' : '';
+      // 12-07: ② 결제는 아직 안 냈으면 체크(✓)를 달지 않는다(옛 코드는 「갈 수 있으면 done」이라 처음 온 사람에게도 ② ✓가 보였음)
+      li.className = k === n ? 'on' : (ORD.indexOf(k) < ORD.indexOf(n) || (k === 2 ? !!A().paid : allowed(k))) ? 'done' : '';
     });
     var ex = n === 4 || n === 5; $('steps').hidden = ex; $('exam-lead').hidden = !ex;
     alreadyBar();

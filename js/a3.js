@@ -277,7 +277,7 @@
         if (window.ANG_SFX && !window.__angSsr) { window.__angSsr = 1; window.ANG_SFX('ssr'); }
       }
       var rs = el('button', 'linkish', '이 브라우저의 수강 기록 지우기(처음 온 사람처럼 보기)'); rs.type = 'button';
-      rs.addEventListener('click', function () { if (confirm('결제 · 진도 · 실기 · 수강증 기록을 지울까요? 이 브라우저에만 있는 기록입니다.')) { window.ANG.reset(); location.hash = '#/'; } });
+      rs.addEventListener('click', function () { if (confirm('결제 · 진도 · 실기 · 수강증 기록을 지울까요? 이 브라우저에만 있는 기록입니다.')) { window.ANG.reset(); location.hash = '#/'; setTimeout(function () { location.reload(); }, 60); } }); 
       box.appendChild(rs);
     }
     function route(keepScroll) {
@@ -429,8 +429,8 @@
     { n: 8, d: '12/05', t: 'EP.07 선 다시: 용지 레이어의 비극 (방송 장면 22장 넘겨 보기)', go: 'part7' },
     { n: 9, d: '12/05', t: 'EP.08 대가 어록 뽑기 · 시청자 특강 · 대가 근황에 니시노 채색 완성', go: 'part8' },
     { n: 10, d: '12/05', t: '강의 사이트로 이사: 강의실 · 커뮤니티(고민있어요) · 강사(제미나이 조교 · 출간 예정 교재) · 내 강의실', go: 'near' },
-    { n: 11, d: '12/06', t: '더비 아트 아카데미 개원: 1명 정원제 · 강의는 「온라인 대가반」으로 · 강사진 THE MENTORS · 민원 게시판', go: 'academy' },
-    { n: 12, d: '12/06', t: '제1회 안맹체 연합시험 결과 발표: A+ 둘 · 조건 미충족 하나 · 결시 셋', go: 'academy' },
+    { n: 11, d: '12/06', t: '더비 아트 아카데미 개원: 1명 정원제 · 강의는 「온라인 대가반」으로 · 강사진 THE MENTORS · 민원 게시판', go: 'teacher' },
+    { n: 12, d: '12/06', t: '제1회 안맹체 연합시험 결과 발표: A+ 둘 · 조건 미충족 하나 · 결시 셋', go: 'works' },
     { n: 13, d: '12/06', t: '온라인 대가반 개편: 강사 주차 수업 8 · 역전 특강 · 원장은 「원장도 수강 중」 반으로 · 강사 대표작 공개', go: 'part9' }
   ];
   (function () {
@@ -445,7 +445,7 @@
       var li = document.createElement('li'), a = document.createElement('a'), d = document.createElement('span'), t = document.createElement('span'), nn = document.createElement('span');
       if (x.n > seen && seen > 0) li.className = 'is-new';
       if (i >= 3) li.hidden = true;
-      a.href = x.go.indexOf('part') === 0 ? '#/class/' + x.go.slice(4) : x.go === 'near' ? '#/teacher' : x.go === 'apply' ? '#/pay' : x.go === 'academy' ? '#/' : '#/vod'; d.className = 'nd'; d.textContent = x.d; t.className = 'nt'; t.textContent = x.t; nn.className = 'nn'; nn.textContent = 'NEW';
+      a.href = x.go.indexOf('part') === 0 ? '#/class/' + x.go.slice(4) : x.go === 'near' ? '#/teacher' : x.go === 'apply' ? '#/pay' : x.go === 'academy' ? '#/' : x.go === 'works' ? '#/works' : x.go === 'teacher' ? '#/teacher' : '#/vod'; d.className = 'nd'; d.textContent = x.d; t.className = 'nt'; t.textContent = x.t; nn.className = 'nn'; nn.textContent = 'NEW';
       a.appendChild(d); a.appendChild(t); a.appendChild(nn); li.appendChild(a); list.appendChild(li);
     });
     if (rows.length > 3) { more.hidden = false; more.addEventListener('click', function () { list.querySelectorAll('li').forEach(function (li) { li.hidden = false; }); more.hidden = true; }); }

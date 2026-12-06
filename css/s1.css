@@ -101,6 +101,8 @@ details.part:not([open]) > summary .plen::after { content: " · 눌러서 열기
 .toc .tl { color: var(--sub); font-size: 13.5px; white-space: nowrap; }
 .toc a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .toc-cap { font-size: 14px; color: var(--sub); margin: -4px 0 10px; }
+.toc-cap a { color: var(--brand); font-weight: 700; text-decoration: none; }
+.rv-cards + .toc-cap { margin-top: 12px; }
 details.part summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .ptitle { font-weight: 700; }
 .ptitle em { font-style: normal; color: var(--brand); margin-right: 6px; font-size: 14.5px; }
