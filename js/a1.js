@@ -52,10 +52,16 @@
     document.querySelectorAll('.ac-tabs [data-wt]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
     wall.hidden = k !== 'exam'; box.hidden = !wk; document.getElementById('ac-r2').hidden = k !== 'r2'; document.getElementById('ac-alt').hidden = k !== 'alt';
     document.getElementById('ac-me-go').style.display = k === 'exam' ? '' : 'none';
-    if (wk && !box.childElementCount) document.querySelectorAll('details.wk .wk-sub figure').forEach(function (f) {
-      var c = f.cloneNode(true), em = f.closest('details').querySelector('.ptitle em'), t = f.closest('details').querySelector('.ptitle');
-      var l = document.createElement('a'); l.className = 'wkl'; l.href = '#/class/' + f.closest('details').id.slice(4); l.textContent = t.textContent.replace(em.textContent, em.textContent + ' · ');
-      c.insertBefore(l, c.querySelector('figcaption')); box.appendChild(c); });
+    if (wk && !box.childElementCount) document.querySelectorAll('details.wk').forEach(function (det) {
+      var em = det.querySelector('.ptitle em'), t = det.querySelector('.ptitle'), teach = det.querySelector('.wk-teach');
+      var figs = [].slice.call(det.querySelectorAll('figure.wk-demo')).concat([].slice.call(det.querySelectorAll('.wk-sub figure')));
+      figs.forEach(function (f) {
+        var c = f.cloneNode(true);
+        var l = document.createElement('a'); l.className = 'wkl'; l.href = '#/class/' + det.id.slice(4); l.textContent = t.textContent.replace(em.textContent, em.textContent + ' · ');
+        c.insertBefore(l, c.querySelector('figcaption'));
+        if (f.classList.contains('wk-demo') && teach) { var tcv = teach.querySelector('canvas[data-wkh]'); c.setAttribute('data-teach-id', tcv ? tcv.getAttribute('data-wkh') : ''); c.setAttribute('data-teach-name', txt(teach.querySelector('.who b')));
+          if (tcv) { var fcap = c.querySelector('figcaption'), ic = document.createElement('canvas'); ic.className = 'cap-ch'; ic.width = 96; ic.height = 96; ic.setAttribute('data-wkh', tcv.getAttribute('data-wkh')); ic.setAttribute('aria-hidden', 'true'); fcap.insertBefore(ic, fcap.firstChild); } }
+        box.appendChild(c); }); });
     if (wk) box.querySelectorAll('canvas[data-wkh]').forEach(function (cv) { if (window.ANG_HEAD) window.ANG_HEAD(cv, cv.getAttribute('data-wkh')); });
   }); });
   STU.forEach(function (s) {
@@ -95,6 +101,9 @@
     } else if (fig && fig.classList.contains('wk-demo') && pb) {
       var tc = pb.querySelector('.wk-teach canvas[data-wkh]'); o.id = tc ? tc.getAttribute('data-wkh') : '';
       o.name = txt(pb.querySelector('.wk-teach .who b')); o.cls = '강사 시범작'; o.red = txt(fig.querySelector('figcaption'));
+    } else if (fig && fig.classList.contains('wk-demo') && fig.getAttribute('data-teach-name')) {   // 우수작 칸으로 복제된 강사 시범작
+      o.id = fig.getAttribute('data-teach-id') || ''; o.name = fig.getAttribute('data-teach-name'); o.cls = '강사 시범작'; o.red = txt(fig.querySelector('figcaption'));
+      var wl2 = fig.querySelector('.wkl'); if (wl2) o.where = txt(wl2);
     } else if (im.id === 'tl-img') {
       o.name = '원장 방송 장면'; o.red = txt(document.getElementById('tl-cap')); o.where = txt(document.getElementById('tl-time'));
     } else { o.name = fig ? txt(fig.querySelector('figcaption')) : ''; o.red = im.alt; }
