@@ -59,7 +59,7 @@
         var c = f.cloneNode(true);
         var l = document.createElement('a'); l.className = 'wkl'; l.href = '#/class/' + det.id.slice(4); l.textContent = t.textContent.replace(em.textContent, em.textContent + ' · ');
         c.insertBefore(l, c.querySelector('figcaption'));
-        if (f.classList.contains('wk-demo') && teach) { var tcv = teach.querySelector('canvas[data-wkh]'); c.setAttribute('data-teach-id', tcv ? tcv.getAttribute('data-wkh') : ''); c.setAttribute('data-teach-name', txt(teach.querySelector('.who b')));
+        if (f.classList.contains('wk-demo') && teach) { var tcv = teach.querySelector('canvas[data-wkh]'); c.setAttribute('data-teach-id', tcv ? tcv.getAttribute('data-wkh') : ''); c.setAttribute('data-teach-name', txt(teach.querySelector('.who b'))); c.setAttribute('data-teach-say', txt(teach.querySelector('p')));
           if (tcv) { var fcap = c.querySelector('figcaption'), ic = document.createElement('canvas'); ic.className = 'cap-ch'; ic.width = 96; ic.height = 96; ic.setAttribute('data-wkh', tcv.getAttribute('data-wkh')); ic.setAttribute('aria-hidden', 'true'); fcap.insertBefore(ic, fcap.firstChild); } }
         box.appendChild(c); }); });
     if (wk) box.querySelectorAll('canvas[data-wkh]').forEach(function (cv) { if (window.ANG_HEAD) window.ANG_HEAD(cv, cv.getAttribute('data-wkh')); });
@@ -93,16 +93,16 @@
     if (card) {
       var cc = card.querySelector('canvas[data-ch]'); o.id = cc ? cc.getAttribute('data-ch') : '';
       o.name = txt(card.querySelector('.who b')); o.cls = txt(card.querySelector('.who span')); o.grade = txt(card.querySelector('.gd')); o.red = txt(card.querySelector('p'));
-    } else if (fig && fig.querySelector('.cap-ch')) {
+    } else if (fig && fig.querySelector('.cap-ch') && !fig.classList.contains('wk-demo')) {   // 12-07 강사 시범작은 아래 갈래 — 얼굴 아이콘이 붙어도 「학생 답안」이 안 되게
       var fc = fig.querySelector('figcaption'); o.id = fig.querySelector('.cap-ch').getAttribute('data-wkh');
       o.name = txt(fc.querySelector('b')); o.grade = txt(fc.querySelector('.g'));
       o.red = txt(fc).replace(o.grade, '').replace(o.name, '').trim(); o.cls = '학생 답안';
       var wl = fig.querySelector('.wkl'); if (wl) o.where = txt(wl);
     } else if (fig && fig.classList.contains('wk-demo') && pb) {
       var tc = pb.querySelector('.wk-teach canvas[data-wkh]'); o.id = tc ? tc.getAttribute('data-wkh') : '';
-      o.name = txt(pb.querySelector('.wk-teach .who b')); o.cls = '강사 시범작'; o.red = txt(fig.querySelector('figcaption'));
+      o.name = txt(pb.querySelector('.wk-teach .who b')); o.cls = '강사 시범작'; o.red = '「' + txt(pb.querySelector('.wk-teach p')) + '」';
     } else if (fig && fig.classList.contains('wk-demo') && fig.getAttribute('data-teach-name')) {   // 우수작 칸으로 복제된 강사 시범작
-      o.id = fig.getAttribute('data-teach-id') || ''; o.name = fig.getAttribute('data-teach-name'); o.cls = '강사 시범작'; o.red = txt(fig.querySelector('figcaption'));
+      o.id = fig.getAttribute('data-teach-id') || ''; o.name = fig.getAttribute('data-teach-name'); o.cls = '강사 시범작'; o.red = '「' + (fig.getAttribute('data-teach-say') || txt(fig.querySelector('figcaption'))) + '」';
       var wl2 = fig.querySelector('.wkl'); if (wl2) o.where = txt(wl2);
     } else if (im.id === 'tl-img') {
       o.name = '원장 방송 장면'; o.red = txt(document.getElementById('tl-cap')); o.where = txt(document.getElementById('tl-time'));
