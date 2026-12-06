@@ -67,6 +67,7 @@
         box.appendChild(c); }); });
     if (wk) box.querySelectorAll('canvas[data-wkh]').forEach(function (cv) { if (window.ANG_HEAD) window.ANG_HEAD(cv, cv.getAttribute('data-wkh')); });
   }); });
+  window.ANG_WORKS_TAB = function (k) { var b = document.querySelector('.ac-tabs [data-wt="' + k + '"]'); if (b) b.click(); };
   STU.forEach(function (s) {
     var d = document.createElement('div'); d.className = 'ac-card';
     var ban = document.createElement('div'); ban.className = 'ban'; ban.innerHTML = '<span>제1회 연합시험</span><span>경쟁률 17.00 : 1</span>'; d.appendChild(ban);
@@ -157,6 +158,11 @@
   }
   function drawBig(id, happy, imgSrc) {
     var c = lbCh.getContext('2d'); c.clearRect(0, 0, 240, 300);
+    if (id === 'shiro' && typeof AnSceneFull !== 'undefined' && AnSceneFull.drawPuppet) {
+      lbCh.hidden = false;
+      var gp = function () { c.clearRect(0, 0, 240, 300); AnSceneFull.drawPuppet(c, 120, 294, 1.15, 1000, { face: happy ? 'happy' : 'idle', noShadow: true }, 'shiro'); };
+      gp(); setTimeout(gp, 400); return;
+    }
     var L = id ? look(id) : null; lbCh.hidden = !L && !imgSrc;
     if (!L && imgSrc) {   // 치비가 없는 강사(프로 · 바나나 조교 · 시로 소장 그림 파일)는 그 그림을 그대로 크게
       var pic = new Image(); pic.onload = function () { c.clearRect(0, 0, 240, 300); var k = Math.min(240 / pic.width, 300 / pic.height); c.drawImage(pic, (240 - pic.width * k) / 2, 300 - pic.height * k, pic.width * k, pic.height * k); }; pic.src = imgSrc; return;
