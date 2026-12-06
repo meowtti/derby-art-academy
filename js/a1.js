@@ -59,8 +59,11 @@
         var c = f.cloneNode(true);
         var l = document.createElement('a'); l.className = 'wkl'; l.href = '#/class/' + det.id.slice(4); l.textContent = t.textContent.replace(em.textContent, em.textContent + ' · ');
         c.insertBefore(l, c.querySelector('figcaption'));
-        if (f.classList.contains('wk-demo') && teach) { var tcv = teach.querySelector('canvas[data-wkh]'); c.setAttribute('data-teach-id', tcv ? tcv.getAttribute('data-wkh') : ''); c.setAttribute('data-teach-name', txt(teach.querySelector('.who b'))); c.setAttribute('data-teach-say', txt(teach.querySelector('p')));
-          if (tcv) { var fcap = c.querySelector('figcaption'), ic = document.createElement('canvas'); ic.className = 'cap-ch'; ic.width = 96; ic.height = 96; ic.setAttribute('data-wkh', tcv.getAttribute('data-wkh')); ic.setAttribute('aria-hidden', 'true'); fcap.insertBefore(ic, fcap.firstChild); } }
+        if (f.classList.contains('wk-demo') && teach) { var T = teacherOf(teach); c.setAttribute('data-teach-id', T.id); c.setAttribute('data-teach-name', T.name); c.setAttribute('data-teach-say', T.say); c.setAttribute('data-teach-img', T.img);
+          var fcap = c.querySelector('figcaption'), ic = null;
+          if (T.id && teach.querySelector('canvas[data-wkh]')) { ic = document.createElement('canvas'); ic.width = 96; ic.height = 96; ic.setAttribute('data-wkh', T.id); }
+          else if (T.img) { ic = document.createElement('img'); ic.src = T.img; ic.alt = ''; }
+          if (ic) { ic.className = 'cap-ch'; ic.setAttribute('aria-hidden', 'true'); fcap.insertBefore(ic, fcap.firstChild); } }
         box.appendChild(c); }); });
     if (wk) box.querySelectorAll('canvas[data-wkh]').forEach(function (cv) { if (window.ANG_HEAD) window.ANG_HEAD(cv, cv.getAttribute('data-wkh')); });
   }); });
@@ -84,6 +87,12 @@
   var lb = document.getElementById('ac-lb'), lbImg = document.getElementById('ac-lb-img'), lbCap = document.getElementById('ac-lb-cap'), lbList = [], lbAt = 0, lbBack = null;
   var lbCh = document.getElementById('ac-lb-ch'), lbSay = document.getElementById('ac-lb-say'), lbStrip = document.getElementById('ac-lb-strip'), lbTtl = document.getElementById('ac-lb-ttl');
   function txt(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  // 강사 한 줄(.wk-teach)에서 치비 id · 이름 · 한 말 · 그림 파일을 읽음 — 7주차 시로 소장 · 8주차 바나나 조교는 canvas가 아니라 그림 파일(img.hd)
+  function teacherOf(t) {
+    var cv = t.querySelector('canvas[data-wkh]'), im = t.querySelector('img.hd'), nm = txt(t.querySelector('.who b'));
+    var id = cv ? cv.getAttribute('data-wkh') : ({ '시로 소장': 'shiro', '프로 조교': 'pro', '바나나 조교': 'nano' })[nm] || '';
+    return { id: id, name: nm, say: txt(t.querySelector('p')), img: im ? im.getAttribute('src') : '' };
+  }
   // 그림 하나의 설명판 재료: 누가(치비 id) · 이름 · 반 종목 · 등급 · 강평 · 어느 칸 — 그림 옆 마크업에서 읽는다(따로 표를 두지 않음)
   function info(im) {
     var o = { id: '', name: '', cls: '', grade: '', red: '', where: '' }, card = im.closest('.ac-card'), fig = im.closest('figure');
@@ -99,10 +108,10 @@
       o.red = txt(fc).replace(o.grade, '').replace(o.name, '').trim(); o.cls = '학생 답안';
       var wl = fig.querySelector('.wkl'); if (wl) o.where = txt(wl);
     } else if (fig && fig.classList.contains('wk-demo') && pb) {
-      var tc = pb.querySelector('.wk-teach canvas[data-wkh]'); o.id = tc ? tc.getAttribute('data-wkh') : '';
-      o.name = txt(pb.querySelector('.wk-teach .who b')); o.cls = '강사 시범작'; o.red = '「' + txt(pb.querySelector('.wk-teach p')) + '」';
+      var TT = teacherOf(pb.querySelector('.wk-teach')); o.id = TT.id; o.img = TT.img;
+      o.name = TT.name; o.cls = '강사 시범작'; o.red = '「' + TT.say + '」';
     } else if (fig && fig.classList.contains('wk-demo') && fig.getAttribute('data-teach-name')) {   // 우수작 칸으로 복제된 강사 시범작
-      o.id = fig.getAttribute('data-teach-id') || ''; o.name = fig.getAttribute('data-teach-name'); o.cls = '강사 시범작'; o.red = '「' + (fig.getAttribute('data-teach-say') || txt(fig.querySelector('figcaption'))) + '」';
+      o.id = fig.getAttribute('data-teach-id') || ''; o.img = fig.getAttribute('data-teach-img') || ''; o.name = fig.getAttribute('data-teach-name'); o.cls = '강사 시범작'; o.red = '「' + (fig.getAttribute('data-teach-say') || txt(fig.querySelector('figcaption'))) + '」';
       var wl2 = fig.querySelector('.wkl'); if (wl2) o.where = txt(wl2);
     } else if (im.id === 'tl-img') {
       o.name = '원장 방송 장면'; o.red = txt(document.getElementById('tl-cap')); o.where = txt(document.getElementById('tl-time'));
@@ -131,7 +140,9 @@
     takion: { demo: '이번 실험은 성공할 예정이야. 아직 결과는 0건이지만.' },
     bourbon: { demo: '같은 그림을 같은 순서로, 끝까지 반복합니다.' },
     suzuka: { demo: '의상은 재단이 가장 중요해요. 천천히 보세요.' },
-    shiro: { demo: '땀방울은 이 여우님이 세고 있으니까 걱정 마세요.' }
+    shiro: { demo: '땀방울은 이 여우님이 세고 있으니까 걱정 마세요.' },
+    pro: { demo: '꼬리는 「몸 뒤에」 다섯 번 들었습니다. 장당 약 134센트예요.' },
+    nano: { demo: '날벌레도 지웠습니다. 묻지 않으셨지만요. 장당 약 34센트예요.' }
   };
   function sayFor(o) {
     var s = SAY[o.id];
@@ -144,9 +155,12 @@
     if (o.grade) return '시간이… 모자랐어요…';
     return '';
   }
-  function drawBig(id, happy) {
+  function drawBig(id, happy, imgSrc) {
     var c = lbCh.getContext('2d'); c.clearRect(0, 0, 240, 300);
-    var L = id ? look(id) : null; lbCh.hidden = !L;
+    var L = id ? look(id) : null; lbCh.hidden = !L && !imgSrc;
+    if (!L && imgSrc) {   // 치비가 없는 강사(프로 · 바나나 조교 · 시로 소장 그림 파일)는 그 그림을 그대로 크게
+      var pic = new Image(); pic.onload = function () { c.clearRect(0, 0, 240, 300); var k = Math.min(240 / pic.width, 300 / pic.height); c.drawImage(pic, (240 - pic.width * k) / 2, 300 - pic.height * k, pic.width * k, pic.height * k); }; pic.src = imgSrc; return;
+    }
     if (!L || typeof AnScene === 'undefined') return;
     var go = function () { c.clearRect(0, 0, 240, 300); AnScene.drawChibi(c, 120, 294, 1.15, 1000, { look: L, face: happy ? 'happy' : 'idle', noShadow: true }); };
     go(); setTimeout(go, 400);  // 치비 조각(svg 그림)이 늦게 읽히면 한 번 더
@@ -156,7 +170,7 @@
     var im = lbList[lbAt], o = info(im);
     lbImg.src = im.src; lbImg.alt = im.alt;
     lbTtl.textContent = '작품 감상 — ' + [o.name, o.where].filter(Boolean).join(' · ') + '  (' + (lbAt + 1) + ' / ' + lbList.length + ')';
-    drawBig(o.id, /A/.test(o.grade) || o.cls === '강사 시범작');
+    drawBig(o.id, /A/.test(o.grade) || o.cls === '강사 시범작', o.img);
     var s = sayFor(o); lbSay.hidden = !s || lbCh.hidden; lbSay.textContent = s;
     lbCap.textContent = '';
     [['p', 'pl-n', o.name], ['p', 'pl-c', o.cls], ['div', 'pl-g' + (/[AB]/.test(o.grade) ? '' : ' x'), o.grade], ['p', 'pl-r', o.red], ['p', 'pl-k', o.where]].forEach(function (x) {
