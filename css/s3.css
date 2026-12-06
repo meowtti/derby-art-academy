@@ -49,7 +49,7 @@
 .method label:has(input:checked) { border-color: var(--brand); background: #f6f5fd; }
 .method input { margin-top: 4px; accent-color: var(--brand); }
 .method small { display: block; color: var(--sub); font-size: 13.5px; }
-.paybox { position: relative; max-width: 460px; margin: 0 auto; touch-action: manipulation; cursor: crosshair; }
+.paybox { position: relative; max-width: 460px; margin: 0 auto; touch-action: manipulation; cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><path d='M11 1V21M1 11H21' stroke='%23fff' stroke-width='4'/><path d='M11 2V20M2 11H20' stroke='%23111' stroke-width='1.6'/></svg>") 11 11, crosshair; }
 .paybox img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .paybox svg { position: absolute; top: 0; left: 0; width: 100%; height: auto; pointer-events: none; }
 .paybox.done { cursor: default; }
@@ -186,7 +186,7 @@
 .lvq { padding-left: 20px; } .lvq li { margin: 0 0 14px; } .lvq b { display: block; margin-bottom: 4px; } .lvq label { display: block; padding: 3px 0; cursor: pointer; } .lvq .lvsrc { display: block; color: #2b6e3f; margin-top: 4px; }
 .lvres { margin: 12px 0; padding: 14px; border: 2px solid #d8232a; border-radius: 10px; text-align: center; } .lvgrade { font: 700 48px/1 Georgia, serif; color: #d8232a; }
 .exam-lead { background: #fff3c4; border-radius: 8px; padding: 8px 12px; }
-.examcv { width: 100%; aspect-ratio: 1; background: #fff; border: 1px solid var(--line); border-radius: 8px; touch-action: none; display: block; cursor: crosshair; }
+.examcv { width: 100%; aspect-ratio: 1; background: #fff; border: 1px solid var(--line); border-radius: 8px; touch-action: none; display: block; cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><path d='M11 1V21M1 11H21' stroke='%23fff' stroke-width='4'/><path d='M11 2V20M2 11H20' stroke='%23111' stroke-width='1.6'/></svg>") 11 11, crosshair; }
 .reqs { list-style: none; padding: 0; margin: 10px 0 0; display: flex; gap: 14px; flex-wrap: wrap; font-size: 14.5px; }
 .reqs li::before { content: "○ "; color: var(--sub); }
 .reqs li.ok { color: #138a55; font-weight: 700; }
@@ -234,7 +234,8 @@
 .revform { display: grid; gap: 6px; margin-top: 10px; }
 .revform textarea { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 8px; min-height: 70px; }
 .redo { max-width: 460px; margin-top: 8px; }
-.redo canvas { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); }
+/* 12-07 그림 그릴 때 포인터는 까만 십자(흰 테두리) 고정 */
+.redo canvas { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><path d='M11 1V21M1 11H21' stroke='%23fff' stroke-width='4'/><path d='M11 2V20M2 11H20' stroke='%23111' stroke-width='1.6'/></svg>") 11 11, crosshair; width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); }
 .note { font-size: 14px; color: var(--sub); }
 .linkish { font: inherit; font-size: 13.5px; background: none; border: 0; color: var(--sub); text-decoration: underline; cursor: pointer; padding: 10px 0; }
 @media (max-width: 900px) { .two, .paper, .grade, .card-wrap, .parcel { grid-template-columns: minmax(0, 1fr); } .bench { grid-template-columns: minmax(0, 1fr); } .steps li { font-size: 0; } .side { position: static; } }
