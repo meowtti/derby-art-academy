@@ -4,19 +4,19 @@
   document.getElementById('ac-days').textContent = '개원 ' + DAYS + '일';
   document.querySelectorAll('.ac-yr').forEach(function (e) { e.textContent = DAYS + '일'; });
   var STU = [
-    ['scarlet', '다이와 스칼렛', '재수반', '상황표현(입시체)', 'A+', '또 1등. 학원 스타일이 너무 진해서 고채도 난색에 교수님 눈이 아플 지경', 'img/134_da57f3564c.jpg'],
-    ['mayano', '마야노 탑건', '현역 고3 · 발상파', '발상과 표현', 'A+', '발상 A+. 주먹밥이 날아가 버려서 니시노가 못 먹음', 'img/135_934882384e.jpg'],
-    ['gran', '그란 알레그리아', '입시반 · 수석', '기초디자인', 'A', '주제부 빨강 · 노랑 원칙 준수. 줄자 눈금은 미터로 읽을 것', 'img/136_2ea2551bed.jpg'],
-    ['oguri', '오구리 캡', '정시특강', '정물 소묘', 'A', '묘사 좋음. 정물을 먹지 말 것', 'img/137_61b99e6b88.jpg'],
-    ['falco', '스마트 팔콘', '입시반 · 만화애니', '웹툰', 'A', '응원 부채는 이미 합격선. 무대 조명은 시제에 없음', 'img/138_6bc0c82a54.jpg'],
-    ['king', '킹 헤일로', '재수반 · 산디', '패션디자인', 'A', '일류 맞음. 다만 옆자리 그래스는 A+', 'img/139_bd0e534eec.jpg'],
-    ['kitasan', '키타산 블랙', '입시반', '목판화', 'A', '왓쇼이. 한 장 더', 'img/140_619553c780.jpg'],
-    ['rice', '라이스 샤워', '예비반', '그림책', 'A', '주제부가 파란 장미. 빨강 · 노랑 원칙과 다르지만 감점 없음', 'img/141_f42e7e2036.jpg'],
-    ['vodka', '보드카', '재수반', '동양화(수묵)', 'B+', '멋은 A+. 먹이 사방에 튐', 'img/142_97eda1dd19.jpg'],
-    ['urara', '하루 우라라', '장수생', '칸만화', 'B', '칸을 하나 더 그림. 웃음은 A+', 'img/143_8a1d9c5731.jpg'],
-    ['nishino', '니시노 플라워', '예비반 · 꼬마 천재', '색연필', 'B', '완성도 A+, 화면 사용 5%', 'img/144_1564bd782a.jpg'],
-    ['bakushin', '사쿠라 바쿠신 오', '입시반 반장', '크로키', '조건 미충족', '제시어를 반만 읽음. 주먹밥 어디 갔니', 'img/145_e60689f09d.jpg'],
-    ['turbo', '트윈 터보', '정시특강', '수채(미완성)', '시간 초과', '오른쪽 반은 다음 시험에', 'img/146_97a0c539bb.jpg'],
+    ['scarlet', '다이와 스칼렛', '재수반', '상황표현(입시체)', 'A+', '또 1등. 학원 스타일이 너무 진해서 고채도 난색에 교수님 눈이 아플 지경', 'img/141_da57f3564c.jpg'],
+    ['mayano', '마야노 탑건', '현역 고3 · 발상파', '발상과 표현', 'A+', '발상 A+. 주먹밥이 날아가 버려서 니시노가 못 먹음', 'img/142_934882384e.jpg'],
+    ['gran', '그란 알레그리아', '입시반 · 수석', '기초디자인', 'A', '주제부 빨강 · 노랑 원칙 준수. 줄자 눈금은 미터로 읽을 것', 'img/143_2ea2551bed.jpg'],
+    ['oguri', '오구리 캡', '정시특강', '정물 소묘', 'A', '묘사 좋음. 정물을 먹지 말 것', 'img/144_61b99e6b88.jpg'],
+    ['falco', '스마트 팔콘', '입시반 · 만화애니', '웹툰', 'A', '응원 부채는 이미 합격선. 무대 조명은 시제에 없음', 'img/145_6bc0c82a54.jpg'],
+    ['king', '킹 헤일로', '재수반 · 산디', '패션디자인', 'A', '일류 맞음. 다만 옆자리 그래스는 A+', 'img/146_bd0e534eec.jpg'],
+    ['kitasan', '키타산 블랙', '입시반', '목판화', 'A', '왓쇼이. 한 장 더', 'img/147_619553c780.jpg'],
+    ['rice', '라이스 샤워', '예비반', '그림책', 'A', '주제부가 파란 장미. 빨강 · 노랑 원칙과 다르지만 감점 없음', 'img/148_f42e7e2036.jpg'],
+    ['vodka', '보드카', '재수반', '동양화(수묵)', 'B+', '멋은 A+. 먹이 사방에 튐', 'img/149_97eda1dd19.jpg'],
+    ['urara', '하루 우라라', '장수생', '칸만화', 'B', '칸을 하나 더 그림. 웃음은 A+', 'img/150_8a1d9c5731.jpg'],
+    ['nishino', '니시노 플라워', '예비반 · 꼬마 천재', '색연필', 'B', '완성도 A+, 화면 사용 5%', 'img/151_1564bd782a.jpg'],
+    ['bakushin', '사쿠라 바쿠신 오', '입시반 반장', '크로키', '조건 미충족', '제시어를 반만 읽음. 주먹밥 어디 갔니', 'img/152_e60689f09d.jpg'],
+    ['turbo', '트윈 터보', '정시특강', '수채(미완성)', '시간 초과', '오른쪽 반은 다음 시험에', 'img/153_97a0c539bb.jpg'],
     ['fujin', '아이네스 후진', '원장 최애 수석반', '—', '결시', '원장 최애라 가챠 90연 끝에 겨우 입학(「뿅뿅 아이넷!」 174일차 0:24:34). 시험 날엔 아직 오는 중', ''],
     ['gold', '골드 쉽', '대기 원서', '—', '결시', '개인 규칙을 30초마다 바꾸다 시험 시간이 바뀐 줄 앎', ''],
     ['mcqueen', '메지로 맥퀸', '대기 원서', '—', '결시', '원장 사유서: 「내리막 달인을 못 받기 때문이겠지요」(181일차 0:51:39)', '']
@@ -179,8 +179,8 @@
     if (e.key === 'Escape') lbClose(); else if (e.key === 'ArrowLeft') lbShow(lbAt - 1); else if (e.key === 'ArrowRight') lbShow(lbAt + 1);
   });
   window.addEventListener('hashchange', function () { if (!lb.hidden) lbClose(); });
-  var IMG = { shiro: 'img/22_14018d8d35.png', pro: 'img/35_24883ee345.jpg', nano: 'img/147_1dd189abf6.jpg' };
-  var WORK = { rudolf: 'img/148_b4b5737d0f.jpg', chrono: 'img/149_154aa24a68.jpg', tamamo: 'img/150_bdce0ebf6e.jpg', takion: 'img/151_6702c7703c.jpg', bourbon: 'img/152_8eb501443e.jpg', suzuka: 'img/153_db1a90ac85.jpg', shiro: 'img/154_4ef3955046.jpg', pro: 'img/155_ead09a849a.jpg', nano: 'img/156_7d945766ce.jpg' };
+  var IMG = { shiro: 'img/22_14018d8d35.png', pro: 'img/35_24883ee345.jpg', nano: 'img/154_1dd189abf6.jpg' };
+  var WORK = { rudolf: 'img/155_b4b5737d0f.jpg', chrono: 'img/156_154aa24a68.jpg', tamamo: 'img/157_bdce0ebf6e.jpg', takion: 'img/158_6702c7703c.jpg', bourbon: 'img/159_8eb501443e.jpg', suzuka: 'img/160_db1a90ac85.jpg', shiro: 'img/161_4ef3955046.jpg', pro: 'img/162_ead09a849a.jpg', nano: 'img/163_7d945766ce.jpg' };
   // 강의실 주차 칸도 같은 얼굴을 쓰게(사진이 있는 강사는 사진)
   window.ANG_HEAD = function (cv, id) { if (IMG[id]) { var im = new Image(); im.onload = function () { cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); }; im.src = IMG[id]; } else head(cv, id); };
   // 강사 화면의 빈 자리(.ac-ment[data-ment])는 이 대본보다 뒤에 있어 그릴 때(drawAll) 채운다

@@ -22,7 +22,10 @@
     t.textContent = String(i + 1);
     g.appendChild(c); g.appendChild(t); svg.appendChild(g); handLoop(c, i + 40);
   }
-  function show() { out.textContent = n + ' / 17' + (n === 17 ? '  대가는 아끼지 않는다' : ''); }
+  function show() {
+    out.textContent = n + ' / 17' + (n === 17 ? '  대가는 아끼지 않는다' : '');
+    var bs = document.querySelectorAll('.counter .btn'); for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('done', n > 0);
+  }
   document.getElementById('cnt-next').addEventListener('click', function () { if (n < 17) { mark(n); n++; show(); } });
   document.getElementById('cnt-all').addEventListener('click', function () { while (n < 17) { mark(n); n++; } show(); });
 
