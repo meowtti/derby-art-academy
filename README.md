@@ -1,6 +1,6 @@
-# anmaeng-class
+# derby-art-academy
 
-- 놀러 가기: https://meowtti.github.io/anmaeng-class/
+- 놀러 가기: https://meowtti.github.io/derby-art-academy/
 - 다른 놀이: [야옹띠의 놀이터](https://meowtti.github.io/)
 
 ## 쓴 재료
