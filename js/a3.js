@@ -317,7 +317,7 @@
   })();
 
   // 소리: 브금 「강의실 로비」(시로 작곡 · 안맹게임 굽기 도구 render2 · 실제 녹음 악기) + 효과음(안맹게임 때 구운 sfx_*)
-  // 곡은 아티팩트 곁 파일 bgm/*.ogg — 처음엔 꺼 둠 · 켜면 이 브라우저가 기억했다가 다음 방문 첫 클릭에 다시 켬
+  // 곡은 아티팩트 곁 파일 bgm/*.ogg — 기본 켜짐(첫 클릭 · 키 입력에 재생) · 끄면 이 브라우저가 기억해 다음 방문에도 꺼 둠
   (function () {
     var S = { ac: null, buf: {}, node: null, gain: null, on: false, err: null }, btn = document.getElementById('snd');
     function ac() { S.ac = S.ac || new (window.AudioContext || window.webkitAudioContext)(); if (S.ac.state === 'suspended') S.ac.resume(); return S.ac; }
@@ -358,8 +358,12 @@
       S.node = null; S.cur = null;
     }
     btn.addEventListener('click', function () { if (S.on) stop(); else start(); try { localStorage.setItem('ang.sound', S.on ? '1' : '0'); } catch (e) { } });
-    var want = false; try { want = localStorage.getItem('ang.sound') === '1'; } catch (e) { }
-    if (want) addEventListener('pointerdown', function first(ev) { removeEventListener('pointerdown', first); if (!S.on && ev.target !== btn) start(); });
+    var want = true; try { want = localStorage.getItem('ang.sound') !== '0'; } catch (e) { }
+    if (want) {
+      start();
+      var unlock = function () { removeEventListener('pointerdown', unlock, true); removeEventListener('keydown', unlock, true); removeEventListener('touchstart', unlock, true); if (S.on) ac(); };
+      addEventListener('pointerdown', unlock, true); addEventListener('keydown', unlock, true); addEventListener('touchstart', unlock, true);
+    }
     // 효과음: 소리를 켠 사람에게만 · 뽁은 짧아서 그 자리에서 만든 소리
     window.ANG_SFX = function (k) {
       if (!S.on) return;
