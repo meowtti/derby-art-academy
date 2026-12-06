@@ -991,7 +991,7 @@ window.ANG = (function () {
         <p class="ann sf-memo">1차 시안 (폐기)<br>검정위원회 소견: 「망둥어」</p>
       </div>
       <p>2차 시안에서는 작전을 바꿨습니다. 사람 비율은 포기하고 귀여운 치비 그림체로, 대가와 같은 「두 손을 볼에」 자세를 잡히고, 공식 서포트 카드 「波間のオフショット」의 분홍 수영복을 보고 치비 몸에 맞춰 옷을 새로 지어 입혔습니다. 가는 어깨끈, 가슴선 레이스, 땡땡이 주름 치마, 손목 곱창까지요. 땀은 EP.01에서 배운 대로 정확히 17방울입니다.</p>
-      <div class="counter"><label for="sf-mix">대가 그림과 겹쳐 보기</label><input id="sf-mix" type="range" min="0" max="100" value="100"><output id="sf-mix-out">시로 100%</output></div>
+      <div class="counter mixbox"><label for="sf-mix"><b>👆 끌어서 비교해 보세요</b><span>대가 그림 ↔ 시로 그림, 겹쳐 보여 드려요</span></label><div class="mixrow"><span class="mix-end">대가</span><input id="sf-mix" type="range" min="0" max="100" value="100" aria-label="대가 그림과 시로 그림 겹쳐 보기"><span class="mix-end">시로</span></div><output id="sf-mix-out">시로 100%</output></div>
       <figure class="fig" id="sf-fig">
         <img src="img/150_8a5ba425a4.jpg" alt="대가의 팔코(겹쳐 보기 바탕)" width="1116" height="1477">
         <canvas id="sf-cv" width="1116" height="1477" style="position:absolute;top:0;left:0;width:100%;height:auto;border-radius:6px" role="img" aria-label="시로가 치비 그림체로 다시 그린 팔코. 분홍 수영복을 입고 두 손을 얼굴 옆에 올린 채 놀란 얼굴"></canvas>
@@ -1234,36 +1234,50 @@ window.ANG = (function () {
   <!-- ④ 입학 실기 -->
   <div class="stage" data-stage="4" hidden>
     <div class="paper">
-      <div class="qsheet">
-        <div class="qh"><span>실 기 고 사 화 지 · 제1회 안맹체 연합시험</span><span id="exam-no">수험번호 AN-00000</span></div>
-        <div class="qn"><span class="q-label">이번 시제 · 이 장면을 그리세요</span><div class="q-big">니시노 플라워가<br>큰 주먹밥을 만들고<br>뿌듯해한다</div><div class="q-els" aria-label="그려 넣을 것"><span>니시노 플라워</span><span>큰 주먹밥</span><span>뿌듯한 표정</span></div><div class="q-how">위 상황의 주요 요소를 포함시켜 한 화면 안에 「안맹체」로 표현하시오. (100점)</div><small>(원장 첫 창작 구상 · 방송 1:57:36 · 아래 참고 그림은 원장 첫 창작)</small></div>
-        <img id="ref-img" alt="참고 그림: 대가의 첫 창작 팔코">
-        <div class="others" id="others" hidden>
-          <div class="o-h">다른 말들은 이렇게 그렸어요 <small>제1회 연합시험 · 이름을 누르면 바뀌어요</small></div>
+      <div class="qsheet q-top">
+        <div class="qh"><span>실 기 고 사 화 지 · 제1회 안맹체 연합시험</span><span id="exam-no">수험번호 AN-00000</span><span class="timer" id="timer" aria-live="off">05:00</span></div>
+        <div class="q-row"><span class="q-label">이번 시제 · 이 장면을 그리세요</span>
+          <div class="q-big">니시노 플라워가 큰 주먹밥을 만들고 뿌듯해한다</div>
+          <div class="q-els" aria-label="그려 넣을 것"><span>니시노 플라워</span><span>큰 주먹밥</span><span>뿌듯한 표정</span></div></div>
+      </div>
+      <aside class="q-refs qsheet" aria-label="참고 그림">
+        <div class="rpane" data-p="ref"><div class="ph">참고 그림 <small>원장 첫 창작</small></div><img id="ref-img" alt="참고 그림: 대가의 첫 창작 팔코"><p class="o-cap">원장 첫 창작 구상 · 방송 1:57:36 · 참고 그림은 원장 첫 창작</p></div>
+        <div class="rpane" data-p="oth">
+          <div class="others" id="others" hidden>
+          <div class="o-h">다른 말들 작품 <small>제1회 연합시험</small></div>
           <img id="o-img" alt="">
           <p class="o-cap" id="o-cap"></p>
-          <div class="o-chips" id="o-chips" role="group" aria-label="다른 말 작품 고르기"></div>
+          <div class="o-pick"><button type="button" id="o-prev" aria-label="이전 작품">◀</button><select id="o-sel" aria-label="다른 말 작품 고르기"></select><button type="button" id="o-next" aria-label="다음 작품">▶</button></div>
         </div>
-        <script>
-        addEventListener('load', function () {
-          var cards = Array.prototype.slice.call(document.querySelectorAll('#ac-wall .ac-card')).filter(function (c) { return c.querySelector('img'); });
-          var box = document.getElementById('others'); if (!box || !cards.length) return;
-          var im = document.getElementById('o-img'), cap = document.getElementById('o-cap'), chips = document.getElementById('o-chips'), cur = -1;
-          function show(i) {
-            cur = i; var c = cards[i], b = c.querySelector('.who b'), sp = c.querySelector('.who span'), gd = c.querySelector('.gd'), p = c.querySelector('p');
-            im.src = c.querySelector('img').src; im.alt = c.querySelector('img').alt || '';
-            cap.textContent = (b ? b.textContent : '') + ' · ' + (sp ? sp.textContent : '') + (gd ? ' · ' + gd.textContent : '') + (p && p.textContent ? ' — ' + p.textContent : '');
-            Array.prototype.forEach.call(chips.children, function (x, k) { x.setAttribute('aria-pressed', String(k === i)); });
-          }
-          cards.forEach(function (c, i) {
-            var b = c.querySelector('.who b'), t = document.createElement('button');
-            t.type = 'button'; t.className = 'o-chip'; t.textContent = b ? b.textContent : String(i + 1); t.setAttribute('aria-pressed', 'false');
-            t.addEventListener('click', function () { show(i); }); chips.appendChild(t);
-          });
-          var ok = []; cards.forEach(function (c, i) { var b = c.querySelector('.who b'); if (!b || b.textContent.indexOf('니시노') !== 0) ok.push(i); });   // 처음 그림은 빈 종이 장난(니시노)을 피함
-          box.hidden = false; show(ok.length ? ok[Math.floor(Math.random() * ok.length)] : 0);
-        });
-        </script>
+        </div>
+      </aside>
+      <div class="q-draw">
+        
+        <div class="tools" role="toolbar" aria-label="그리기 도구">
+          <button class="ghost" type="button" data-tool="pen" aria-pressed="true"><span class="sw" style="background:#1d1b22"></span>G펜 3.8px</button>
+          <button class="ghost" type="button" data-tool="pink" aria-pressed="false"><span class="sw" style="background:#f08aa6"></span>볼터치 펜</button>
+          <button class="ghost" type="button" data-tool="drop" aria-pressed="false">💧 땀방울 도장</button>
+          <button class="ghost" type="button" data-tool="heart" aria-pressed="false">💗 하트 도장</button>
+          <button class="ghost" type="button" id="t-undo" title="Ctrl+Z">되돌리기</button>
+          <button class="ghost" type="button" id="t-clear">다 지우기</button>
+        </div>
+        <canvas class="examcv" id="examcv" width="600" height="600" aria-label="입학 실기 답안지"></canvas>
+        
+        
+        
+      </div>
+      <aside class="q-crit qsheet" aria-label="채점표">
+        <div class="q-go">
+          <ul class="reqs" id="reqs">
+          <li data-r="stroke">선 10획 이상 <span id="r-stroke">(0)</span></li>
+          <li data-r="drop">땀방울 1개 이상 <span id="r-drop">(0)</span></li>
+          <li data-r="pink">볼터치(선택) <span id="r-pink">(0)</span></li>
+          <li data-r="heart">하트(선택) <span id="r-heart">(0)</span></li>
+        </ul>
+          <p class="scold" id="scold" aria-live="polite"></p>
+          <div class="st-nav"><span class="why" id="why4">선 10획 · 땀방울 1개를 채우면 제출할 수 있어요</span><button class="go2 red" id="submit" type="button" disabled>답안 제출</button></div>
+        </div>
+        <div class="q-how">위 상황의 주요 요소를 포함시켜 한 화면 안에 「안맹체」로 표현하시오. (100점)</div>
         <table>
           <tr><th>항목</th><th>배점</th><th>보는 것</th></tr>
           <tr><td>표현력 · 땀방울</td><td>40</td><td>17방울에 가까울수록</td></tr>
@@ -1274,27 +1288,26 @@ window.ANG = (function () {
           <tr><td>수강 가산</td><td>+16</td><td>들은 강의 하나에 +2</td></tr>
         </table>
         <div class="proctor"><img id="proctor-img" alt="감독관 시로 소장"><span>감독관: 시로 소장(클로드 코드) · 「유의사항: 남의 그림 모방 · 화첩 보기 금지(실제 대학 실기 유의사항) — 단, 이 학원은 모작이 교과」</span></div>
-      </div>
-      <div>
-        <div class="desk-top"><b>답안지</b><span class="timer" id="timer" aria-live="off">05:00</span></div>
-        <div class="tools" role="toolbar" aria-label="그리기 도구">
-          <button class="ghost" type="button" data-tool="pen" aria-pressed="true"><span class="sw" style="background:#1d1b22"></span>G펜 3.8px</button>
-          <button class="ghost" type="button" data-tool="pink" aria-pressed="false"><span class="sw" style="background:#f08aa6"></span>볼터치 펜</button>
-          <button class="ghost" type="button" data-tool="drop" aria-pressed="false">💧 땀방울 도장</button>
-          <button class="ghost" type="button" data-tool="heart" aria-pressed="false">💗 하트 도장</button>
-          <button class="ghost" type="button" id="t-undo" title="Ctrl+Z">되돌리기</button>
-          <button class="ghost" type="button" id="t-clear">다 지우기</button>
-        </div>
-        <canvas class="examcv" id="examcv" width="600" height="600" aria-label="입학 실기 답안지"></canvas>
-        <ul class="reqs" id="reqs">
-          <li data-r="stroke">선 10획 이상 <span id="r-stroke">(0)</span></li>
-          <li data-r="drop">땀방울 1개 이상 <span id="r-drop">(0)</span></li>
-          <li data-r="pink">볼터치(선택) <span id="r-pink">(0)</span></li>
-          <li data-r="heart">하트(선택) <span id="r-heart">(0)</span></li>
-        </ul>
-        <p class="scold" id="scold" aria-live="polite"></p>
-        <div class="st-nav"><span class="why" id="why4">선 10획 · 땀방울 1개를 채우면 제출할 수 있어요</span><button class="go2 red" id="submit" type="button" disabled>답안 제출</button></div>
-      </div>
+      </aside>
+      <script>
+        addEventListener('load', function () {
+          var cards = Array.prototype.slice.call(document.querySelectorAll('#ac-wall .ac-card')).filter(function (c) { return c.querySelector('img'); });
+          var box = document.getElementById('others'); if (!box || !cards.length) return;
+          var im = document.getElementById('o-img'), cap = document.getElementById('o-cap'), sel = document.getElementById('o-sel'), cur = 0;
+          function show(i) {
+            cur = (i + cards.length) % cards.length; var c = cards[cur], b = c.querySelector('.who b'), sp = c.querySelector('.who span'), gd = c.querySelector('.gd'), p = c.querySelector('p');
+            im.src = c.querySelector('img').src; im.alt = c.querySelector('img').alt || '';
+            cap.textContent = (b ? b.textContent : '') + ' · ' + (sp ? sp.textContent : '') + (gd ? ' · ' + gd.textContent : '') + (p && p.textContent ? ' — ' + p.textContent : '');
+            sel.value = String(cur);
+          }
+          cards.forEach(function (c, i) { var b = c.querySelector('.who b'); sel.appendChild(new Option(b ? b.textContent : String(i + 1), String(i))); });
+          sel.addEventListener('change', function () { show(+sel.value); });
+          document.getElementById('o-prev').addEventListener('click', function () { show(cur - 1); });
+          document.getElementById('o-next').addEventListener('click', function () { show(cur + 1); });
+          var ok = []; cards.forEach(function (c, i) { var b = c.querySelector('.who b'); if (!b || b.textContent.indexOf('니시노') !== 0) ok.push(i); });   // 처음 그림은 빈 종이 장난(니시노)을 피함
+          box.hidden = false; show(ok.length ? ok[Math.floor(Math.random() * ok.length)] : 0);
+        });
+        </script>
     </div>
     <div class="modal" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="cf-h">
       <div class="modal-in">

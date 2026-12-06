@@ -43,7 +43,7 @@
     EXTRA.forEach(function (p, i) { drop(p[0], p[1], 1.1 + (i % 3) * 0.25); });
     document.getElementById('mojak-n').textContent = String(17 + EXTRA.length);
   };
-  base.src = document.querySelector('#hero img').src;
+  base.src = document.querySelector('#part1 figure img').src;   // 12-07 고침: #hero 그림은 나중에 채워져 주소가 비어 모작이 안 그려졌음 → EP.01 팔코 원본
 
   try {
     var ac = document.getElementById('an-cv').getContext('2d');
@@ -178,7 +178,7 @@
     window.ANG_NEP = NEP;
     function st() { return window.ANG.get(); }
     function paid() { return !!st().paid; }
-    window.ANG_PAID = function (method) { window.ANG.set({ paid: 1, method: method || st().method || 'sweat' }); };
+    window.ANG_PAID = function (method) { window.ANG.set({ paid: 1, method: method || st().method || 'sweat', last: 0 }); };   // 12-07 결제 직후 「마지막에 본 강」을 비워 입장이 입시반 A 1주차부터(예전에 EP.01을 본 브라우저 포함)
     var list = document.getElementById('cls-list'), titles = [];
     ORDER.forEach(function (n) {
       var d = document.getElementById('part' + n), t = d.querySelector('.ptitle'), em = t.querySelector('em');
@@ -543,6 +543,22 @@
   try { sky(); falcoLook(); } catch (e) { }
   var mix = document.getElementById('sf-mix'), mixOut = document.getElementById('sf-mix-out');
   mix.addEventListener('input', function () { cv.style.opacity = mix.value / 100; mixOut.textContent = '시로 ' + mix.value + '%'; });
+  (function () {
+    var box = mix.closest('.mixbox'), done = false;
+    function setMix(v) { mix.value = v; mix.dispatchEvent(new Event('input')); }
+    function demo() {
+      if (done) return; done = true; box.classList.add('hint');
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var t0 = null, from = 100, to = 15, dur = 900;
+      function step(ts) {
+        if (t0 === null) t0 = ts; var k = Math.min(1, (ts - t0) / dur);
+        setMix(Math.round(from + (to - from) * (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2)));
+        if (k < 1) requestAnimationFrame(step); else setTimeout(function () { var t1 = null; function back(ts2) { if (t1 === null) t1 = ts2; var k2 = Math.min(1, (ts2 - t1) / 900); setMix(Math.round(to + (100 - to) * k2)); if (k2 < 1) requestAnimationFrame(back); } requestAnimationFrame(back); }, 350);
+      }
+      requestAnimationFrame(step);
+    }
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { demo(); io.disconnect(); } }); }, { threshold: .6 }); io.observe(box); }
+  })();
 
   // 신청 띠: 수강신청 흐름(① 서약서부터)으로 내려감
   document.getElementById('cta-go').addEventListener('click', function () { var g = document.querySelector('.buy-go'); location.hash = g ? g.getAttribute('href') : '#/pay'; });

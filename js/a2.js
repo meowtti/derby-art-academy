@@ -14,6 +14,7 @@
     if (!allowed(n)) n = lv() ? 6 : reach();
     step = n;
     document.querySelectorAll('#apply .stage').forEach(function (s) { s.hidden = +s.getAttribute('data-stage') !== n; });
+    var pv = document.querySelector('.view[data-view="pay"]'); if (pv) pv.classList.toggle('exam-wide', n === 4);   // 12-07 응시 화면은 넓고 한 화면에 들어오게
     document.querySelectorAll('#steps li').forEach(function (li) {
       var k = +li.getAttribute('data-s');
       li.className = k === n ? 'on' : (ORD.indexOf(k) < ORD.indexOf(n) || allowed(k)) ? 'done' : '';
@@ -36,7 +37,7 @@
     var nx = reach(), b = document.createElement('button'); b.type = 'button'; b.className = 'go2';
     b.textContent = nx === 3 ? '교재 배송 조회 ›' : nx === 8 ? '안맹감각 유형 테스트 ›' : '수강증 보기 ›';
     b.addEventListener('click', function () { show(nx === 7 ? 6 : nx); }); go.appendChild(b);
-    var c = document.createElement('a'); c.className = 'ghost'; c.href = '#/class/' + (s.last || 1); c.textContent = '강의실로'; go.appendChild(c);
+    var c = document.createElement('a'); c.className = 'ghost'; c.href = '#/class/' + (s.last || 9); c.textContent = '강의실로'; go.appendChild(c);
   }
   // 주소: #/pay → 이어서 할 단계 · #/pay/exam → 실기 · #/pay/card → 수강증
   window.ANG_PAY_ROUTE = function (sub) {
@@ -323,7 +324,7 @@
     $('c-date').textContent = new Date(L.at || Date.now()).toLocaleDateString('ko-KR');
     if (s.exam && s.exam.img) { $('c-pic').src = s.exam.img; $('c-pic').hidden = false; }
     if (s.name) { $('nm').value = s.name; $('c-name').textContent = s.name; $('seal').classList.add('show'); }
-    $('enter').href = '#/class/' + (s.last || 1);
+    $('enter').href = '#/class/' + (s.last || 9);
     if (window.ANG_GRIA) window.ANG_GRIA($('gria6'), s.name ? 'happy' : 'idle');
   }
   $('nmok').addEventListener('click', function () {

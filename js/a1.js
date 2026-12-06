@@ -160,7 +160,7 @@
     lbList.forEach(function (im, k) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', (k + 1) + '번째 작품'); var t = document.createElement('img'); t.src = im.src; t.alt = ''; b.appendChild(t); b.addEventListener('click', function () { lbShow(k); }); lbStrip.appendChild(b); });
   }
   function lbClose() { lb.hidden = true; lbImg.removeAttribute('src'); lbStrip.textContent = ''; document.documentElement.style.overflow = ''; if (lbBack) lbBack.focus(); }
-  function lbOk(im) { return !im.closest('a, button, .ac-lb') && im.getBoundingClientRect().width >= 120 && im.src; }
+  function lbOk(im) { return !im.closest('a, button, .ac-lb') && im.id !== 'payimg' && !(im.parentElement && im.parentElement.querySelector('svg.ov')) && im.getBoundingClientRect().width >= 120 && im.src; }   // 겹침 층(svg.ov)이 얹힌 놀이 그림(EP.01 땀방울 세기)도 뺀다   // 12-07 결제 그림(땀방울 누르기)은 크게 보기에서 뺀다 — 땀방울을 누를 때마다 창이 떴음
   document.addEventListener('click', function (e) {
     var im = e.target.closest && e.target.closest('.view img'); if (!im || !lbOk(im)) return;
     // 넘겨 볼 묶음: 제2회 탭은 시제 8개 통째 · 벽은 벽 하나 · 강의실은 그 주차 칸
