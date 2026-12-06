@@ -1236,8 +1236,34 @@ window.ANG = (function () {
     <div class="paper">
       <div class="qsheet">
         <div class="qh"><span>실 기 고 사 화 지 · 제1회 안맹체 연합시험</span><span id="exam-no">수험번호 AN-00000</span></div>
-        <div class="qn">문제. 아래 상황을 읽고 주요 요소를 포함시켜 한 화면 안에 「안맹체」로 표현하시오. (100점)<br>상황: 니시노 플라워가 큰 주먹밥을 만들고 뿌듯해한다. <small>(원장 첫 창작 구상 · 방송 1:57:36 · 참고 그림은 원장 첫 창작)</small></div>
+        <div class="qn"><span class="q-label">이번 시제 · 이 장면을 그리세요</span><div class="q-big">니시노 플라워가<br>큰 주먹밥을 만들고<br>뿌듯해한다</div><div class="q-els" aria-label="그려 넣을 것"><span>니시노 플라워</span><span>큰 주먹밥</span><span>뿌듯한 표정</span></div><div class="q-how">위 상황의 주요 요소를 포함시켜 한 화면 안에 「안맹체」로 표현하시오. (100점)</div><small>(원장 첫 창작 구상 · 방송 1:57:36 · 아래 참고 그림은 원장 첫 창작)</small></div>
         <img id="ref-img" alt="참고 그림: 대가의 첫 창작 팔코">
+        <div class="others" id="others" hidden>
+          <div class="o-h">다른 말들은 이렇게 그렸어요 <small>제1회 연합시험 · 이름을 누르면 바뀌어요</small></div>
+          <img id="o-img" alt="">
+          <p class="o-cap" id="o-cap"></p>
+          <div class="o-chips" id="o-chips" role="group" aria-label="다른 말 작품 고르기"></div>
+        </div>
+        <script>
+        addEventListener('load', function () {
+          var cards = Array.prototype.slice.call(document.querySelectorAll('#ac-wall .ac-card')).filter(function (c) { return c.querySelector('img'); });
+          var box = document.getElementById('others'); if (!box || !cards.length) return;
+          var im = document.getElementById('o-img'), cap = document.getElementById('o-cap'), chips = document.getElementById('o-chips'), cur = -1;
+          function show(i) {
+            cur = i; var c = cards[i], b = c.querySelector('.who b'), sp = c.querySelector('.who span'), gd = c.querySelector('.gd'), p = c.querySelector('p');
+            im.src = c.querySelector('img').src; im.alt = c.querySelector('img').alt || '';
+            cap.textContent = (b ? b.textContent : '') + ' · ' + (sp ? sp.textContent : '') + (gd ? ' · ' + gd.textContent : '') + (p && p.textContent ? ' — ' + p.textContent : '');
+            Array.prototype.forEach.call(chips.children, function (x, k) { x.setAttribute('aria-pressed', String(k === i)); });
+          }
+          cards.forEach(function (c, i) {
+            var b = c.querySelector('.who b'), t = document.createElement('button');
+            t.type = 'button'; t.className = 'o-chip'; t.textContent = b ? b.textContent : String(i + 1); t.setAttribute('aria-pressed', 'false');
+            t.addEventListener('click', function () { show(i); }); chips.appendChild(t);
+          });
+          var ok = []; cards.forEach(function (c, i) { var b = c.querySelector('.who b'); if (!b || b.textContent.indexOf('니시노') !== 0) ok.push(i); });   // 처음 그림은 빈 종이 장난(니시노)을 피함
+          box.hidden = false; show(ok.length ? ok[Math.floor(Math.random() * ok.length)] : 0);
+        });
+        </script>
         <table>
           <tr><th>항목</th><th>배점</th><th>보는 것</th></tr>
           <tr><td>표현력 · 땀방울</td><td>40</td><td>17방울에 가까울수록</td></tr>
